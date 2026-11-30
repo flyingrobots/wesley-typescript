@@ -4,7 +4,7 @@ This repository publishes one crate to crates.io: `wesley-typescript-syntax`. `w
 
 ## 1. Merge the release-prep pull request
 
-The release-prep pull request sets the crate's `version` in `crates/wesley-typescript-syntax/Cargo.toml`, turns `## Unreleased` in [CHANGELOG.md](CHANGELOG.md) into `## [<version>] - <date>` with an empty `## Unreleased` above it, and passes CI, which includes `cargo publish --dry-run --locked -p wesley-typescript-syntax`. Merge it with a merge commit.
+The release-prep pull request sets the crate's `version` in `crates/wesley-typescript-syntax/Cargo.toml`, turns `## Unreleased` in [CHANGELOG.md](CHANGELOG.md) into `## [<version>] - <date>` with an empty `## Unreleased` above it, refreshes `Cargo.lock` with `cargo update --workspace` (which rewrites only the workspace's own entries, so the lock records the new version) and commits it, and passes CI, which includes `cargo publish --dry-run --locked -p wesley-typescript-syntax`. Merge it with a merge commit.
 
 ## 2. Tag main with an annotated tag
 
@@ -19,11 +19,13 @@ git push origin v0.1.0-alpha.1
 
 Pushing the tag starts the release workflow. It can also be started with `workflow_dispatch`, but only on a tag; a run on a branch is refused.
 
-The `gate` job refuses a lightweight tag, a tag whose commit is not an ancestor of `origin/main`, a tag that does not equal `v` plus the crate's `version` from `cargo metadata`, and a version with no `## [<version>]` heading in CHANGELOG.md. It then runs `cargo fmt --check`, `cargo clippy -D warnings`, the full test suite with Node set up so the `tsc` checks run, and `cargo publish --dry-run --locked -p wesley-typescript-syntax`.
+Never move, delete or re-push a tag once it is pushed. If the gate refuses the tag, leave the tag where it is, fix main through a pull request, and tag a new version.
+
+The `gate` job refuses a moved tag: one that, when the gate fetches it, no longer names the commit the run checked out (`HEAD`) and was started for (`GITHUB_SHA`). It also refuses a lightweight tag, a tag whose commit is not an ancestor of `origin/main`, a tag that does not equal `v` plus the crate's `version` from `cargo metadata`, and a version with no `## [<version>]` heading in CHANGELOG.md. It then runs `cargo fmt --check`, `cargo clippy -D warnings`, the full test suite with Node set up so the `tsc` checks run, and `cargo publish --dry-run --locked -p wesley-typescript-syntax`. The gate hands the tagged commit to the later jobs, which check out that commit and not whatever the tag names when they start. The `publish` job refuses to publish when the tag on GitHub no longer names the commit the gate checked.
 
 ## 3. Approve the crates-io deployment
 
-The `publish` job runs in the `crates-io` GitHub environment, which requires the repository owner's approval and accepts only `v*` tags. Open the workflow run, review the gate's result, and approve the deployment. The job publishes with `cargo publish --locked -p wesley-typescript-syntax` and the `CARGO_REGISTRY_TOKEN` secret. If that version is already on crates.io it skips the upload, so a re-run after a later failure is safe.
+The `publish` job runs in the `crates-io` GitHub environment, which requires the repository owner's approval and accepts only `v*` tags. Open the workflow run, review the gate's result, and approve the deployment. The job publishes with `cargo publish --locked -p wesley-typescript-syntax` and the `CARGO_REGISTRY_TOKEN` secret. That token lives only as a secret of the `crates-io` environment, never as a repository secret, so only a job the owner approved in that environment can read it, and it should be a crates.io token scoped to `wesley-typescript-syntax`. If that version is already on crates.io it skips the upload, so a re-run after a later failure is safe.
 
 ## 4. What verify checks
 

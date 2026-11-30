@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       version: ${{ steps.version.outputs.version }}
+      sha: ${{ steps.tag.outputs.sha }}
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
@@ -50,23 +51,31 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Fetch the tag object and main
+      # Everything after this step builds the checkout, so the checkout must be
+      # the commit the tag names now. A tag moved after the push that started
+      # this run would otherwise pass the main check on its new commit while
+      # the gate tests, and publish builds, the old one.
+      - name: Refuse a lightweight tag, a tag not on main, or a checkout that is not the tag
+        id: tag
         run: |
           git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
           git fetch --no-tags origin "+refs/heads/main:refs/remotes/origin/main"
-      - name: Refuse a lightweight tag
-        run: |
           kind="$(git cat-file -t "refs/tags/${GITHUB_REF_NAME}")"
           if [ "$kind" != tag ]; then
             echo "::error::${GITHUB_REF_NAME} is a lightweight tag (${kind}); create it with git tag -a"
             exit 1
           fi
-      - name: Refuse a tag that is not on main
-        run: |
-          if ! git merge-base --is-ancestor "refs/tags/${GITHUB_REF_NAME}^{commit}" origin/main; then
-            echo "::error::${GITHUB_REF_NAME} is not an ancestor of origin/main"
+          sha="$(git rev-parse "refs/tags/${GITHUB_REF_NAME}^{commit}")"
+          head="$(git rev-parse HEAD)"
+          if [ "$head" != "$sha" ] || [ "$GITHUB_SHA" != "$sha" ]; then
+            echo "::error::${GITHUB_REF_NAME} now points at ${sha}, but this run checked out ${head} (GITHUB_SHA ${GITHUB_SHA}); the tag moved, so tag a new version instead"
             exit 1
           fi
+          if ! git merge-base --is-ancestor "$sha" origin/main; then
+            echo "::error::${GITHUB_REF_NAME} points at ${sha}, which is not an ancestor of origin/main"
+            exit 1
+          fi
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
           toolchain: stable
@@ -112,7 +121,17 @@ jobs:
           egress-policy: audit
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
+          ref: ${{ needs.gate.outputs.sha }}
           persist-credentials: false
+      - name: Refuse a tag moved since the gate
+        env:
+          SHA: ${{ needs.gate.outputs.sha }}
+        run: |
+          now="$(git ls-remote origin "refs/tags/${GITHUB_REF_NAME}^{}" | cut -f1)"
+          if [ "$now" != "$SHA" ]; then
+            echo "::error::${GITHUB_REF_NAME} now points at '${now}', not the gated commit ${SHA}; tag a new version instead"
+            exit 1
+          fi
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
           toolchain: stable
@@ -229,6 +248,7 @@ jobs:
           egress-policy: audit
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
+          ref: ${{ needs.gate.outputs.sha }}
           persist-credentials: false
       - name: Create the GitHub release from the changelog section
         env:
