@@ -1,9 +1,10 @@
-//! The crate carries its own LICENSE and NOTICE, so both travel in the
-//! published `.crate`: Apache-2.0 asks that the NOTICE go with every
-//! redistribution, and cargo packages only files under the crate directory.
+//! The crate directory holds its own LICENSE and NOTICE, because cargo
+//! packages only files under the crate directory and Apache-2.0 asks that the
+//! NOTICE go with every redistribution. These tests read the files on disk;
+//! whether cargo puts them in the `.crate` is checked by `tests/package.rs`.
 //!
 //! In the repository the copies must match the workspace root byte for byte.
-//! Built from the published `.crate`, where there is no workspace root, only
+//! Built from the extracted `.crate`, where there is no workspace root, only
 //! the crate's own copies are checked.
 
 use std::fs;
@@ -16,7 +17,7 @@ fn crate_dir() -> PathBuf {
 }
 
 #[test]
-fn the_crate_carries_its_license_and_notice() {
+fn the_crate_directory_holds_a_license_and_notice() {
     for file in FILES {
         let path = crate_dir().join(file);
         let text = fs::read_to_string(&path)
