@@ -41,6 +41,6 @@ A published version cannot be deleted or overwritten. If it is broken, yank it s
 cargo yank --version 0.1.0-alpha.1 wesley-typescript-syntax
 ```
 
-`cargo yank --undo --version 0.1.0-alpha.1 wesley-typescript-syntax` reverses a yank. Do not delete the tag. Record the yank in CHANGELOG.md by appending ` [YANKED]` to the version's heading and saying why under it; CHANGELOG.md is the record of a yank in every case.
+`cargo yank --undo --version 0.1.0-alpha.1 wesley-typescript-syntax` reverses a yank. Do not delete the tag. Record the yank in CHANGELOG.md by adding `[YANKED]` after the version in its heading, separated by a space, and saying why under it; CHANGELOG.md is the record of a yank in every case. If you undo a yank, remove `[YANKED]` from the heading, keep the reason, and add a line saying when and why the yank was reversed, so the changelog records both.
 
-If the version has a GitHub release, also edit it to say the version is yanked and why. If it has none, because `verify` failed and `github-release` never ran, do not create one: a release would announce a version nobody should use. The tag, the CHANGELOG.md entry and the failed workflow run are the record.
+If the version has a GitHub release, also edit it to say the version is yanked and why, and after undoing a yank, edit it again to say the version is available. If it has none, because `verify` failed and `github-release` never ran, do not create one: a release would announce a version nobody should use. The tag, the CHANGELOG.md entry and the failed workflow run are the record.
