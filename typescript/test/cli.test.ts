@@ -153,6 +153,25 @@ describe("standalone TypeScript target", () => {
     )).toBe(true);
   });
 
+  test("keeps codec byte buffers distinct from a Uint8Array model", async () => {
+    const input = JSON.stringify({
+      version: "1.0.0",
+      types: [{
+        name: "Uint8Array",
+        kind: "OBJECT",
+        directives: {},
+        fields: [{ name: "label", directives: {}, type: { base: "String", nullable: false, isList: false } }],
+      }],
+    });
+    const result = await run(["--human", "--le-binary", "--codec-import", "./le-runtime.ts"], input);
+    expect(result.code).toBe(0);
+    expect(result.stderr).toBe("");
+    const source = checkModule(result.stdout);
+    expect(source?.statements.some(
+      (item) => ts.isInterfaceDeclaration(item) && item.name.text === "Uint8Array2",
+    )).toBe(true);
+  });
+
   test("reports unsupported LE-binary defaults before writing generated source", async () => {
     const fixture = (name: string) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
     const result = await run([
@@ -198,6 +217,14 @@ describe("standalone TypeScript target", () => {
       for (const [invalid, message] of [
         [{ ...operation, resultType: { ...operation.resultType, base: "MissingType" } }, "MissingType"],
         [{ ...operation, arguments: [id, id] }, "Duplicate argument id"],
+        [{ ...operation, resultType: { ...operation.resultType, base: "String" } }, "Result type"],
+        [{
+          ...operation,
+          arguments: [
+            { ...id, type: { ...id.type, base: "Int" } },
+            { ...id, name: "limit", type: { ...id.type, base: "Int" }, defaultValue: 10 },
+          ],
+        }, "Operation arguments"],
       ] as const) {
         await Bun.write(listing, JSON.stringify([invalid]));
         const result = await run(["--human", "--operations", listing, ir]);
@@ -264,10 +291,11 @@ function lines(output: string): unknown[] {
 }
 
 function checkModule(text: string): ts.SourceFile | undefined {
-  const filename = "generated.ts";
+  const filename = fileURLToPath(new URL("./fixtures/generated.ts", import.meta.url));
   const options = {
     strict: true,
     noEmit: true,
+    allowImportingTsExtensions: true,
     types: [],
     target: ts.ScriptTarget.ES2022,
   };

@@ -29,6 +29,7 @@ const runtimeNames = [
   "RuntimeCodecError",
   "RuntimeReader",
   "RuntimeWriter",
+  "Uint8Array",
 ];
 
 // Match the published wesley-emit-codec plan's field order and value wrappers.

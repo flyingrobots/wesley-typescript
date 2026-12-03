@@ -20,6 +20,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
   The compiler printer formats switch branches and types, and the generated
   codecs use quoted property names and bracket access. The golden request
   encodes to the same bytes as the Rust target.
+- Reject an operation listing whose result type, argument types, defaults
+  or argument order disagree with the IR. Reserve `Uint8Array` for the
+  codec runtime's byte buffers.
 
 ## [0.1.0-alpha.1] - 2026-11-26
 
