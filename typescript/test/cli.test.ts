@@ -48,7 +48,7 @@ describe("standalone TypeScript target", () => {
       enumValues: ["VALUE"],
       directives: {},
     });
-    const fields = ["get", "_get", "string", "_string"].map((base, index) => ({
+    const fields = ["get", "_get", "string", "_string", "bigint", "_bigint"].map((base, index) => ({
       name: `field${index}`,
       type: { base, isList: false, nullable: false },
       directives: {},
@@ -60,6 +60,8 @@ describe("standalone TypeScript target", () => {
         enumType("_get"),
         enumType("string"),
         enumType("_string"),
+        enumType("bigint"),
+        enumType("_bigint"),
         { name: "Model", kind: "OBJECT", fields, directives: {} },
       ],
     });

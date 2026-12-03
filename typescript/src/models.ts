@@ -127,7 +127,7 @@ function identifierName(name: string): boolean {
 type TypeName = (source: string) => string;
 
 const reservedTypeNames = new Set([
-  "any", "as", "await", "boolean", "break", "case", "catch", "class",
+  "any", "as", "await", "bigint", "boolean", "break", "case", "catch", "class",
   "const", "continue", "debugger", "declare", "default", "delete", "do", "else",
   "enum", "export", "extends", "false", "finally", "for", "from", "function",
   "if", "implements", "import", "in", "infer", "instanceof", "interface", "keyof",
