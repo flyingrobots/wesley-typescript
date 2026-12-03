@@ -212,25 +212,21 @@ impl Builder {
                 check_reference(name)?;
                 reference(name, None)
             }
-            TsType::ReadonlyArray(_) | TsType::GenericRef { .. } => {
-                keyword(ast::TsKeywordTypeKind::TsUnknownKeyword)
+            TsType::GenericRef { name, arguments } => {
+                check_reference(name)?;
+                let arguments = arguments
+                    .iter()
+                    .map(|argument| self.ty(argument))
+                    .collect::<Result<Vec<_>, _>>()?;
+                let params = (!arguments.is_empty()).then_some(arguments);
+                reference(name, params)
             }
-            TsType::Array(element) => {
-                let element = self.ty(element)?;
-                let element = match element {
-                    ast::TsType::TsUnionOrIntersectionType(_) => {
-                        ast::TsType::TsParenthesizedType(ast::TsParenthesizedType {
-                            span: DUMMY_SP,
-                            type_ann: Box::new(element),
-                        })
-                    }
-                    other => other,
-                };
-                ast::TsType::TsArrayType(ast::TsArrayType {
-                    span: DUMMY_SP,
-                    elem_type: Box::new(element),
-                })
-            }
+            TsType::Array(element) => array(self.ty(element)?),
+            TsType::ReadonlyArray(element) => ast::TsType::TsTypeOperator(ast::TsTypeOperator {
+                span: DUMMY_SP,
+                op: ast::TsTypeOperatorOp::ReadOnly,
+                type_ann: Box::new(array(self.ty(element)?)),
+            }),
             TsType::Union(members) => {
                 if members.is_empty() {
                     return Err(Error::EmptyUnion);
@@ -333,6 +329,23 @@ fn literal(lit: ast::TsLit) -> ast::TsType {
     ast::TsType::TsLitType(ast::TsLitType {
         span: DUMMY_SP,
         lit,
+    })
+}
+
+fn array(element: ast::TsType) -> ast::TsType {
+    // Array suffixes bind more tightly than unions and type operators.
+    let element = match element {
+        ast::TsType::TsUnionOrIntersectionType(_) | ast::TsType::TsTypeOperator(_) => {
+            ast::TsType::TsParenthesizedType(ast::TsParenthesizedType {
+                span: DUMMY_SP,
+                type_ann: Box::new(element),
+            })
+        }
+        other => other,
+    };
+    ast::TsType::TsArrayType(ast::TsArrayType {
+        span: DUMMY_SP,
+        elem_type: Box::new(element),
     })
 }
 
