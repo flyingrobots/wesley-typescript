@@ -29,6 +29,15 @@ wesley schema operations --schema schema.graphql --json --human > schema.operati
 bun typescript/src/cli.ts --human --operations schema.operations.json schema.ir.json
 ```
 
+Pass `--le-binary` to generate the little-endian codec module. Its runtime
+must export `CodecError`, `Reader` and `Writer`. Use `--codec-import` to set
+the module specifier when the runtime is at a different path from
+`../../codec.js`.
+
+The CLI reports unsupported LE-binary requests for non-null operation
+arguments with defaults. The shared wire format for omission is tracked in
+[Wesley #985](https://github.com/flyingrobots/wesley/issues/985).
+
 ## Status
 
 `crates/wesley-emit-typescript` is Wesley's TypeScript emitter, moved here with its history from flyingrobots/wesley at `bfff0f9a` (0.3.0-alpha.4) rather than rewritten. Its tests pass here against the published `wesley-core` 0.3.0-alpha.4. Wesley keeps its own copy until flyingrobots/wesley#882 removes it.

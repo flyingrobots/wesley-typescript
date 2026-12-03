@@ -1,4 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import { mkdtemp, rmdir, unlink } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import ts from "typescript";
@@ -126,11 +129,86 @@ describe("standalone TypeScript target", () => {
     checkModule(output.stdout);
   });
 
+  test("emits operation codecs from published IR and operation listings", async () => {
+    const fixture = (name: string) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
+    const args = [
+      "--human",
+      "--le-binary",
+      "--codec-import",
+      "./le-runtime.ts",
+      "--operations",
+      fixture("le-binary.operations.json"),
+      fixture("le-binary.ir.json"),
+    ];
+    const output = await run(args);
+    expect(output.stderr).toBe("");
+    expect(output.code).toBe(0);
+    expect(await run(args)).toEqual(output);
+    expect(output.stdout).toBe(
+      await Bun.file(new URL("./fixtures/le-binary.generated.ts", import.meta.url)).text(),
+    );
+    const source = ts.createSourceFile("codecs.ts", output.stdout, ts.ScriptTarget.Latest);
+    expect(source.statements.some(
+      (item) => ts.isFunctionDeclaration(item) && item.name?.text === "encodeMakeWidgetVars",
+    )).toBe(true);
+  });
+
+  test("reports unsupported LE-binary defaults before writing generated source", async () => {
+    const fixture = (name: string) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
+    const result = await run([
+      "--le-binary",
+      "--operations",
+      fixture("custom-root.operations.json"),
+      fixture("custom-root.ir.json"),
+    ]);
+    expect(result.code).not.toBe(0);
+    expect(result.stdout).toBe("");
+    const [error] = lines(result.stderr);
+    expect(error).toMatchObject({ kind: "error" });
+    expect(result.stderr).toContain("Store.order(limit:)");
+  });
+
   test("rejects an operations flag without its own value", async () => {
     const result = await run(["--operations", "--human", fileURLToPath(fixture)]);
     expect(result.code).not.toBe(0);
     expect(result.stdout).toBe("");
     expect(result.stderr.trim()).toBe("--operations requires a file path");
+  });
+
+  test("checks operation option values before displaying help", async () => {
+    for (const args of [["--help", "--operations"], ["--operations", "--help"]]) {
+      const result = await run(["--human", ...args]);
+      expect(result.code).not.toBe(0);
+      expect(result.stdout).toBe("");
+      expect(result.stderr.trim()).toBe("--operations requires a file path");
+    }
+  });
+
+  test("rejects operation listings with invalid references or duplicate arguments", async () => {
+    const ir = fileURLToPath(new URL("./fixtures/custom-root.ir.json", import.meta.url));
+    const dir = await mkdtemp(join(tmpdir(), "wesley-typescript-operations-"));
+    const listing = join(dir, "operations.json");
+    const id = { name: "id", type: { base: "ID", nullable: false, isList: false }, directives: {} };
+    const operation = {
+      operationType: "QUERY", rootTypeName: "Store", fieldName: "order", directives: {},
+      resultType: { base: "Order", nullable: true, isList: false },
+      arguments: [id],
+    };
+    try {
+      for (const [invalid, message] of [
+        [{ ...operation, resultType: { ...operation.resultType, base: "MissingType" } }, "MissingType"],
+        [{ ...operation, arguments: [id, id] }, "Duplicate argument id"],
+      ] as const) {
+        await Bun.write(listing, JSON.stringify([invalid]));
+        const result = await run(["--human", "--operations", listing, ir]);
+        expect(result.code).not.toBe(0);
+        expect(result.stdout).toBe("");
+        expect(result.stderr).toContain(message);
+      }
+    } finally {
+      await unlink(listing);
+      await rmdir(dir);
+    }
   });
 
   test("rejects an unsupported version without emitting source", async () => {

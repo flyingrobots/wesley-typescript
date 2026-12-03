@@ -16,6 +16,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Pass `--operations` with Wesley's operation listing to generate request
   types, response aliases and operation metadata. The compiler printer
   adds indentation around metadata and quotes its directive keys.
+- Pass `--le-binary` to generate codec declarations and runtime ports.
+  The compiler printer formats switch branches and types, and the generated
+  codecs use quoted property names and bracket access. The golden request
+  encodes to the same bytes as the Rust target.
 
 ## [0.1.0-alpha.1] - 2026-11-26
 

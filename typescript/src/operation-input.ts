@@ -1,5 +1,5 @@
 import operationSchema from "../schemas/operations.schema.json";
-import type { TypeReference } from "./generated/ir.ts";
+import type { TypeDefinition, TypeReference } from "./generated/ir.ts";
 import { compileSchema } from "./ir.ts";
 
 export interface OperationArgument {
@@ -20,10 +20,74 @@ export interface SchemaOperation {
 
 const validate = compileSchema<SchemaOperation[]>(operationSchema);
 
-export function readOperations(text: string): SchemaOperation[] {
+export function readOperations(text: string, models: TypeDefinition[]): SchemaOperation[] {
   const listing: unknown = JSON.parse(text);
-  if (validate(listing)) {
-    return listing;
+  if (!validate(listing)) {
+    throw new Error(`Invalid Wesley operation listing: ${validate.errors?.map((error) => error.message).join(", ") ?? "validation failed"}`);
   }
-  throw new Error(`Invalid Wesley operation listing: ${validate.errors?.map((error) => error.message).join(", ") ?? "validation failed"}`);
+  validateReferences(listing, models);
+  return listing;
+}
+
+const builtins = ["Boolean", "Float", "ID", "Int", "String"];
+
+function validateReferences(listing: SchemaOperation[], models: TypeDefinition[]): void {
+  const definitions = new Map(models.map((model) => [model.name, model]));
+  const known = new Set([...definitions.keys(), ...builtins]);
+  const operationKeys = new Set<string>();
+  for (const operation of listing) {
+    const description = `${operation.rootTypeName}.${operation.fieldName}`;
+    const key = `${operation.operationType}:${description}`;
+    if (operationKeys.has(key)) {
+      throw new Error(`Duplicate operation ${description}`);
+    }
+    operationKeys.add(key);
+    const root = definitions.get(operation.rootTypeName);
+    if (root?.kind !== "OBJECT" ||
+        !root.fields?.some((field) => field.name === operation.fieldName)) {
+      throw new Error(`Operation ${description} has no matching root field in the IR`);
+    }
+    const argumentNames = new Set<string>();
+    for (const argument of operation.arguments) {
+      if (argumentNames.has(argument.name)) {
+        throw new Error(`Duplicate argument ${argument.name} in operation ${description}`);
+      }
+      argumentNames.add(argument.name);
+    }
+    const missing = [operation.resultType.base, ...operation.arguments.map((arg) => arg.type.base)]
+      .find((name) => !known.has(name));
+    if (missing !== undefined) {
+      throw new Error(`Unknown type ${missing} in operation ${description}`);
+    }
+  }
+}
+
+export function bindingOnlyRoots(models: TypeDefinition[], operations: SchemaOperation[]): Set<string> {
+  const hidden = new Set(operations.map((operation) => operation.rootTypeName));
+  if (hidden.size === 0) {
+    return hidden;
+  }
+  const definitions = new Map(models.map((model) => [model.name, model]));
+  const references = models.filter((model) => !hidden.has(model.name)).flatMap(modelReferences);
+  for (const operation of operations) {
+    references.push(operation.resultType.base, ...operation.arguments.map((arg) => arg.type.base));
+  }
+  // Retaining one root can make other roots reachable through its fields.
+  for (const name of references) {
+    if (hidden.delete(name)) {
+      const model = definitions.get(name);
+      if (model) {
+        references.push(...modelReferences(model));
+      }
+    }
+  }
+  return hidden;
+}
+
+function modelReferences(model: TypeDefinition): string[] {
+  return [
+    ...(model.fields ?? []).map((field) => field.type.base),
+    ...(model.unionMembers ?? []),
+    ...(model.implements ?? []),
+  ];
 }

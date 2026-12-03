@@ -4,11 +4,13 @@ import resultSchema from "../schemas/result.json";
 import schemaSchema from "../schemas/schema.json";
 import { readIr } from "./ir.ts";
 import { emitModels } from "./models.ts";
+import { emitLeBinary } from "./le-binary.ts";
 import { readOperations } from "./operation-input.ts";
 
 const help = [
   "Usage: wesley-typescript [--human | --humanize] [--operations FILE] [IR_FILE | -]",
   "Read Wesley IR from a file or standard input and emit TypeScript declarations.",
+  "Use --le-binary to emit codecs, with optional --codec-import MODULE.",
   "Use --schema for the JSON Lines output schemas.",
 ].join("\n");
 const schemas = [resultSchema, errorSchema, helpSchema, schemaSchema];
@@ -24,8 +26,16 @@ function record(kind: "result" | "error" | "help" | "schema", value: unknown): s
   });
 }
 
-function parseOptions(args: string[]): { command: "help" | "schema" | "emit"; input?: string; operations?: string } {
-  const options: ReturnType<typeof parseOptions> = { command: "emit" };
+interface Options {
+  command: "help" | "schema" | "emit";
+  input?: string;
+  operations?: string;
+  leBinary?: boolean;
+  codecImport?: string;
+}
+
+function parseOptions(args: string[]): Options {
+  const options: Options = { command: "emit" };
   const argumentsInOrder = args.values();
   for (const arg of argumentsInOrder) {
     switch (arg) {
@@ -34,9 +44,26 @@ function parseOptions(args: string[]): { command: "help" | "schema" | "emit"; in
         break;
       case "--help":
       case "-h":
-        return { command: "help" };
       case "--schema":
-        return { command: "schema" };
+        if (options.command !== "emit") {
+          throw new Error("Choose one of --help and --schema");
+        }
+        options.command = arg === "--schema" ? "schema" : "help";
+        break;
+      case "--le-binary":
+        options.leBinary = true;
+        break;
+      case "--codec-import": {
+        if (options.codecImport !== undefined) {
+          throw new Error("--codec-import may be passed once");
+        }
+        const specifier = argumentsInOrder.next().value;
+        if (specifier === undefined || specifier.startsWith("-") || specifier.length === 0) {
+          throw new Error("--codec-import requires a module specifier");
+        }
+        options.codecImport = specifier;
+        break;
+      }
       case "--operations": {
         if (options.operations !== undefined) {
           throw new Error("--operations may be passed once");
@@ -58,11 +85,19 @@ function parseOptions(args: string[]): { command: "help" | "schema" | "emit"; in
         options.input = arg;
     }
   }
+  if (options.command !== "emit" &&
+      (options.input !== undefined || options.operations !== undefined ||
+       options.codecImport !== undefined || options.leBinary)) {
+    throw new Error("Help and schema options do not take generation arguments");
+  }
+  if (options.codecImport !== undefined && !options.leBinary) {
+    throw new Error("--codec-import requires --le-binary");
+  }
   return options;
 }
 
 async function run(): Promise<void> {
-  const { command, input, operations } = parseOptions(args);
+  const { command, input, operations, leBinary, codecImport } = parseOptions(args);
   if (command === "help") {
     console.log(human ? help : record("help", help));
     if (!human) {
@@ -83,8 +118,10 @@ async function run(): Promise<void> {
     return;
   }
   const ir = readIr(await (input === undefined || input === "-" ? Bun.stdin : Bun.file(input)).text());
-  const listing = operations === undefined ? [] : readOperations(await Bun.file(operations).text());
-  const output = emitModels(ir, listing);
+  const listing = operations === undefined
+    ? []
+    : readOperations(await Bun.file(operations).text(), ir.types);
+  const output = leBinary ? emitLeBinary(ir, listing, codecImport) : emitModels(ir, listing);
   if (human) {
     await Bun.write(Bun.stdout, output);
   } else {

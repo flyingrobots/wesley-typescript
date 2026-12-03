@@ -5,6 +5,7 @@ import type {
   TypeReference,
   WesleyDomainEmptyCanonicalIR,
 } from "./generated/ir.ts";
+import { bindingOnlyRoots } from "./operation-input.ts";
 import type { SchemaOperation } from "./operation-input.ts";
 
 const { factory, SyntaxKind } = ts;
@@ -184,36 +185,6 @@ function claimName(stem: string, used: Set<string>): string {
   }
   used.add(emitted);
   return emitted;
-}
-
-function bindingOnlyRoots(models: TypeDefinition[], operations: SchemaOperation[]): Set<string> {
-  const hidden = new Set(operations.map((operation) => operation.rootTypeName));
-  if (hidden.size === 0) {
-    return hidden;
-  }
-  const definitions = new Map(models.map((model) => [model.name, model]));
-  const references = models.filter((model) => !hidden.has(model.name)).flatMap(modelReferences);
-  for (const operation of operations) {
-    references.push(operation.resultType.base, ...operation.arguments.map((arg) => arg.type.base));
-  }
-  // Retaining one root can make other roots reachable through its fields.
-  for (const name of references) {
-    if (hidden.delete(name)) {
-      const model = definitions.get(name);
-      if (model) {
-        references.push(...modelReferences(model));
-      }
-    }
-  }
-  return hidden;
-}
-
-function modelReferences(model: TypeDefinition): string[] {
-  return [
-    ...(model.fields ?? []).map((field) => field.type.base),
-    ...(model.unionMembers ?? []),
-    ...(model.implements ?? []),
-  ];
 }
 
 function operationBinding(
