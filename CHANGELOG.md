@@ -4,6 +4,13 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## Unreleased
 
+### Added
+
+- A standalone Bun program validates Wesley 0.4.0-alpha.2 IR from a file or
+  standard input and builds TypeScript declarations with the compiler API.
+  The TypeScript printer uses four-space indentation and prints declarations
+  without the blank lines used by the original Rust emitter.
+
 ## [0.1.0-alpha.1] - 2026-11-26
 
 The first crates.io release of `wesley-typescript-syntax`. `wesley-emit-typescript` is not released from this repository yet.

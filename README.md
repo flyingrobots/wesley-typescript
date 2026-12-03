@@ -4,6 +4,21 @@ A [Wesley](https://github.com/flyingrobots/wesley) target that emits TypeScript:
 
 Wesley compiles GraphQL SDL into an intermediate representation (IR), and does nothing else: it attaches no meaning to any directive and runs no targets. Every output language is its own repository, a standalone program and library that reads the IR (`wesley schema lower --json`). This one is a **generic** target: it emits TypeScript from a plain GraphQL schema without giving any directive a meaning, and it is the language tooling other targets (such as [wesley-parley](https://github.com/flyingrobots/wesley-parley)) render through. The decisions are recorded in flyingrobots/parley#116 and flyingrobots/wesley#882.
 
+## Generate TypeScript declarations
+
+Run the standalone target with Bun and a Wesley 0.4.0-alpha.2 IR document.
+
+```sh
+bun install --frozen-lockfile
+wesley schema lower --schema schema.graphql --json --human |
+  bun typescript/src/cli.ts --human
+```
+
+Pass an IR file as a positional argument to read it from disk. The default
+output is JSON Lines. Use `--human` for TypeScript source or `--schema`
+for the output schemas. The program validates the IR against the schema in
+the Wesley 0.4.0-alpha.2 release.
+
 ## Status
 
 `crates/wesley-emit-typescript` is Wesley's TypeScript emitter, moved here with its history from flyingrobots/wesley at `bfff0f9a` (0.3.0-alpha.4) rather than rewritten. Its tests pass here against the published `wesley-core` 0.3.0-alpha.4. Wesley keeps its own copy until flyingrobots/wesley#882 removes it.
