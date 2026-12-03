@@ -68,28 +68,69 @@ describe("standalone TypeScript target", () => {
     const result = await run(["--human"], input);
     expect(result.stderr).toBe("");
     expect(result.code).toBe(0);
-    const filename = "generated.ts";
-    const options = {
-      strict: true,
-      noEmit: true,
-      types: [],
-      target: ts.ScriptTarget.ES2022,
-    };
-    const host = ts.createCompilerHost(options);
-    const readSourceFile = host.getSourceFile;
-    host.getSourceFile = (name, language, ...args) =>
-      name === filename
-        ? ts.createSourceFile(name, result.stdout, language)
-        : readSourceFile(name, language, ...args);
-    const program = ts.createProgram([filename], options, host);
-    const errors = ts.getPreEmitDiagnostics(program).map((error) =>
-      ts.flattenDiagnosticMessageText(error.messageText, "\n"),
-    );
-    expect(errors).toEqual([]);
-    const source = program.getSourceFile(filename);
+    const source = checkModule(result.stdout);
     expect(source?.statements.some(
       (item) => ts.isTypeAliasDeclaration(item) && item.name.text === "get",
     )).toBe(true);
+  });
+
+  test("emits bindings from a separate operation listing for a custom root", async () => {
+    const operations = new URL("./fixtures/custom-root.operations.json", import.meta.url);
+    const ir = new URL("./fixtures/custom-root.ir.json", import.meta.url);
+    const result = await run([
+      "--human",
+      "--operations",
+      fileURLToPath(operations),
+      fileURLToPath(ir),
+    ]);
+    expect(result.stderr).toBe("");
+    expect(result.code).toBe(0);
+    const source = checkModule(result.stdout);
+    if (!source) {
+      throw new Error("TypeScript did not load the generated module");
+    }
+    const request = source.statements.find(
+      (item) => ts.isInterfaceDeclaration(item) && item.name.text === "QueryOrderRequest",
+    );
+    if (!request || !ts.isInterfaceDeclaration(request)) {
+      throw new Error("generated source did not contain QueryOrderRequest");
+    }
+    const limit = request.members.find(
+      (member) => ts.isPropertySignature(member) && member.name.getText(source) === "limit",
+    );
+    if (!limit || !ts.isPropertySignature(limit)) {
+      throw new Error("generated source did not contain the limit argument");
+    }
+    expect(limit.questionToken?.getText(source)).toBe("?");
+    expect(source.statements.some(
+      (item) => ts.isInterfaceDeclaration(item) && item.name.text === "Store",
+    )).toBe(true);
+    expect(source.statements.some(
+      (item) => ts.isTypeAliasDeclaration(item) && item.name.text === "QueryCurrentResponse",
+    )).toBe(true);
+  });
+
+  test("prints the operation binding golden deterministically and passes strict TypeScript", async () => {
+    const args = [
+      "--human",
+      "--operations",
+      fileURLToPath(new URL("./fixtures/operation-bindings.operations.json", import.meta.url)),
+      fileURLToPath(new URL("./fixtures/operation-bindings.ir.json", import.meta.url)),
+    ];
+    const output = await run(args);
+    expect(output.code).toBe(0);
+    expect(output.stderr).toBe("");
+    expect(await run(args)).toEqual(output);
+    const golden = new URL("./fixtures/operation-bindings.generated.ts", import.meta.url);
+    expect(output.stdout).toBe(await Bun.file(golden).text());
+    checkModule(output.stdout);
+  });
+
+  test("rejects an operations flag without its own value", async () => {
+    const result = await run(["--operations", "--human", fileURLToPath(fixture)]);
+    expect(result.code).not.toBe(0);
+    expect(result.stdout).toBe("");
+    expect(result.stderr.trim()).toBe("--operations requires a file path");
   });
 
   test("rejects an unsupported version without emitting source", async () => {
@@ -142,4 +183,26 @@ describe("standalone TypeScript target", () => {
 function lines(output: string): unknown[] {
   expect(output.endsWith("\n")).toBe(true);
   return output.trimEnd().split("\n").map((line): unknown => JSON.parse(line));
+}
+
+function checkModule(text: string): ts.SourceFile | undefined {
+  const filename = "generated.ts";
+  const options = {
+    strict: true,
+    noEmit: true,
+    types: [],
+    target: ts.ScriptTarget.ES2022,
+  };
+  const host = ts.createCompilerHost(options);
+  const readSourceFile = host.getSourceFile;
+  host.getSourceFile = (name, language, ...args) =>
+    name === filename
+      ? ts.createSourceFile(name, text, language)
+      : readSourceFile(name, language, ...args);
+  const program = ts.createProgram([filename], options, host);
+  const errors = ts.getPreEmitDiagnostics(program).map((error) =>
+    ts.flattenDiagnosticMessageText(error.messageText, "\n"),
+  );
+  expect(errors).toEqual([]);
+  return program.getSourceFile(filename);
 }

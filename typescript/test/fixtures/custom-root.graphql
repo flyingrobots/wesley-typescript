@@ -1,0 +1,3 @@
+schema { query: Store }
+type Store { order(id: ID!, limit: Int! = 10): Order, current: Store }
+type Order { store: Store! }

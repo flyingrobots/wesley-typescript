@@ -13,6 +13,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Distinct source type names remain distinct after TypeScript identifier
   escaping. For example, `string` becomes `_string2` when the schema also
   declares `_string`.
+- Pass `--operations` with Wesley's operation listing to generate request
+  types, response aliases and operation metadata. The compiler printer
+  adds indentation around metadata and quotes its directive keys.
 
 ## [0.1.0-alpha.1] - 2026-11-26
 

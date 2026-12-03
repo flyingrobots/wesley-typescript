@@ -1,0 +1,46 @@
+[
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Store",
+    "fieldName": "order",
+    "arguments": [
+      {
+        "name": "id",
+        "type": {
+          "base": "ID",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      },
+      {
+        "name": "limit",
+        "type": {
+          "base": "Int",
+          "nullable": false,
+          "isList": false
+        },
+        "defaultValue": 10,
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "Order",
+      "nullable": true,
+      "isList": false
+    },
+    "directives": {}
+  },
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Store",
+    "fieldName": "current",
+    "arguments": [],
+    "resultType": {
+      "base": "Store",
+      "nullable": true,
+      "isList": false
+    },
+    "directives": {}
+  }
+]

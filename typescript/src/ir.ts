@@ -8,7 +8,11 @@ import type { WesleyDomainEmptyCanonicalIR } from "./generated/ir.ts";
 // declared by the root. Ajv's strictRequired lint disallows that spelling.
 const ajv = new Ajv({ allErrors: true, strict: true, strictRequired: false, allowUnionTypes: true });
 addFormats(ajv);
-const validate = ajv.compile<WesleyDomainEmptyCanonicalIR>(schema);
+const validate = compileSchema<WesleyDomainEmptyCanonicalIR>(schema);
+
+export function compileSchema<T>(document: object) {
+  return ajv.compile<T>(document);
+}
 
 export function readIr(text: string): WesleyDomainEmptyCanonicalIR {
   const document: unknown = JSON.parse(text);

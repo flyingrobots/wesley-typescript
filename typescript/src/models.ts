@@ -1,11 +1,11 @@
 import ts from "typescript";
 
 import type {
-  Field,
   TypeDefinition,
   TypeReference,
   WesleyDomainEmptyCanonicalIR,
 } from "./generated/ir.ts";
+import type { SchemaOperation } from "./operation-input.ts";
 
 const { factory, SyntaxKind } = ts;
 const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
@@ -20,9 +20,16 @@ const builtins = new Map<string, ts.KeywordTypeSyntaxKind>([
 
 const exported = factory.createModifier(SyntaxKind.ExportKeyword);
 
-export function emitModels(ir: WesleyDomainEmptyCanonicalIR): string {
-  const typeName = allocateTypeNames(ir.types);
-  const declarations = ir.types.flatMap((model) => modelDeclaration(model, typeName));
+export function emitModels(
+  ir: WesleyDomainEmptyCanonicalIR,
+  operations: SchemaOperation[] = [],
+): string {
+  const hidden = bindingOnlyRoots(ir.types, operations);
+  const models = ir.types.filter((model) => !hidden.has(model.name));
+  const typeName = allocateTypeNames(models);
+  const used = new Set(models.map((model) => typeName(model.name)));
+  const declarations = models.flatMap((model) => modelDeclaration(model, typeName));
+  declarations.push(...operations.flatMap((operation) => operationBinding(operation, typeName, used)));
   const file = factory.createSourceFile(
     declarations,
     factory.createToken(SyntaxKind.EndOfFileToken),
@@ -61,21 +68,25 @@ function modelDeclaration(model: TypeDefinition, typeName: TypeName): ts.Stateme
           name,
           undefined,
           heritage,
-          (model.fields ?? []).map((field) => property(field, model.kind === "INPUT_OBJECT", typeName)),
+          (model.fields ?? []).map((field) => property(field, model.kind === "INPUT_OBJECT" && field.type.nullable, typeName)),
         ),
       ];
     }
   }
 }
 
-function property(field: Field, input: boolean, typeName: TypeName): ts.PropertySignature {
+function property(
+  field: { name: string; type: TypeReference },
+  optional: boolean,
+  typeName: TypeName,
+): ts.PropertySignature {
   const name = identifierName(field.name)
     ? factory.createIdentifier(field.name)
     : factory.createStringLiteral(field.name);
   return factory.createPropertySignature(
     undefined,
     name,
-    input && field.type.nullable ? factory.createToken(SyntaxKind.QuestionToken) : undefined,
+    optional ? factory.createToken(SyntaxKind.QuestionToken) : undefined,
     typeReference(field.type, typeName),
   );
 }
@@ -158,15 +169,130 @@ function allocateTypeNames(models: TypeDefinition[]): TypeName {
       continue;
     }
     const stem = escapeTypeName(model.name);
-    let emitted = stem;
-    let suffix = 2;
-    while (used.has(emitted)) {
-      emitted = `${stem}${suffix}`;
-      suffix += 1;
-    }
-    escaped.set(model.name, emitted);
-    used.add(emitted);
+    escaped.set(model.name, claimName(stem, used));
   }
   return (source) =>
     escaped.get(source) ?? (acceptsTypeName(source) ? source : escapeTypeName(source));
+}
+
+function claimName(stem: string, used: Set<string>): string {
+  let emitted = stem;
+  let suffix = 2;
+  while (used.has(emitted)) {
+    emitted = `${stem}${suffix}`;
+    suffix += 1;
+  }
+  used.add(emitted);
+  return emitted;
+}
+
+function bindingOnlyRoots(models: TypeDefinition[], operations: SchemaOperation[]): Set<string> {
+  const hidden = new Set(operations.map((operation) => operation.rootTypeName));
+  if (hidden.size === 0) {
+    return hidden;
+  }
+  const definitions = new Map(models.map((model) => [model.name, model]));
+  const references = models.filter((model) => !hidden.has(model.name)).flatMap(modelReferences);
+  for (const operation of operations) {
+    references.push(operation.resultType.base, ...operation.arguments.map((arg) => arg.type.base));
+  }
+  // Retaining one root can make other roots reachable through its fields.
+  for (const name of references) {
+    if (hidden.delete(name)) {
+      const model = definitions.get(name);
+      if (model) {
+        references.push(...modelReferences(model));
+      }
+    }
+  }
+  return hidden;
+}
+
+function modelReferences(model: TypeDefinition): string[] {
+  return [
+    ...(model.fields ?? []).map((field) => field.type.base),
+    ...(model.unionMembers ?? []),
+    ...(model.implements ?? []),
+  ];
+}
+
+function operationBinding(
+  operation: SchemaOperation,
+  typeName: TypeName,
+  used: Set<string>,
+): ts.Statement[] {
+  const scope = operation.operationType.toLowerCase();
+  const head = upperFirst(scope) + upperFirst(operation.fieldName);
+  const request = claimName(head + "Request", used);
+  const response = claimName(head + "Response", used);
+  const binding = claimName(head + "Operation", used);
+  const metadataName = claimName(scope + upperFirst(operation.fieldName) + "Operation", used);
+  const fields = operation.arguments.map((arg) =>
+    property(arg, arg.type.nullable || Object.hasOwn(arg, "defaultValue"), typeName),
+  );
+  const metadata = factory.createObjectLiteralExpression([
+    factory.createPropertyAssignment("operationType", factory.createStringLiteral(operation.operationType)),
+    factory.createPropertyAssignment("fieldName", factory.createStringLiteral(operation.fieldName)),
+    factory.createPropertyAssignment("directives", jsonLiteral(operation.directives)),
+  ], true);
+  return [
+    factory.createInterfaceDeclaration([exported], request, undefined, undefined, fields),
+    typeAlias(response, typeReference(operation.resultType, typeName)),
+    factory.createVariableStatement(
+      [exported],
+      factory.createVariableDeclarationList([
+        factory.createVariableDeclaration(
+          metadataName,
+          undefined,
+          undefined,
+          factory.createAsExpression(metadata, factory.createTypeReferenceNode("const")),
+        ),
+      ], ts.NodeFlags.Const),
+    ),
+    typeAlias(binding, factory.createTypeLiteralNode([
+      factory.createPropertySignature(undefined, "request", undefined, named(request)),
+      factory.createPropertySignature(undefined, "response", undefined, named(response)),
+      factory.createPropertySignature(
+        undefined,
+        "metadata",
+        undefined,
+        factory.createTypeQueryNode(factory.createIdentifier(metadataName)),
+      ),
+    ])),
+  ];
+}
+
+function upperFirst(name: string): string {
+  return name.slice(0, 1).toUpperCase() + name.slice(1);
+}
+
+function jsonLiteral(value: unknown): ts.Expression {
+  if (value === null) {
+    return factory.createNull();
+  }
+  if (typeof value === "string") {
+    return factory.createStringLiteral(value);
+  }
+  if (typeof value === "boolean") {
+    return value ? factory.createTrue() : factory.createFalse();
+  }
+  if (typeof value === "number" && Number.isFinite(value)) {
+    const unsigned = factory.createNumericLiteral(Math.abs(value));
+    return value < 0 ? factory.createPrefixUnaryExpression(SyntaxKind.MinusToken, unsigned) : unsigned;
+  }
+  if (Array.isArray(value)) {
+    return factory.createArrayLiteralExpression(value.map(jsonLiteral));
+  }
+  if (typeof value === "object") {
+    const entries: [string, unknown][] = Object.entries(value);
+    return factory.createObjectLiteralExpression(entries.map(([key, item]) =>
+      factory.createPropertyAssignment(
+        key === "__proto__"
+          ? factory.createComputedPropertyName(factory.createStringLiteral(key))
+          : factory.createStringLiteral(key),
+        jsonLiteral(item),
+      ),
+    ));
+  }
+  throw new Error("Operation directive metadata contains a non-JSON value");
 }

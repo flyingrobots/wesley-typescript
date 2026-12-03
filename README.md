@@ -19,6 +19,16 @@ output is JSON Lines. Use `--human` for TypeScript source or `--schema`
 for the output schemas. The program validates the IR against the schema in
 the Wesley 0.4.0-alpha.2 release.
 
+For request and response bindings, pass the operation listing from the
+same GraphQL schema. It supplies the root type names, including custom
+query, mutation and subscription roots.
+
+```sh
+wesley schema lower --schema schema.graphql --json --human > schema.ir.json
+wesley schema operations --schema schema.graphql --json --human > schema.operations.json
+bun typescript/src/cli.ts --human --operations schema.operations.json schema.ir.json
+```
+
 ## Status
 
 `crates/wesley-emit-typescript` is Wesley's TypeScript emitter, moved here with its history from flyingrobots/wesley at `bfff0f9a` (0.3.0-alpha.4) rather than rewritten. Its tests pass here against the published `wesley-core` 0.3.0-alpha.4. Wesley keeps its own copy until flyingrobots/wesley#882 removes it.

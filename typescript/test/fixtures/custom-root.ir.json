@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Order",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "store",
+          "type": {
+            "base": "Store",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Store",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "order",
+          "type": {
+            "base": "Order",
+            "nullable": true,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "id",
+              "type": {
+                "base": "ID",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            },
+            {
+              "name": "limit",
+              "type": {
+                "base": "Int",
+                "nullable": false,
+                "isList": false
+              },
+              "defaultValue": 10,
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        },
+        {
+          "name": "current",
+          "type": {
+            "base": "Store",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    }
+  ]
+}
