@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flyingrobots.dev/wesley-typescript/schemas/operations/1.0.0",
+  "title": "Wesley operation listing",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["operationType", "rootTypeName", "fieldName", "arguments", "resultType", "directives"],
+    "properties": {
+      "operationType": { "enum": ["QUERY", "MUTATION", "SUBSCRIPTION"] },
+      "rootTypeName": { "type": "string", "pattern": "^[_A-Za-z][_0-9A-Za-z]*$" },
+      "fieldName": { "type": "string", "pattern": "^[_A-Za-z][_0-9A-Za-z]*$" },
+      "arguments": {
+        "type": "array",
+        "items": { "$ref": "#/definitions/Argument" }
+      },
+      "resultType": { "$ref": "https://wesley.dev/schemas/ir.schema.json#/definitions/TypeReference" },
+      "directives": { "type": "object" }
+    }
+  },
+  "definitions": {
+    "Argument": {
+      "type": "object",
+      "required": ["name", "type", "directives"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[_A-Za-z][_0-9A-Za-z]*$" },
+        "type": { "$ref": "https://wesley.dev/schemas/ir.schema.json#/definitions/TypeReference" },
+        "defaultValue": true,
+        "directives": { "type": "object" }
+      }
+    }
+  }
+}

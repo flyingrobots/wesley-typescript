@@ -1,0 +1,177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://wesley.dev/schemas/ir.schema.json",
+  "title": "Wesley Domain-Empty Canonical IR",
+  "description": "Normalized semantic representation of GraphQL SDL. Preserves types, fields, and directives without target-specific semantics.",
+  "type": "object",
+  "required": ["version", "types"],
+  "properties": {
+    "version": { "type": "string", "enum": ["1.0.0", "1.1.0"] },
+    "metadata": { "$ref": "#/definitions/Metadata" },
+    "types": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/TypeDefinition" }
+    },
+    "enumValueDirectives": {
+      "description": "In IR 1.1.0, directive applications keyed by enum, then member name.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/DirectiveApplication" }
+        }
+      }
+    },
+    "directiveDefinitions": {
+      "type": "array",
+      "description": "Directive definitions declared in the schema document, sorted by canonical name. Absent when the schema declares none.",
+      "items": { "$ref": "#/definitions/DirectiveDefinition" }
+    }
+  },
+  "if": { "properties": { "version": { "const": "1.0.0" } } },
+  "then": { "not": { "required": ["enumValueDirectives"] } },
+  "additionalProperties": false,
+  "definitions": {
+    "DirectiveApplication": {
+      "type": "object",
+      "required": ["name", "arguments"],
+      "properties": {
+        "name": { "type": "string" },
+        "arguments": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "Metadata": {
+      "type": "object",
+      "properties": {
+        "sourceHash": { "type": ["string", "null"] },
+        "generatedAt": { "type": ["string", "null"], "format": "date-time" },
+        "units": { "type": "array", "items": { "$ref": "#/definitions/UnitMeta" } }
+      },
+      "additionalProperties": false
+    },
+    "UnitMeta": {
+      "type": "object",
+      "required": ["id", "hash"],
+      "properties": {
+        "id": { "type": "string" },
+        "package": { "type": "string" },
+        "hash": { "type": "string" }
+      }
+    },
+    "TypeDefinition": {
+      "type": "object",
+      "required": ["name", "kind", "directives"],
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "enum": ["OBJECT", "INTERFACE", "UNION", "ENUM", "SCALAR", "INPUT_OBJECT"] },
+        "description": { "type": "string" },
+        "directives": { "$ref": "#/definitions/DirectiveMap" },
+        "fields": { "type": "array", "items": { "$ref": "#/definitions/Field" } },
+        "enumValues": { "type": "array", "items": { "type": "string" } },
+        "implements": { "type": "array", "items": { "type": "string" } },
+        "unionMembers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "Field": {
+      "type": "object",
+      "required": ["name", "type", "directives"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "$ref": "#/definitions/TypeReference" },
+        "arguments": { "type": "array", "items": { "$ref": "#/definitions/InputValueDefinition" } },
+        "defaultValue": {
+          "description": "The declared default for an input field, in the same JSON form as directive argument values."
+        },
+        "directives": { "$ref": "#/definitions/DirectiveMap" }
+      }
+    },
+    "TypeReference": {
+      "type": "object",
+      "required": ["base", "nullable", "isList"],
+      "properties": {
+        "base": { "type": "string" },
+        "nullable": { "type": "boolean" },
+        "isList": { "type": "boolean" },
+        "listItemNullable": { "type": "boolean" },
+        "listWrappers": { "type": "array", "items": { "$ref": "#/definitions/TypeListWrapper" } },
+        "leafNullable": { "type": "boolean" }
+      }
+    },
+    "TypeListWrapper": {
+      "type": "object",
+      "required": ["nullable"],
+      "properties": {
+        "nullable": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "DirectiveDefinition": {
+      "type": "object",
+      "required": ["name", "locations", "repeatable"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "arguments": {
+          "type": "array",
+          "description": "Declared arguments, in declaration order.",
+          "items": { "$ref": "#/definitions/InputValueDefinition" }
+        },
+        "locations": {
+          "type": "array",
+          "description": "Sorted, unique locations where the directive may be used.",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "ARGUMENT_DEFINITION",
+              "ENUM",
+              "ENUM_VALUE",
+              "FIELD",
+              "FIELD_DEFINITION",
+              "FRAGMENT_DEFINITION",
+              "FRAGMENT_SPREAD",
+              "INLINE_FRAGMENT",
+              "INPUT_FIELD_DEFINITION",
+              "INPUT_OBJECT",
+              "INTERFACE",
+              "MUTATION",
+              "OBJECT",
+              "QUERY",
+              "SCALAR",
+              "SCHEMA",
+              "SUBSCRIPTION",
+              "UNION",
+              "VARIABLE_DEFINITION"
+            ]
+          }
+        },
+        "repeatable": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "InputValueDefinition": {
+      "type": "object",
+      "required": ["name", "type", "directives"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "$ref": "#/definitions/TypeReference" },
+        "defaultValue": {
+          "description": "The declared default, in the same JSON form as directive argument values."
+        },
+        "directives": { "$ref": "#/definitions/DirectiveMap" }
+      },
+      "additionalProperties": false
+    },
+    "DirectiveMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["object", "boolean", "string", "number", "array"]
+      },
+      "description": "Generic map of directive name to arguments object or boolean true."
+    }
+  }
+}

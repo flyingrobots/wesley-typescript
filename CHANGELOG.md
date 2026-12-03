@@ -4,6 +4,26 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## Unreleased
 
+### Added
+
+- A standalone Bun program validates Wesley 0.4.0-alpha.2 IR from a file or
+  standard input and builds TypeScript declarations with the compiler API.
+  The TypeScript printer uses four-space indentation and prints declarations
+  without the blank lines used by the original Rust emitter.
+- Distinct source type names remain distinct after TypeScript identifier
+  escaping. For example, `string` becomes `_string2` when the schema also
+  declares `_string`.
+- Pass `--operations` with Wesley's operation listing to generate request
+  types, response aliases and operation metadata. The compiler printer
+  adds indentation around metadata and quotes its directive keys.
+- Pass `--le-binary` to generate codec declarations and runtime ports.
+  The compiler printer formats switch branches and types, and the generated
+  codecs use quoted property names and bracket access. The golden request
+  encodes to the same bytes as the Rust target.
+- Reject an operation listing whose result type, argument types, defaults
+  or argument order disagree with the IR. Reserve `Uint8Array` for the
+  codec runtime's byte buffers.
+
 ## [0.1.0-alpha.1] - 2026-11-26
 
 The first crates.io release of `wesley-typescript-syntax`. `wesley-emit-typescript` is not released from this repository yet.
