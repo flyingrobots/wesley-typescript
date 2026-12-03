@@ -212,6 +212,9 @@ impl Builder {
                 check_reference(name)?;
                 reference(name, None)
             }
+            TsType::ReadonlyArray(_) | TsType::GenericRef { .. } => {
+                keyword(ast::TsKeywordTypeKind::TsUnknownKeyword)
+            }
             TsType::Array(element) => {
                 let element = self.ty(element)?;
                 let element = match element {
