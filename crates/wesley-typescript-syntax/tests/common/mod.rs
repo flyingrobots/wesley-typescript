@@ -7,7 +7,7 @@
 
 use std::path::PathBuf;
 
-use wesley_typescript_syntax::{Declaration, Module, Property, TsType};
+use wesley_typescript_syntax::{Declaration, Module, Property, StringIndex, TsType};
 
 /// One golden case: the module and the file its printed form is pinned to.
 pub struct Case {
@@ -35,7 +35,53 @@ pub fn cases() -> Vec<Case> {
             file: "readonly_collections.ts",
             module: readonly_collections(),
         },
+        Case {
+            file: "open_object.ts",
+            module: open_object(),
+        },
     ]
+}
+
+fn open_object() -> Module {
+    let mut description = prop(
+        "description",
+        TsType::Union(vec![TsType::String, TsType::Undefined]),
+    );
+    description.optional = true;
+    let nullable = TsType::Union(vec![TsType::String, TsType::Null]);
+    Module {
+        doc: None,
+        declarations: vec![
+            Declaration::TypeAlias {
+                name: "Open".to_owned(),
+                doc: None,
+                ty: TsType::ObjectWithStringIndex {
+                    index: StringIndex {
+                        parameter: "key".to_owned(),
+                        readonly: false,
+                        ty: Box::new(TsType::Unknown),
+                    },
+                    properties: vec![
+                        description,
+                        prop("base", nullable.clone()),
+                        prop("code", TsType::String),
+                    ],
+                },
+            },
+            Declaration::TypeAlias {
+                name: "ReadonlyStrings".to_owned(),
+                doc: None,
+                ty: TsType::ObjectWithStringIndex {
+                    index: StringIndex {
+                        parameter: "extra".to_owned(),
+                        readonly: true,
+                        ty: Box::new(nullable.clone()),
+                    },
+                    properties: vec![prop("known-key", nullable)],
+                },
+            },
+        ],
+    }
 }
 
 fn prop(name: &str, ty: TsType) -> Property {
