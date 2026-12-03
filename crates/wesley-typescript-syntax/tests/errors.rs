@@ -1,7 +1,7 @@
 //! Invalid input is reported as an `Error`, never a panic.
 
 use wesley_typescript_syntax::{
-    is_identifier_name, print_module, Declaration, Error, Module, Property, TsType,
+    is_identifier_name, print_module, Declaration, Error, Module, Property, StringIndex, TsType,
 };
 
 fn prop(name: &str, ty: TsType) -> Property {
@@ -34,6 +34,44 @@ fn alias(name: &str, ty: TsType) -> Module {
             ty,
         }],
     }
+}
+
+fn indexed_alias(parameter: &str, properties: Vec<Property>) -> Module {
+    alias(
+        "Open",
+        TsType::ObjectWithStringIndex {
+            index: StringIndex {
+                parameter: parameter.to_owned(),
+                readonly: false,
+                ty: Box::new(TsType::Unknown),
+            },
+            properties,
+        },
+    )
+}
+
+#[test]
+fn an_index_parameter_must_be_a_binding_identifier() {
+    assert_eq!(
+        print_module(&indexed_alias("", Vec::new())),
+        Err(Error::EmptyName)
+    );
+    for name in ["not-a-binding", "class", "1st"] {
+        assert_eq!(
+            print_module(&indexed_alias(name, Vec::new())),
+            Err(Error::InvalidIndexParameter(name.to_owned())),
+            "{name}"
+        );
+    }
+}
+
+#[test]
+fn an_index_does_not_allow_duplicate_named_properties() {
+    let module = indexed_alias("key", vec![prop("code", TsType::String); 2]);
+    assert_eq!(
+        print_module(&module),
+        Err(Error::DuplicateProperty("code".to_owned()))
+    );
 }
 
 #[test]

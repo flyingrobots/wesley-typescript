@@ -22,13 +22,23 @@ let module = Module {
 let source = print_module(&module)?;
 ```
 
-`print_module` covers exported interfaces (`export interface`) and type aliases (`export type`) over `string`, `number`, `boolean`, `unknown`, `null`, string, number and boolean literal types, named types, arrays, unions, inline object types and `Record<string, T>`; optional and readonly properties; property keys that are not identifiers, printed as string-literal keys; and JSDoc on the module, each declaration and each property.
+`print_module` covers exported interfaces (`export interface`) and type aliases (`export type`).
+Supported types include primitives such as `string`, `null` and `undefined`, literal types, named
+types, arrays, unions, inline objects and `Record<string, T>`. Named properties can be optional
+or readonly. The printer quotes property keys that are not identifiers and carries JSDoc on
+the module, declarations and named properties.
 
 The tree is `swc_ecma_ast` and the printer is `swc_ecma_codegen`. Docs become JSDoc block comments in swc's comment store, keyed by synthetic positions on the documented nodes, so the printer places them; quoting and escaping are the printer's. Invalid input (an empty name, a declaration name that is not a usable identifier, a repeated property or declaration name, an empty union, a number literal that is not a safe integer) is an `Error`, never a panic. The output is deterministic to the byte and ends with one newline.
 
 Use `TsType::ReadonlyArray` for a readonly array and `TsType::GenericRef` for a named type
 with arguments such as `ReadonlyMap<number, readonly string[]>`. The collection type governs
 mutations such as `push` and `set`. `Property::readonly` governs reassignment of the property.
+
+Use `TsType::ObjectWithStringIndex` with a `StringIndex` to keep known properties and allow
+additional string keys in one inline type. The index's `parameter`, `ty`, and `readonly` fields
+control its binding name, value type, and writability. The normal TypeScript assignability rules
+between the index and named properties apply. Use `TsType::Undefined` in a union to admit an
+explicit undefined value when exact optional property types are enabled.
 
 Every golden file under `tests/golden/` is type-checked by `tsc --noEmit --strict`.
 
