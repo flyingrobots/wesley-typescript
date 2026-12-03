@@ -47,6 +47,8 @@ those trees as source. CI compares repeated output byte for byte, checks
 the golden modules with strict TypeScript, and verifies a codec fixture
 against the Rust target's bytes.
 
+Browser applications can bundle `typescript/src/models.ts` with Bun's browser target. The `emitModels` function takes validated IR and an optional operation listing and returns the same TypeScript declarations as the CLI.
+
 The `wesley-typescript-syntax` Rust library builds interfaces and type
 aliases with SWC for consumers such as
 [wesley-parley](https://github.com/flyingrobots/wesley-parley). The retained
