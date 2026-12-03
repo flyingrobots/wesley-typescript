@@ -27,6 +27,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
   or argument order disagree with the IR. Reserve `Uint8Array` for the
   codec runtime's byte buffers.
 
+### Fixed
+
+- TypeScript model generation bundles for the browser without a Node-only dependency in operation validation.
+
 ## [0.1.0-alpha.1] - 2026-11-26
 
 The first crates.io release of `wesley-typescript-syntax`. `wesley-emit-typescript` is not released from this repository yet.

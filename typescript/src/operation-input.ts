@@ -1,5 +1,3 @@
-import { isDeepStrictEqual } from "node:util";
-
 import operationSchema from "../schemas/operations.schema.json";
 import type { TypeDefinition, TypeReference } from "./generated/ir.ts";
 import { compileSchema, typeLayout } from "./ir.ts";
@@ -61,16 +59,33 @@ function validateReferences(listing: SchemaOperation[], models: TypeDefinition[]
     if (missing !== undefined) {
       throw new Error(`Unknown type ${missing} in operation ${description}`);
     }
-    if (!isDeepStrictEqual(typeShape(operation.resultType), typeShape(field.type))) {
+    if (!equalOperationValue(typeShape(operation.resultType), typeShape(field.type))) {
       throw new Error(`Result type of operation ${description} does not match the IR`);
     }
     const signature = (args: OperationArgument[]) => args.map((arg) => [
       arg.name, typeShape(arg.type), arg.defaultValue,
     ]);
-    if (!isDeepStrictEqual(signature(operation.arguments), signature(field.arguments ?? []))) {
+    if (!equalOperationValue(signature(operation.arguments), signature(field.arguments ?? []))) {
       throw new Error(`Operation arguments for ${description} do not match the IR`);
     }
   }
+}
+
+// Compare JSON values and the undefined marker for an omitted default.
+function equalOperationValue(left: unknown, right: unknown): boolean {
+  if (Object.is(left, right)) return true;
+  if (
+    typeof left !== "object" || left === null ||
+    typeof right !== "object" || right === null ||
+    Array.isArray(left) !== Array.isArray(right)
+  ) {
+    return false;
+  }
+  const entries: [string, unknown][] = Object.entries(left);
+  const counterparts = new Map<string, unknown>(Object.entries(right));
+  return entries.length === counterparts.size && entries.every(
+    ([key, value]) => counterparts.has(key) && equalOperationValue(value, counterparts.get(key)),
+  );
 }
 
 function typeShape(type: TypeReference): [string, ...boolean[]] {
