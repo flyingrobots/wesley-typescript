@@ -14,7 +14,7 @@ use swc_common::{BytePos, Span, DUMMY_SP};
 use swc_ecma_ast as ast;
 
 use crate::jsdoc::comment_text;
-use crate::{Declaration, Error, Module, Property, TsType};
+use crate::{Declaration, Error, Module, Property, StringIndex, TsType};
 
 /// The largest integer a TypeScript number literal type holds exactly.
 const MAX_SAFE_INTEGER: i64 = (1 << 53) - 1;
@@ -179,6 +179,35 @@ impl Builder {
         Ok(members)
     }
 
+    fn string_index(&mut self, index: &StringIndex) -> Result<ast::TsTypeElement, Error> {
+        let name = &index.parameter;
+        if name.is_empty() {
+            return Err(Error::EmptyName);
+        }
+        if !crate::is_identifier_name(name) || ast::Ident::verify_symbol(name).is_err() {
+            return Err(Error::InvalidIndexParameter(name.clone()));
+        }
+        let param = ast::BindingIdent {
+            id: ident(name),
+            type_ann: Some(Box::new(ast::TsTypeAnn {
+                span: DUMMY_SP,
+                type_ann: Box::new(keyword(ast::TsKeywordTypeKind::TsStringKeyword)),
+            })),
+        };
+        Ok(ast::TsTypeElement::TsIndexSignature(
+            ast::TsIndexSignature {
+                params: vec![ast::TsFnParam::Ident(param)],
+                type_ann: Some(Box::new(ast::TsTypeAnn {
+                    span: DUMMY_SP,
+                    type_ann: Box::new(self.ty(&index.ty)?),
+                })),
+                readonly: index.readonly,
+                is_static: false,
+                span: DUMMY_SP,
+            },
+        ))
+    }
+
     fn ty(&mut self, ty: &TsType) -> Result<ast::TsType, Error> {
         Ok(match ty {
             TsType::String => keyword(ast::TsKeywordTypeKind::TsStringKeyword),
@@ -186,6 +215,7 @@ impl Builder {
             TsType::Boolean => keyword(ast::TsKeywordTypeKind::TsBooleanKeyword),
             TsType::Unknown => keyword(ast::TsKeywordTypeKind::TsUnknownKeyword),
             TsType::Null => keyword(ast::TsKeywordTypeKind::TsNullKeyword),
+            TsType::Undefined => keyword(ast::TsKeywordTypeKind::TsUndefinedKeyword),
             TsType::StringLiteral(value) => literal(ast::TsLit::Str(ast::Str {
                 span: DUMMY_SP,
                 value: Wtf8Atom::from(value.as_str()),
@@ -246,6 +276,14 @@ impl Builder {
                 span: DUMMY_SP,
                 members: self.members(properties)?,
             }),
+            TsType::ObjectWithStringIndex { index, properties } => {
+                let mut members = vec![self.string_index(index)?];
+                members.extend(self.members(properties)?);
+                ast::TsType::TsTypeLit(ast::TsTypeLit {
+                    span: DUMMY_SP,
+                    members,
+                })
+            }
             TsType::Record(value) => {
                 let value = self.ty(value)?;
                 reference(

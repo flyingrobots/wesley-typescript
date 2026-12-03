@@ -29,6 +29,8 @@ pub enum TsType {
     Unknown,
     /// `null`
     Null,
+    /// `undefined`
+    Undefined,
     /// A string literal type; the printer quotes and escapes it.
     StringLiteral(String),
     /// A number literal type. It must be a safe integer (at most 2^53 - 1 in
@@ -57,8 +59,24 @@ pub enum TsType {
     Union(Vec<TsType>),
     /// An inline object type literal.
     Object(Vec<Property>),
+    /// An inline object type with a string index followed by known properties.
+    ObjectWithStringIndex {
+        index: StringIndex,
+        properties: Vec<Property>,
+    },
     /// `Record<string, T>`
     Record(Box<TsType>),
+}
+
+/// A named string index signature within an inline object type.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct StringIndex {
+    /// The binding name in `[key: string]`.
+    pub parameter: String,
+    /// Whether to print `readonly` before the index.
+    pub readonly: bool,
+    /// The type of values selected through the index.
+    pub ty: Box<TsType>,
 }
 
 /// A property of an interface or an inline object type.
@@ -111,6 +129,8 @@ pub enum Error {
     InvalidDeclarationName(String),
     #[error("reference {0:?} is not an identifier that names a declaration")]
     InvalidTypeReference(String),
+    #[error("string index parameter {0:?} is not a usable binding identifier")]
+    InvalidIndexParameter(String),
     #[error("property {0:?} appears twice in one object")]
     DuplicateProperty(String),
     #[error("declaration {0:?} appears twice in the module")]
@@ -136,9 +156,10 @@ pub enum Error {
 /// # Errors
 ///
 /// Returns an [`Error`] for an empty name, a declaration or reference name
-/// that is not a usable identifier, a property name repeated in one object, a
-/// declaration name repeated in the module, an empty union, a number literal
-/// that is not a safe integer, or a module doc with nothing to attach to.
+/// that is not a usable identifier, an invalid string index parameter, a
+/// property name repeated in one object, a declaration name repeated in the
+/// module, an empty union, a number literal that is not a safe integer, or a
+/// module doc with nothing to attach to.
 pub fn print_module(module: &Module) -> Result<String, Error> {
     let mut builder = tree::Builder::new();
     let program = builder.module(module)?;
