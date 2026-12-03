@@ -65,6 +65,9 @@ describe("standalone TypeScript target", () => {
         enumType("_string"),
         enumType("bigint"),
         enumType("_bigint"),
+        enumType("intrinsic"),
+        enumType("_intrinsic"),
+        { name: "Alias", kind: "UNION", unionMembers: ["intrinsic"], directives: {} },
         { name: "Model", kind: "OBJECT", fields, directives: {} },
       ],
     });
@@ -151,6 +154,34 @@ describe("standalone TypeScript target", () => {
     expect(source.statements.some(
       (item) => ts.isFunctionDeclaration(item) && item.name?.text === "encodeMakeWidgetVars",
     )).toBe(true);
+  });
+
+  test("rejects inconsistent outer-list nullability for models and codecs", async () => {
+    const input = JSON.stringify({
+      version: "1.1.0",
+      types: [{
+        name: "Model",
+        kind: "OBJECT",
+        directives: {},
+        fields: [{
+          name: "values",
+          directives: {},
+          type: {
+            base: "String",
+            isList: true,
+            nullable: false,
+            listWrappers: [{ nullable: true }],
+            leafNullable: false,
+          },
+        }],
+      }],
+    });
+    for (const args of [[], ["--le-binary"]]) {
+      const output = await run(args, input);
+      expect(output.code).not.toBe(0);
+      expect(output.stdout).toBe("");
+      expect(output.stderr).toContain("Inconsistent outer-list nullability");
+    }
   });
 
   test("keeps codec byte buffers distinct from a Uint8Array model", async () => {

@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 
 import operationSchema from "../schemas/operations.schema.json";
 import type { TypeDefinition, TypeReference } from "./generated/ir.ts";
-import { compileSchema } from "./ir.ts";
+import { compileSchema, typeLayout } from "./ir.ts";
 
 export interface OperationArgument {
   name: string;
@@ -73,20 +73,9 @@ function validateReferences(listing: SchemaOperation[], models: TypeDefinition[]
   }
 }
 
-// Normalize the original one-list representation and its modern wrapper list.
 function typeShape(type: TypeReference): [string, ...boolean[]] {
-  const wrappers = type.listWrappers ?? [];
-  if (wrappers.length > 0) {
-    return [
-      type.base, type.nullable, type.isList,
-      ...wrappers.map((wrapper) => wrapper.nullable),
-      type.leafNullable ?? true,
-    ];
-  }
-  if (type.isList) {
-    return [type.base, type.nullable, true, type.nullable, type.listItemNullable ?? true];
-  }
-  return [type.base, type.nullable, false];
+  const { leaf, lists } = typeLayout(type);
+  return [type.base, leaf, ...lists];
 }
 
 export function bindingOnlyRoots(models: TypeDefinition[], operations: SchemaOperation[]): Set<string> {

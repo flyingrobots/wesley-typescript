@@ -2,6 +2,7 @@ import type {
   TypeReference,
   WesleyDomainEmptyCanonicalIR,
 } from "./generated/ir.ts";
+import { typeLayout } from "./ir.ts";
 import { bindingOnlyRoots } from "./operation-input.ts";
 import type { SchemaOperation } from "./operation-input.ts";
 
@@ -85,23 +86,12 @@ function codecValue(
   type: TypeReference,
   names: Map<string, string>,
 ): CodecValue {
-  let value = codecLeaf(type.base, names);
-  if (!type.isList) {
-    return optional(value, type.nullable);
+  const { leaf, lists } = typeLayout(type);
+  let value = optional(codecLeaf(type.base, names), leaf);
+  for (const nullable of lists.reverse()) {
+    value = optional({ kind: "list", inner: value }, nullable);
   }
-  const wrappers = type.listWrappers ?? [];
-  if (wrappers.length === 0) {
-    value = {
-      kind: "list",
-      inner: optional(value, type.listItemNullable ?? true),
-    };
-    return optional(value, type.nullable);
-  }
-  value = optional(value, type.leafNullable ?? true);
-  for (const wrapper of wrappers.slice(1).reverse()) {
-    value = optional({ kind: "list", inner: value }, wrapper.nullable);
-  }
-  return optional({ kind: "list", inner: value }, type.nullable);
+  return value;
 }
 
 function codecLeaf(base: string, names: Map<string, string>): CodecValue {

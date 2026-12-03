@@ -5,6 +5,7 @@ import type {
   TypeReference,
   WesleyDomainEmptyCanonicalIR,
 } from "./generated/ir.ts";
+import { typeLayout } from "./ir.ts";
 import { bindingOnlyRoots } from "./operation-input.ts";
 import type { SchemaOperation } from "./operation-input.ts";
 
@@ -99,18 +100,12 @@ function typeAlias(name: string, value: ts.TypeNode): ts.TypeAliasDeclaration {
 function typeReference(ref: TypeReference, typeName: TypeName): ts.TypeNode {
   const scalar = builtins.get(ref.base);
   let node: ts.TypeNode = scalar === undefined ? named(typeName(ref.base)) : factory.createKeywordTypeNode(scalar);
-  const wrappers = ref.listWrappers ?? [];
-  if (wrappers.length) {
-    node = nullable(node, ref.leafNullable ?? true);
-    for (const wrapper of [...wrappers].reverse()) {
-      node = nullable(factory.createArrayTypeNode(node), wrapper.nullable);
-    }
-    return node;
+  const { leaf, lists } = typeLayout(ref);
+  node = nullable(node, leaf);
+  for (const allowNull of lists.reverse()) {
+    node = nullable(factory.createArrayTypeNode(node), allowNull);
   }
-  if (ref.isList) {
-    node = factory.createArrayTypeNode(nullable(node, ref.listItemNullable ?? true));
-  }
-  return nullable(node, ref.nullable);
+  return node;
 }
 
 function named(name: string): ts.TypeReferenceNode {
@@ -142,7 +137,7 @@ const reservedTypeNames = new Set([
   "any", "as", "await", "bigint", "boolean", "break", "case", "catch", "class",
   "const", "continue", "debugger", "declare", "default", "delete", "do", "else",
   "enum", "export", "extends", "false", "finally", "for", "from", "function",
-  "if", "implements", "import", "in", "infer", "instanceof", "interface", "keyof",
+  "if", "implements", "import", "in", "infer", "instanceof", "interface", "intrinsic", "keyof",
   "let", "module", "namespace", "never", "new", "null", "number", "object",
   "package", "private", "protected", "public", "readonly", "require", "return", "satisfies",
   "static", "string", "super", "switch", "symbol", "this", "throw", "true",
