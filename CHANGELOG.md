@@ -10,6 +10,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
   standard input and builds TypeScript declarations with the compiler API.
   The TypeScript printer uses four-space indentation and prints declarations
   without the blank lines used by the original Rust emitter.
+- Distinct source type names remain distinct after TypeScript identifier
+  escaping. For example, `string` becomes `_string2` when the schema also
+  declares `_string`.
 
 ## [0.1.0-alpha.1] - 2026-11-26
 

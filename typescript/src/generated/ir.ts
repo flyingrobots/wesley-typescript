@@ -63,9 +63,7 @@ export interface Field {
   /**
    * The declared default for an input field, in the same JSON form as directive argument values.
    */
-  defaultValue?: {
-    [k: string]: unknown;
-  };
+  defaultValue?: unknown;
   directives: DirectiveMap;
   [k: string]: unknown;
 }
@@ -88,9 +86,7 @@ export interface InputValueDefinition {
   /**
    * The declared default, in the same JSON form as directive argument values.
    */
-  defaultValue?: {
-    [k: string]: unknown;
-  };
+  defaultValue?: unknown;
   directives: DirectiveMap;
 }
 export interface DirectiveApplication {
