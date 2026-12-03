@@ -8,6 +8,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 - The public syntax model supports readonly arrays and named references with type arguments.
   Compiler fixtures check assignments and reject mutations of generated readonly collections.
+- The public syntax model supports named string index signatures in inline object types and
+  an explicit `undefined` type. Compiler fixtures verify exact open-object types with required,
+  optional and nullable properties (flyingrobots/wesley-typescript#16).
 
 - A standalone Bun program validates Wesley 0.4.0-alpha.2 IR from a file or
   standard input and builds TypeScript declarations with the compiler API.
