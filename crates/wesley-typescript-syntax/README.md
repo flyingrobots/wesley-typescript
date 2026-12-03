@@ -26,6 +26,10 @@ let source = print_module(&module)?;
 
 The tree is `swc_ecma_ast` and the printer is `swc_ecma_codegen`. Docs become JSDoc block comments in swc's comment store, keyed by synthetic positions on the documented nodes, so the printer places them; quoting and escaping are the printer's. Invalid input (an empty name, a declaration name that is not a usable identifier, a repeated property or declaration name, an empty union, a number literal that is not a safe integer) is an `Error`, never a panic. The output is deterministic to the byte and ends with one newline.
 
+Use `TsType::ReadonlyArray` for a readonly array and `TsType::GenericRef` for a named type
+with arguments such as `ReadonlyMap<number, readonly string[]>`. The collection type governs
+mutations such as `push` and `set`. `Property::readonly` governs reassignment of the property.
+
 Every golden file under `tests/golden/` is type-checked by `tsc --noEmit --strict`.
 
 Pre-1.0: the API and the printed layout may change between releases. Apache-2.0.

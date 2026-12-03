@@ -31,6 +31,10 @@ pub fn cases() -> Vec<Case> {
             file: "messages.ts",
             module: messages(),
         },
+        Case {
+            file: "readonly_collections.ts",
+            module: readonly_collections(),
+        },
     ]
 }
 
@@ -181,5 +185,43 @@ pub fn messages() -> Module {
     Module {
         doc: None,
         declarations: vec![started, finished, event, message],
+    }
+}
+
+/// The same module is checked by the printer golden and the TypeScript fixtures.
+fn readonly_collections() -> Module {
+    let text_array = TsType::ReadonlyArray(Box::new(TsType::String));
+    let mut labels = prop(
+        "labels",
+        TsType::Union(vec![
+            TsType::ReadonlyArray(Box::new(TsType::Union(vec![
+                TsType::String,
+                TsType::Number,
+            ]))),
+            TsType::Null,
+        ]),
+    );
+    labels.optional = true;
+    labels.readonly = true;
+    let mut by_id = prop(
+        "byId",
+        TsType::Union(vec![
+            TsType::GenericRef {
+                name: "ReadonlyMap".to_owned(),
+                arguments: vec![TsType::Number, text_array.clone()],
+            },
+            TsType::Null,
+        ]),
+    );
+    by_id.readonly = true;
+    let mut batches = prop("batches", TsType::Array(Box::new(text_array)));
+    batches.readonly = true;
+    Module {
+        doc: None,
+        declarations: vec![Declaration::Interface {
+            name: "ReadonlyCollections".to_owned(),
+            doc: None,
+            properties: vec![labels, by_id, batches],
+        }],
     }
 }

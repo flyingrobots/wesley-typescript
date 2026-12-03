@@ -44,6 +44,15 @@ pub enum TsType {
     Ref(String),
     /// `T[]`; a union element is parenthesised, `(A | B)[]`.
     Array(Box<TsType>),
+    /// `readonly T[]` with the usual TypeScript array element precedence.
+    ReadonlyArray(Box<TsType>),
+    /// A named reference with type arguments such as `ReadonlyMap<K, V>`.
+    /// The same name restrictions as [`TsType::Ref`] apply. An empty argument
+    /// list prints the plain reference without angle brackets.
+    GenericRef {
+        name: String,
+        arguments: Vec<TsType>,
+    },
     /// `A | B`; it must have at least one member.
     Union(Vec<TsType>),
     /// An inline object type literal.

@@ -6,6 +6,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Added
 
+- The public syntax model supports readonly arrays and named references with type arguments.
+  Compiler fixtures check assignments and reject mutations of generated readonly collections.
+
 - A standalone Bun program validates Wesley 0.4.0-alpha.2 IR from a file or
   standard input and builds TypeScript declarations with the compiler API.
   The TypeScript printer uses four-space indentation and prints declarations
