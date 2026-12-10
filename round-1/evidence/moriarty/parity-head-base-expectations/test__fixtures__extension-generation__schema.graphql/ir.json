@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Projection",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "coordinate",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "digest",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "projection",
+          "type": {
+            "base": "Projection",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "id",
+              "type": {
+                "base": "ID",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        }
+      ]
+    }
+  ]
+}

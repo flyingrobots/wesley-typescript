@@ -1,0 +1,194 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "AddEntryInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "code",
+          "type": {
+            "base": "ItemCode",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "title",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "visibility",
+          "type": {
+            "base": "Visibility",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Entry",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "code",
+          "type": {
+            "base": "ItemCode",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "title",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "visibility",
+          "type": {
+            "base": "Visibility",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "revision",
+          "type": {
+            "base": "Revision",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ItemCode",
+      "kind": "SCALAR",
+      "directives": {}
+    },
+    {
+      "name": "Mutation",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "addEntry",
+          "type": {
+            "base": "Entry",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "AddEntryInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "addEntry"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "entry",
+          "type": {
+            "base": "Entry",
+            "nullable": true,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "code",
+              "type": {
+                "base": "ItemCode",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "entry",
+              "readonly": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Revision",
+      "kind": "SCALAR",
+      "directives": {}
+    },
+    {
+      "name": "Visibility",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "PUBLIC",
+        "PRIVATE"
+      ]
+    }
+  ],
+  "directiveDefinitions": [
+    {
+      "name": "wes_op",
+      "description": "A small catalog for testing canonical ordering and generation-input digests.",
+      "arguments": [
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "readonly",
+          "type": {
+            "base": "Boolean",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    }
+  ]
+}

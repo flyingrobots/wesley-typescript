@@ -1,0 +1,241 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Color",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "RED",
+        "GREEN",
+        "BLUE"
+      ]
+    },
+    {
+      "name": "MakeWidgetInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "label",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "count",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "ratio",
+          "type": {
+            "base": "Float",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "enabled",
+          "type": {
+            "base": "Boolean",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "color",
+          "type": {
+            "base": "Color",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "solo",
+          "type": {
+            "base": "Solo",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "tags",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "nullishTags",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": true
+          },
+          "directives": {}
+        },
+        {
+          "name": "maybeTags",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "optionalNullishTags",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": true
+          },
+          "directives": {}
+        },
+        {
+          "name": "matrix",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false,
+            "listWrappers": [
+              {
+                "nullable": false
+              },
+              {
+                "nullable": false
+              }
+            ],
+            "leafNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "optionalMatrix",
+          "type": {
+            "base": "Int",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": true,
+            "listWrappers": [
+              {
+                "nullable": true
+              },
+              {
+                "nullable": true
+              }
+            ],
+            "leafNullable": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Mutation",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "makeWidget",
+          "type": {
+            "base": "Widget",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "MakeWidgetInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "widget",
+          "type": {
+            "base": "Widget",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "id",
+              "type": {
+                "base": "ID",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Solo",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "ONE"
+      ]
+    },
+    {
+      "name": "Widget",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "label",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    }
+  ]
+}

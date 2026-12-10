@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="bun test" tests="16" assertions="5" failures="2" skipped="14" time="0.256516">
+  <testsuite name="typescript/test/cli.test.ts" file="typescript/test/cli.test.ts" tests="16" assertions="5" failures="2" skipped="14" time="0.252664" hostname="Mac.hsd1.wa.comcast.net">
+    <testsuite name="standalone TypeScript target" file="typescript/test/cli.test.ts" line="31" tests="16" assertions="5" failures="2" skipped="14" time="0.182" hostname="Mac.hsd1.wa.comcast.net">
+      <testcase name="reads published IR on stdin and emits TypeScript declarations" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="32" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="emits collision-free declarations and references for distinct GraphQL names" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="47" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="emits bindings from a separate operation listing for a custom root" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="83" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="prints the operation binding golden deterministically and passes strict TypeScript" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="119" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="emits operation codecs from published IR and operation listings" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="135" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="emits the same models and codecs whether or not the IR carries schemaDirectives" classname="standalone TypeScript target" time="0.090533" file="typescript/test/cli.test.ts" line="161" assertions="2">
+        <failure type="AssertionError" message="expect(received).toBe(expected)&#10;&#10;- &quot;&quot;&#10;+ &quot;Invalid Wesley IR (version &quot;1.0.0&quot;): data must NOT have additional properties&#10;+ &quot;&#10;&#10;- Expected  - 1&#10;+ Received  + 2&#10;">AssertionError: expect(received).toBe(expected)&#10;&#10;- &quot;&quot;&#10;+ &quot;Invalid Wesley IR (version &quot;1.0.0&quot;): data must NOT have additional properties&#10;+ &quot;&#10;&#10;- Expected  - 1&#10;+ Received  + 2&#10;&#10;      at typescript/test/cli.test.ts:170:29&#10;</failure>
+      </testcase>
+      <testcase name="refuses schemaDirectives that is not a directive map" classname="standalone TypeScript target" time="0.092824" file="typescript/test/cli.test.ts" line="177" assertions="3">
+        <failure type="AssertionError" message="expect(received).toContain(expected)&#10;&#10;Expected to contain: &quot;schemaDirectives&quot;&#10;Received: &quot;Invalid Wesley IR (version \&quot;1.0.0\&quot;): data must NOT have additional properties\n&quot;&#10;">AssertionError: expect(received).toContain(expected)&#10;&#10;Expected to contain: &quot;schemaDirectives&quot;&#10;Received: &quot;Invalid Wesley IR (version \&quot;1.0.0\&quot;): data must NOT have additional properties\n&quot;&#10;&#10;      at typescript/test/cli.test.ts:182:27&#10;</failure>
+      </testcase>
+      <testcase name="rejects inconsistent outer-list nullability for models and codecs" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="185" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="keeps codec byte buffers distinct from a Uint8Array model" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="213" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="reports unsupported LE-binary defaults before writing generated source" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="232" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="rejects an operations flag without its own value" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="247" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="checks operation option values before displaying help" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="254" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="rejects operation listings with invalid references or duplicate arguments" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="263" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="rejects an unsupported version without emitting source" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="298" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="validates the wire version condition and JSON Lines envelopes" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="305" assertions="0">
+        <skipped />
+      </testcase>
+      <testcase name="produces byte-identical output for the same IR file" classname="standalone TypeScript target" time="0" file="typescript/test/cli.test.ts" line="334" assertions="0">
+        <skipped />
+      </testcase>
+    </testsuite>
+  </testsuite>
+</testsuites>

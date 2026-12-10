@@ -1,0 +1,15 @@
+diff --git a/typescript/schemas/ir.schema.json b/typescript/schemas/ir.schema.json
+index 05ea3cb..a49b12f 100644
+--- a/typescript/schemas/ir.schema.json
++++ b/typescript/schemas/ir.schema.json
+@@ -27,10 +27,6 @@
+       "type": "array",
+       "description": "Directive definitions declared in the schema document, sorted by canonical name. Absent when the schema declares none.",
+       "items": { "$ref": "#/definitions/DirectiveDefinition" }
+-    },
+-    "schemaDirectives": {
+-      "$ref": "#/definitions/DirectiveMap",
+-      "description": "Directive applications on the schema definition or extensions, omitted when empty."
+     }
+   },
+   "if": { "properties": { "version": { "const": "1.0.0" } } },

@@ -1,0 +1,11 @@
+diff --git a/typescript/schemas/ir.schema.json b/typescript/schemas/ir.schema.json
+--- a/typescript/schemas/ir.schema.json
++++ b/typescript/schemas/ir.schema.json
+@@ -29,7 +29,6 @@
+       "items": { "$ref": "#/definitions/DirectiveDefinition" }
+     },
+     "schemaDirectives": {
+-      "$ref": "#/definitions/DirectiveMap",
+       "description": "Directive applications on the schema definition or extensions, omitted when empty."
+     }
+   },

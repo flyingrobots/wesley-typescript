@@ -1,0 +1,16 @@
+diff --git a/typescript/tools/generate-ir.ts b/typescript/tools/generate-ir.ts
+--- a/typescript/tools/generate-ir.ts
++++ b/typescript/tools/generate-ir.ts
+@@ -8,12 +8,6 @@ const { Field, InputValueDefinition } = schema.definitions;
+ // otherwise treats a node with documentation and no type as an object.
+ const declarationSchema: Record<string, unknown> = {
+   ...schema,
+-  properties: {
+-    ...schema.properties,
+-    // A $ref with a sibling description would otherwise become a copy named
+-    // DirectiveMap1.
+-    schemaDirectives: { description: schema.properties.schemaDirectives.description, tsType: "DirectiveMap" },
+-  },
+   definitions: {
+     ...schema.definitions,
+     Field: {

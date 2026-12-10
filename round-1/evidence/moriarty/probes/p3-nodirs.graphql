@@ -1,0 +1,23 @@
+directive @tag(name: String!) repeatable on SCHEMA | OBJECT
+directive @flag on SCHEMA
+directive @note(text: String) on SCHEMA | ENUM_VALUE
+directive @nums(values: [Int]) on SCHEMA
+
+schema {
+  query: Query
+}
+
+enum Color {
+  RED @note(text: "warm")
+  BLUE
+}
+
+type Query {
+  color: Color!
+  widget(id: ID!): Widget
+}
+
+type Widget {
+  id: ID!
+  count: Int
+}

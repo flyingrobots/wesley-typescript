@@ -1,0 +1,36 @@
+[
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "color",
+    "arguments": [],
+    "resultType": {
+      "base": "Color",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {}
+  },
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "widget",
+    "arguments": [
+      {
+        "name": "id",
+        "type": {
+          "base": "ID",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "Widget",
+      "nullable": true,
+      "isList": false
+    },
+    "directives": {}
+  }
+]

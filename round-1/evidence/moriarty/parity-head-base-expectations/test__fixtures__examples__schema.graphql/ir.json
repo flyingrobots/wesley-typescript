@@ -1,0 +1,241 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Comment",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true,
+            "wes_default": {
+              "value": "gen_random_uuid()"
+            }
+          }
+        },
+        {
+          "name": "post_id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_fk": {
+              "ref": "Post.id"
+            },
+            "wes_index": true
+          }
+        },
+        {
+          "name": "user_id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_fk": {
+              "ref": "User.id"
+            },
+            "wes_index": true
+          }
+        },
+        {
+          "name": "content",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "base": "DateTime",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "now()"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DateTime",
+      "kind": "SCALAR",
+      "directives": {}
+    },
+    {
+      "name": "Post",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true,
+        "wes_tenant": {
+          "by": "user_id"
+        },
+        "wes_rls": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true,
+            "wes_default": {
+              "value": "gen_random_uuid()"
+            }
+          }
+        },
+        {
+          "name": "user_id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_fk": {
+              "ref": "User.id"
+            },
+            "wes_index": true
+          }
+        },
+        {
+          "name": "title",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "content",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "published",
+          "type": {
+            "base": "Boolean",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "false"
+            },
+            "wes_index": true
+          }
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "base": "DateTime",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "now()"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true,
+            "wes_default": {
+              "value": "gen_random_uuid()"
+            }
+          }
+        },
+        {
+          "name": "email",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_unique": true,
+            "wes_index": true
+          }
+        },
+        {
+          "name": "username",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {
+            "wes_unique": true
+          }
+        },
+        {
+          "name": "theme",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "'light'"
+            }
+          }
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "base": "DateTime",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "now()"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

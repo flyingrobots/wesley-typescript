@@ -1,0 +1,150 @@
+[
+  {
+    "operationType": "MUTATION",
+    "rootTypeName": "Mutation",
+    "fieldName": "createCollection",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "CreateCollectionInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "CreateCollectionResult",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {
+      "wes_op": {
+        "name": "createCollection"
+      },
+      "wes_footprint": {
+        "creates": [
+          "Collection"
+        ]
+      }
+    }
+  },
+  {
+    "operationType": "MUTATION",
+    "rootTypeName": "Mutation",
+    "fieldName": "addItem",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "AddItemInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "AddItemResult",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {
+      "wes_op": {
+        "name": "addItem"
+      },
+      "wes_footprint": {
+        "slots": [
+          {
+            "slot": "collection",
+            "kind": "Collection",
+            "bindFromArg": "input.collectionId",
+            "access": [
+              "READ",
+              "WRITE"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operationType": "MUTATION",
+    "rootTypeName": "Mutation",
+    "fieldName": "removeItem",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "RemoveItemInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "RemoveItemResult",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {
+      "wes_op": {
+        "name": "removeItem"
+      }
+    }
+  },
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "itemPage",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "ItemPageInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "ItemPageResult",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {
+      "wes_op": {
+        "name": "itemPage"
+      }
+    }
+  },
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "collectionCount",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "CountInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "CollectionCount",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {
+      "wes_op": {
+        "name": "collectionCount"
+      }
+    }
+  }
+]

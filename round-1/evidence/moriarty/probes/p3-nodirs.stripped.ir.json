@@ -1,0 +1,153 @@
+{
+  "version": "1.1.0",
+  "types": [
+    {
+      "name": "Color",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "RED",
+        "BLUE"
+      ]
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "color",
+          "type": {
+            "base": "Color",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "widget",
+          "type": {
+            "base": "Widget",
+            "nullable": true,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "id",
+              "type": {
+                "base": "ID",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Widget",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "count",
+          "type": {
+            "base": "Int",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    }
+  ],
+  "directiveDefinitions": [
+    {
+      "name": "flag",
+      "locations": [
+        "SCHEMA"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "note",
+      "arguments": [
+        {
+          "name": "text",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "ENUM_VALUE",
+        "SCHEMA"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "nums",
+      "arguments": [
+        {
+          "name": "values",
+          "type": {
+            "base": "Int",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": true
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "SCHEMA"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "tag",
+      "arguments": [
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "OBJECT",
+        "SCHEMA"
+      ],
+      "repeatable": true
+    }
+  ],
+  "enumValueDirectives": {
+    "Color": {
+      "RED": [
+        {
+          "name": "note",
+          "arguments": {
+            "text": "warm"
+          }
+        }
+      ]
+    }
+  }
+}
