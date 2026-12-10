@@ -1,6 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import Ajv2020 from "ajv/dist/2020.js";
 
+import { chmod, mkdir, mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import caseSchema from "../schemas/parity-case.json";
@@ -68,7 +71,31 @@ const sameModule: [string, string, string][] = [
 ];
 
 // Each pair differs in something a consumer of the module can observe.
-const differentModule: [string, "statement" | "comment", string, string][] = [
+const differentModule: [string, string, string, string][] = [
+  // `user?.["id"]` yields undefined where `user.id` throws.
+  ["optional bracket access against plain access", "statement", "export const id = user.id;", 'export const id = user?.["id"];'],
+  ["a stray closing brace", "syntax", "export type A = string;", "export type A = string;\n}"],
+  ["a stray closing parenthesis", "syntax", "export type A = string;", "export type A = string;\n)"],
+  [
+    "a merge conflict marker",
+    "syntax",
+    "export type A = string;\n",
+    "<<<<<<< ours\nexport type A = string;\n=======\n>>>>>>> theirs\n",
+  ],
+  ["the same syntax error in both modules", "syntax", "export type A = string;\n}", "export type A = string;\n}"],
+  [
+    "a comment after a template literal with a substitution",
+    "comment",
+    "export const a = `x${1}y`;\n// one\nexport type A = string;",
+    "export const a = `x${1}y`;\n// two\nexport type A = string;",
+  ],
+  [
+    "a comment after a regular expression that holds a backtick",
+    "comment",
+    "export const r = /`/;\n// one\nexport type A = string;",
+    "export const r = /`/;\n// two\nexport type A = string;",
+  ],
+  ["two modules with nothing in them", "empty", "", "\n"],
   ["a property type", "statement", "export interface U { id: string; }", "export interface U { id: number; }"],
   ["an optional property", "statement", "export interface U { id?: string; }", "export interface U { id: string; }"],
   ["a nullable property", "statement", "export interface U { id: string | null; }", "export interface U { id: string; }"],
@@ -95,7 +122,7 @@ describe("comparing two generated modules", () => {
   });
 
   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
-    expect(compareModules(builtIn, external)?.part).toBe(part);
+    expect<string | undefined>(compareModules(builtIn, external)?.part).toBe(part);
   });
 
   test("names the first declaration that differs and shows both spellings", () => {
@@ -245,13 +272,19 @@ describe("summarizing a run", () => {
     expect(summarize(1, [record("parity"), record("unexpected")])).toMatchObject({ unexpected: 1, ok: false });
   });
 
+  test("counts compared pairs apart from schemas Wesley did not lower", () => {
+    const unlowered = judgeCase("broken.graphql", "models", { outcome: "not-lowered" }, expectations);
+    const summary = summarize(2, [record("parity"), unlowered, unlowered]);
+    expect(summary).toMatchObject({ parity: 3, matched: 1, notLowered: 2 });
+  });
+
   test("fails when no case ran", () => {
     expect(summarize(0, [])).toMatchObject({ cases: 0, ok: false });
   });
 });
 
 describe("reading the expectations file", () => {
-  const document = () => JSON.parse(JSON.stringify(expectations)) as Record<string, unknown>;
+  const document = () => structuredClone(expectations);
 
   test("returns a valid document", () => {
     expect(readExpectations(JSON.stringify(expectations))).toEqual(expectations);
@@ -279,37 +312,52 @@ describe("reading the expectations file", () => {
 describe("the parity command", () => {
   const cli = fileURLToPath(new URL("../parity/cli.ts", import.meta.url));
   const ajv = new Ajv2020({ allErrors: true, strict: true });
-  const validators = {
-    error: ajv.compile(errorSchema),
-    help: ajv.compile(helpSchema),
-    schema: ajv.compile(schemaSchema),
-  };
-  const run = async (args: string[]) => {
-    const child = Bun.spawn([process.execPath, cli, ...args], { stdin: "ignore", stdout: "pipe", stderr: "pipe" });
+  const validators = [caseSchema, summarySchema, errorSchema, helpSchema, schemaSchema].map((schema) =>
+    ajv.compile(schema),
+  );
+  const spawn = async (command: string[], cwd?: string) => {
+    const child = Bun.spawn(command, {
+      ...(cwd === undefined ? {} : { cwd }),
+      stdin: "ignore",
+      stdout: "pipe",
+      stderr: "pipe",
+      // The developer's Git configuration must not reach the fixture checkout.
+      env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" },
+    });
     const [stdout, stderr, code] = await Promise.all([
       new Response(child.stdout).text(),
       new Response(child.stderr).text(),
       child.exited,
     ]);
-    const lines = (text: string): { kind: keyof typeof validators }[] =>
-      text.split("\n").filter((line) => line.length > 0).map((line) => JSON.parse(line));
-    return { stdout: lines(stdout), stderr: lines(stderr), code };
+    return { stdout, stderr, code };
   };
-  const invalid = (records: { kind: keyof typeof validators }[]) =>
-    records.filter((record) => !validators[record.kind]?.(record));
+  const textLines = (text: string) => text.split("\n").filter((line) => line.length > 0);
+  // Parsed lines stay `unknown`; a line counts only when one of the five
+  // published schemas accepts it.
+  const parsed = (text: string) => textLines(text).map((line): unknown => JSON.parse(line));
+  const invalid = (records: unknown[]) =>
+    records.filter((record) => !validators.some((validate) => validate(record)));
+  const kinds = (records: unknown[]) =>
+    records.map((record) =>
+      typeof record === "object" && record !== null && "kind" in record ? record.kind : "(no kind)",
+    );
+  const run = async (args: string[]) => {
+    const { stdout, stderr, code } = await spawn([process.execPath, cli, ...args]);
+    return { stdout: parsed(stdout), stderr: parsed(stderr), code };
+  };
 
   test("--schema prints one valid schema record for each of its five message types", async () => {
     const result = await run(["--schema"]);
     expect(result.code).toBe(0);
     expect(invalid(result.stdout)).toEqual([]);
-    expect(result.stdout.map((record) => record.kind)).toEqual(["schema", "schema", "schema", "schema", "schema"]);
+    expect(kinds(result.stdout)).toEqual(["schema", "schema", "schema", "schema", "schema"]);
   });
 
   test("--help prints a valid help record, then the schemas", async () => {
     const result = await run(["--help"]);
     expect(result.code).toBe(0);
     expect(invalid(result.stdout)).toEqual([]);
-    expect(result.stdout.map((record) => record.kind)).toEqual(["help", "schema", "schema", "schema", "schema", "schema"]);
+    expect(kinds(result.stdout)).toEqual(["help", "schema", "schema", "schema", "schema", "schema"]);
   });
 
   test("a run without a Wesley checkout exits 2 with one valid error record", async () => {
@@ -318,6 +366,81 @@ describe("the parity command", () => {
     expect(result.stdout).toEqual([]);
     expect(invalid(result.stderr)).toEqual([]);
     expect(result.stderr).toMatchObject([{ kind: "error", value: "--wesley-repo and --wesley-bin are required" }]);
+  });
+
+  // A Git checkout with one tracked fixture, a `wesley` that refuses every
+  // command, and an expectations file for that checkout. The scratch
+  // directory is left in the system's temporary directory.
+  const checkout = async (expected: { revision?: string; notLowered: string[] }) => {
+    const root = await mkdtemp(join(tmpdir(), "wesley-typescript-parity-test-"));
+    const repo = join(root, "wesley");
+    await mkdir(repo);
+    const git = async (...args: string[]) => {
+      const identity = ["-c", "user.name=parity-test", "-c", "user.email=parity-test@example.com"];
+      const done = await spawn(["git", ...identity, "-c", "commit.gpgsign=false", ...args], repo);
+      if (done.code !== 0) throw new Error(`git ${args.join(" ")} failed: ${done.stderr}`);
+      return done.stdout.trim();
+    };
+    await git("init", "--quiet");
+    await Bun.write(join(repo, "plain.graphql"), "type Query {\n  id: ID\n}\n");
+    await git("add", "plain.graphql");
+    await git("commit", "--quiet", "--message", "fixture");
+    const revision = await git("rev-parse", "HEAD");
+    const bin = join(root, "wesley-that-refuses");
+    await Bun.write(bin, "#!/bin/sh\necho 'schema refused' >&2\nexit 1\n");
+    await chmod(bin, 0o755);
+    const expectationsFile = join(root, "expectations.json");
+    await Bun.write(
+      expectationsFile,
+      JSON.stringify({
+        wesley: { repository: "example/wesley", revision: expected.revision ?? revision },
+        notLowered: expected.notLowered,
+        differences: [],
+      }),
+    );
+    const work = join(root, "work");
+    const args = ["--wesley-repo", repo, "--wesley-bin", bin, "--work-dir", work, "--expectations", expectationsFile];
+    return { args, revision, work };
+  };
+
+  test("a checkout at another revision exits 2 with one valid error record", async () => {
+    const pinned = "0".repeat(40);
+    const { args, revision } = await checkout({ revision: pinned, notLowered: [] });
+    const result = await run(args);
+    expect(result.code).toBe(2);
+    expect(result.stdout).toEqual([]);
+    expect(invalid(result.stderr)).toEqual([]);
+    expect(result.stderr).toMatchObject([
+      { kind: "error", value: `The Wesley checkout is at ${revision}, but the expectations are for ${pinned}` },
+    ]);
+  });
+
+  test("a run with an unexpected case exits 1, and every line it prints is a valid record", async () => {
+    const { args } = await checkout({ notLowered: [] });
+    const result = await run(args);
+    expect(result.code).toBe(1);
+    expect(invalid(result.stdout)).toEqual([]);
+    expect(kinds(result.stdout)).toEqual(["case", "case", "summary"]);
+    expect(result.stdout.at(-1)).toMatchObject({ cases: 2, unexpected: 2, ok: false });
+  });
+
+  test("a run in which every case is as expected exits 0", async () => {
+    const { args } = await checkout({ notLowered: ["plain.graphql"] });
+    const result = await run(args);
+    expect(result.code).toBe(0);
+    expect(invalid(result.stdout)).toEqual([]);
+    expect(result.stdout.at(-1)).toMatchObject({ cases: 2, matched: 0, notLowered: 2, unexpected: 0, ok: true });
+  });
+
+  test("--human prints one line for each case that is not in parity, then the summary", async () => {
+    const { args, work } = await checkout({ notLowered: [] });
+    const result = await spawn([process.execPath, cli, ...args, "--human"]);
+    expect(result.code).toBe(1);
+    expect(textLines(result.stdout)).toEqual([
+      "unexpected\tplain.graphql (models)\tnot-lowered\texpected match",
+      "unexpected\tplain.graphql (le-binary)\tnot-lowered\texpected match",
+      `1 fixtures, 2 cases: 0 matched, 0 not lowered, 0 accepted, 0 known defects, 2 unexpected. Outputs are in ${work}.`,
+    ]);
   });
 
   test("the committed expectations file is valid", async () => {
@@ -432,6 +555,26 @@ describe("running both emitters over the fixtures", () => {
     expect(summaries).toMatchObject([
       { fixtures: 4, cases: 10, parity: 5, accepted: 1, defects: 0, unexpected: 4, ok: false },
     ]);
+  });
+
+  test("the summary separates the three compared pairs from the two unlowered cases", async () => {
+    const { summaries } = await collect(fakePorts(), expectations);
+    expect(summaries).toMatchObject([{ matched: 3, notLowered: 2 }]);
+  });
+
+  test("two empty modules are not a match, and the run fails", async () => {
+    const empty: ParityPorts = {
+      fixtures: async () => ["plain.graphql"],
+      inputs: async (fixture) => ({ ok: true, ir: fixture, operations: "[]" }),
+      builtIn: async () => ({ ok: true, output: "" }),
+      external: async () => ({ ok: true, output: "" }),
+    };
+    const { cases, summaries } = await collect(empty, { ...expectations, notLowered: [], differences: [] });
+    expect(cases.map((item) => item.observed)).toEqual([
+      { outcome: "differs", detail: "both modules are empty, so nothing was compared" },
+      { outcome: "differs", detail: "both modules are empty, so nothing was compared" },
+    ]);
+    expect(summaries).toMatchObject([{ matched: 0, unexpected: 2, ok: false }]);
   });
 
   test("every record validates against its published schema", async () => {
