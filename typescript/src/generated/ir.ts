@@ -1,4 +1,4 @@
-/* Generated from Wesley v0.4.0-alpha.2 schemas/ir.schema.json. Do not edit. */
+/* Generated from Wesley 713a6cd0 schemas/ir.schema.json. Do not edit. */
 
 /**
  * Normalized semantic representation of GraphQL SDL. Preserves types, fields, and directives without target-specific semantics.
@@ -19,6 +19,10 @@ export interface WesleyDomainEmptyCanonicalIR {
    * Directive definitions declared in the schema document, sorted by canonical name. Absent when the schema declares none.
    */
   directiveDefinitions?: DirectiveDefinition[];
+  /**
+   * Directive applications on the schema definition or extensions, omitted when empty.
+   */
+  schemaDirectives?: DirectiveMap;
 }
 export interface Metadata {
   sourceHash?: string | null;

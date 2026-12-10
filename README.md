@@ -7,7 +7,7 @@ See [the emitter migration](https://github.com/flyingrobots/wesley/issues/882).
 
 ## Generate TypeScript declarations
 
-Run the standalone target with Bun and a Wesley 0.4.0-alpha.2 IR document.
+Run the standalone target with Bun and a Wesley IR document.
 
 ```sh
 bun install --frozen-lockfile
@@ -17,8 +17,12 @@ wesley schema lower --schema schema.graphql --json --human |
 
 Pass an IR file as a positional argument to read it from disk. The default
 output is JSON Lines. Use `--human` for TypeScript source or `--schema`
-for the output schemas. The program validates the IR against the schema in
-the Wesley 0.4.0-alpha.2 release.
+for the output schemas. The program validates the IR against Wesley's IR
+schema at `713a6cd0`, the revision the parity check pins. That schema is the
+0.4.0-alpha.2 release's plus `schemaDirectives`, which holds the directives
+written on the `schema` definition; no Wesley release carries it yet. The
+target accepts schema-level directives and gives them no meaning, as the
+built-in emitters do.
 
 For request and response bindings, pass the operation listing from the
 same GraphQL schema. It supplies the root type names, including custom
@@ -73,12 +77,12 @@ _Listing 1. Running the parity check. The checkout command moves that checkout t
 With `--human` the check prints one line for each case that is not in parity, then a summary. Without it, the check prints one JSON record for every case and a summary record; `--schema` prints their schemas. The summary record's `parity` is `matched` plus `notLowered`. Both emitters' outputs stay in the work directory, which `--work-dir` sets. The check reads `typescript/parity/expectations.json` unless `--expectations` names another file.
 
 ```text
+accepted	test/fixtures/composition/core-ext.graphql (le-binary)	external-refuses: No LE-binary codec is defined for Timestamp	flyingrobots/wesley#1034
 accepted	test/fixtures/examples/ecommerce.graphql (le-binary)	external-refuses: No LE-binary codec is defined for UUID	flyingrobots/wesley#1034
-defect	test/fixtures/composition/core.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
-47 fixtures, 94 cases: 53 matched, 22 not lowered, 9 accepted, 10 known defects, 0 unexpected. Outputs are in <work directory>.
+47 fixtures, 94 cases: 62 matched, 22 not lowered, 10 accepted, 0 known defects, 0 unexpected. Outputs are in <work directory>.
 ```
 
-_Listing 2. Abridged output of the check at Wesley `713a6cd0` on 2026-12-10: two of its 19 case lines, and the summary. Each fixture is one case in each of two modes, `models` and `le-binary`. `matched` counts the pairs of modules that were compared and are the same; `not lowered` counts the cases where Wesley lowered nothing, so that no module was compared._
+_Listing 2. Abridged output of the check at Wesley `713a6cd0` on 2026-12-10: two of its 10 case lines, and the summary. Each fixture is one case in each of two modes, `models` and `le-binary`. `matched` counts the pairs of modules that were compared and are the same; `not lowered` counts the cases where Wesley lowered nothing, so that no module was compared._
 
 Two modules are the same when neither has a syntax error, at least one of them holds a statement or a comment, and their tokens and comments are the same. The two printers spell some syntax differently, so the check ignores the spellings in Table 1, in every module and whichever emitter printed them, and a byte order mark at the start of a module. It ignores nothing else; a shebang line is compared as the module's first comment.
 

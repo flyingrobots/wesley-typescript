@@ -7,11 +7,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Added
 
 - A parity check, `bun run parity`, runs Wesley's built-in `wesley emit typescript` and `wesley emit le-binary-typescript` and this target over every `.graphql` file in a Wesley checkout and compares the modules token by token. A module with a syntax error never matches, and neither does a pair of modules with nothing in them. A shebang line is compared like a comment. CI runs it against the Wesley revision in `typescript/parity/expectations.json`, and it fails on any outcome that file does not record. The README describes it (flyingrobots/wesley#1084).
-- At Wesley `713a6cd0`, 36 of its 47 `.graphql` files lower to IR, and Wesley refuses the other 11, in `wesley schema lower` or `wesley schema operations` and in its built-in emitter, so that neither emitter produces a module. This target's declarations match the built-in emitter's for 31 of the 36, and its codecs for 22. The check's summary reports these as `53 matched` (the 53 pairs of modules it compared and found the same) and `22 not lowered` (the 11 refused files in both modes, where it compared nothing). The accepted differences are these:
+- At Wesley `713a6cd0`, 36 of its 47 `.graphql` files lower to IR, and Wesley refuses the other 11, in `wesley schema lower` or `wesley schema operations` and in its built-in emitter, so that neither emitter produces a module. This target's declarations match the built-in emitter's for all 36, and its codecs for 26. The check's summary reports these as `62 matched` (the 62 pairs of modules it compared and found the same) and `22 not lowered` (the 11 refused files in both modes, where it compared nothing). The accepted differences are these:
   - The printer's spellings: indentation and blank lines, double quotes, no trailing commas, a `;` after every member of an inline object type, no leading bar on a union, `r => ...` for one arrow parameter, and, in codec modules, quoted property names and bracket access. The tokens are otherwise identical.
   - Codec modules have no `// ─── type Name ───` section banners and no bare `//` line in the header comment.
-  - A schema that uses a custom scalar has no codec module. `--le-binary` exits 1 with `No LE-binary codec is defined for <scalar>`, where the built-in emitter writes a module that calls `_enc<scalar>` and `_dec<scalar>` without defining them and does not type-check (flyingrobots/wesley#1034). This is 9 of the 36 fixtures.
-- One difference is a defect, not accepted: IR from Wesley after 0.4.0-alpha.2 that carries `schemaDirectives` is refused as invalid, for 5 of the 36 fixtures in both modes (flyingrobots/wesley-typescript#19).
+  - A schema that uses a custom scalar has no codec module. `--le-binary` exits 1 with `No LE-binary codec is defined for <scalar>`, where the built-in emitter writes a module that calls `_enc<scalar>` and `_dec<scalar>` without defining them and does not type-check (flyingrobots/wesley#1034). This is 10 of the 36 fixtures, `test/fixtures/composition/core-ext.graphql` (`Timestamp`) among them.
 - The public syntax model supports readonly arrays and named references with type arguments.
   Compiler fixtures check assignments and reject mutations of generated readonly collections.
 - The public syntax model supports named string index signatures in inline object types and
@@ -38,6 +37,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Fixed
 
+- IR that carries `schemaDirectives`, the directives written on the `schema` definition or its extensions, is no longer refused with `data must NOT have additional properties`. The target validates IR against Wesley's IR schema at `713a6cd0`, the revision the parity check pins, which differs from the 0.4.0-alpha.2 schema only by that property. Schema-level directives do not change the generated declarations or codecs, and neither do they in the built-in emitter: for the 5 affected fixtures this target's modules now match the built-in emitter's in both modes, except the codecs of `core-ext.graphql`, which uses the custom scalar `Timestamp` and so has no codec module (flyingrobots/wesley-typescript#19).
 - TypeScript model generation bundles for the browser without a Node-only dependency in operation validation.
 
 ## [0.1.0-alpha.1] - 2026-11-26

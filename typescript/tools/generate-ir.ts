@@ -8,6 +8,12 @@ const { Field, InputValueDefinition } = schema.definitions;
 // otherwise treats a node with documentation and no type as an object.
 const declarationSchema: Record<string, unknown> = {
   ...schema,
+  properties: {
+    ...schema.properties,
+    // A $ref with a sibling description would otherwise become a copy named
+    // DirectiveMap1.
+    schemaDirectives: { description: schema.properties.schemaDirectives.description, tsType: "DirectiveMap" },
+  },
   definitions: {
     ...schema.definitions,
     Field: {
@@ -27,7 +33,7 @@ const declarationSchema: Record<string, unknown> = {
   },
 };
 const types = await compile(declarationSchema, schema.title, {
-  bannerComment: "/* Generated from Wesley v0.4.0-alpha.2 schemas/ir.schema.json. Do not edit. */",
+  bannerComment: "/* Generated from Wesley 713a6cd0 schemas/ir.schema.json. Do not edit. */",
   unknownAny: true,
 });
 await Bun.write(output, types);
