@@ -1,0 +1,271 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "ChangeReceipt",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "basisRef",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "resultRef",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "operationId",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "witnessDigest",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ChangedFile",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "path",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "beforeDigest",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "afterDigest",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Mutation",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "renameSymbol",
+          "type": {
+            "base": "RenameSymbolResult",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "RenameSymbolInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "basis",
+          "type": {
+            "base": "WorkspaceBasis",
+            "nullable": true,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "ref",
+              "type": {
+                "base": "ID",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "RenameSymbolInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "basisRef",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "path",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "symbol",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "nextName",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "RenameSymbolResult",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "receipt",
+          "type": {
+            "base": "ChangeReceipt",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "changedFiles",
+          "type": {
+            "base": "ChangedFile",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "WorkspaceBasis",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "ref",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "digest",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    }
+  ],
+  "directiveDefinitions": [
+    {
+      "name": "example_access",
+      "arguments": [
+        {
+          "name": "reads",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "writes",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "forbids",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD"
+      ],
+      "repeatable": false
+    }
+  ]
+}

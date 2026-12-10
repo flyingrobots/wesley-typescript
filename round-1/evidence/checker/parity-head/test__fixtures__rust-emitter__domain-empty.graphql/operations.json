@@ -1,0 +1,46 @@
+[
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "contract",
+    "arguments": [
+      {
+        "name": "id",
+        "type": {
+          "base": "ID",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "ContractRecord",
+      "nullable": true,
+      "isList": false
+    },
+    "directives": {}
+  },
+  {
+    "operationType": "MUTATION",
+    "rootTypeName": "Mutation",
+    "fieldName": "publishContract",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "PublishContractInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "PublishContractResult",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {}
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "entry",
+    "arguments": [
+      {
+        "name": "code",
+        "type": {
+          "base": "ItemCode",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "Entry",
+      "nullable": true,
+      "isList": false
+    },
+    "directives": {
+      "wes_op": {
+        "name": "entry",
+        "readonly": true
+      }
+    }
+  },
+  {
+    "operationType": "MUTATION",
+    "rootTypeName": "Mutation",
+    "fieldName": "addEntry",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "AddEntryInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "Entry",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {
+      "wes_op": {
+        "name": "addEntry"
+      }
+    }
+  }
+]

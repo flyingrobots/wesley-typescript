@@ -1,0 +1,17 @@
+Command (cwd $TMPDIR/… detached at 2c10409b82adf2b2e34fa94afe30d5a9cd41589a):
+bun run --silent parity --human --wesley-repo $TMPDIR/… --wesley-bin $TMPDIR/… --work-dir round-1/evidence/checker/parity-head
+Exit: 0 (tool reported no error). Stderr: empty.
+Wesley checkout HEAD: 713a6cd0eee2cf7679d3d77de7baad80008f1822, no tracked modifications. Pin in expectations.json: same.
+Stdout (transcribed verbatim by the checker from the tool result):
+
+accepted	test/fixtures/blade/schema-v2.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/composition/core-ext.graphql (le-binary)	external-refuses: No LE-binary codec is defined for Timestamp	flyingrobots/wesley#1034
+accepted	test/fixtures/examples/ecommerce.graphql (le-binary)	external-refuses: No LE-binary codec is defined for UUID	flyingrobots/wesley#1034
+accepted	test/fixtures/examples/schema-v2.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/examples/schema.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/extension-generation/catalog.graphql (le-binary)	external-refuses: No LE-binary codec is defined for ItemCode	flyingrobots/wesley#1034
+accepted	test/fixtures/freaky-rls-schema.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/ir-parity/schema-extensions-schema.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/rust-emitter/domain-empty.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/typescript-emitter/operation-bindings.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+47 fixtures, 94 cases: 62 matched, 22 not lowered, 10 accepted, 0 known defects, 0 unexpected. Outputs are in round-1/evidence/checker/parity-head.
