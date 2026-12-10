@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flyingrobots.dev/wesley-typescript/schemas/parity-case/1.0.0",
+  "title": "Parity check case record",
+  "description": "What both emitters did for one fixture in one mode, what was expected, and the verdict.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "_schema",
+    "kind",
+    "fixture",
+    "mode",
+    "observed",
+    "expected",
+    "verdict"
+  ],
+  "properties": {
+    "_schema": {
+      "const": {
+        "id": "wesley-typescript.parity.case",
+        "version": "1.0.0"
+      }
+    },
+    "kind": {
+      "const": "case"
+    },
+    "fixture": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "models",
+        "le-binary"
+      ]
+    },
+    "observed": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "match"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "not-lowered"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome",
+            "message"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "external-refuses"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome",
+            "message"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "built-in-refuses"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome",
+            "detail"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "differs"
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "missing"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "match"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "not-lowered"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome",
+            "message"
+          ],
+          "properties": {
+            "outcome": {
+              "const": "external-refuses"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "parity",
+        "accepted",
+        "defect",
+        "unexpected"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
