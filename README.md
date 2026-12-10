@@ -70,41 +70,41 @@ bun run parity --wesley-repo "$WESLEY_REPO" --wesley-bin "$WESLEY_REPO/target/re
 
 _Listing 1. Running the parity check. The checkout command moves that checkout to the pinned revision; use a separate worktree if it holds other work._
 
-With `--human` the check prints one line for each case that is not in parity, then a summary. Without it, the check prints one JSON record for every case and a summary record; `--schema` prints their schemas. Both emitters' outputs stay in the work directory, which `--work-dir` sets.
+With `--human` the check prints one line for each case that is not in parity, then a summary. Without it, the check prints one JSON record for every case and a summary record; `--schema` prints their schemas. Both emitters' outputs stay in the work directory, which `--work-dir` sets. The check reads `typescript/parity/expectations.json` unless `--expectations` names another file.
 
 ```text
 accepted	test/fixtures/examples/ecommerce.graphql (le-binary)	external-refuses: No LE-binary codec is defined for UUID	flyingrobots/wesley#1034
 defect	test/fixtures/composition/core.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
-47 fixtures, 94 cases: 75 in parity, 9 accepted, 10 known defects, 0 unexpected. Outputs are in <work directory>.
+47 fixtures, 94 cases: 53 matched, 22 not lowered, 9 accepted, 10 known defects, 0 unexpected. Outputs are in <work directory>.
 ```
 
-_Listing 2. Abridged output of the check at Wesley `713a6cd0` on 2026-12-09: two of its 19 case lines, and the summary. Each fixture is one case in each of two modes, `models` and `le-binary`._
+_Listing 2. Abridged output of the check at Wesley `713a6cd0` on 2026-12-10: two of its 19 case lines, and the summary. Each fixture is one case in each of two modes, `models` and `le-binary`. `matched` counts the pairs of modules that were compared and are the same; `not lowered` counts the cases where Wesley lowered nothing, so that no module was compared._
 
-Two modules are the same when their tokens are the same. The two printers spell some syntax differently, and the check ignores only the spellings in Table 1.
+Two modules are the same when neither has a syntax error, at least one of them holds a statement or a comment, and their tokens and comments are the same. The two printers spell some syntax differently, so the check ignores the spellings in Table 1, in every module and whichever emitter printed them. It ignores nothing else.
 
-| The built-in emitter prints | This target prints |
-| --- | --- |
-| Two-space or four-space indentation, and blank lines between declarations | Four-space indentation and no blank lines |
-| `'single'` or `"double"` quotes | `"double"` quotes |
-| A trailing comma after the last item of a list | No trailing comma |
-| No separator after the last member of an inline object type | A `;` after every member |
-| A leading bar on a multi-line union, also when it has one member: `\| 'ONE'` | `"ONE"` |
-| `id: string` and `v.id` in codec modules | `"id": string` and `v["id"]` |
-| `(r) => ...` | `r => ...` |
-| A bare `//` line and a `// ─── type Name ───` banner before each codec section | Neither comment |
+| The built-in emitter prints | This target prints | What the check ignores |
+| --- | --- | --- |
+| Two-space or four-space indentation, and blank lines between declarations | Four-space indentation and no blank lines | All white space between tokens |
+| `'single'` or `"double"` quotes | `"double"` quotes | How a string literal is quoted and escaped; its value is compared |
+| A trailing comma after the last item of a list | No trailing comma | Commas in a list |
+| No separator after the last member of an inline object type | A `;` after every member | The `;` or `,` after any member of an interface or object type, or its absence |
+| A leading bar on a multi-line union, also when it has one member: `\| 'ONE'` | `"ONE"` | A bar before the first member of a union; a union of one member is that member |
+| `id: string` and `v.id` in codec modules | `"id": string` and `v["id"]` | Quotes around a property name that is an identifier, in a type or an object literal, and `v["id"]` for `v.id`. `v?.["id"]` is compared as written |
+| `(r) => ...` | `r => ...` | Parentheses around the parameters of an arrow function |
+| A bare `//` line in the header comment of each codec module, and a `// ─── type Name ───` banner before each codec section | Neither comment | In the built-in module only: every comment that is a bare `//`, and every comment of the form `// ─── text ───`, wherever it is |
 
-_Table 1. The spellings the check treats as the same. Every other token and every other comment must be identical, in the same order._
+_Table 1. The spellings the check treats as the same. Every other token must be identical, in the same order. Comments are compared as one sequence for the module: the text and the order of the comments must be identical, but the declaration a comment sits beside is not compared._
 
-A case is in parity when both modules are the same, or when Wesley refuses to lower the schema, so that neither emitter produces anything. Every other outcome fails the check unless `typescript/parity/expectations.json` records it, with the exact message, as one of the two kinds in Table 2.
+A case is in parity when both modules are the same. It is also in parity when Wesley refuses to lower the schema and the built-in emitter refuses it too, so that neither emitter produces anything, but only when `notLowered` in `typescript/parity/expectations.json` lists the fixture. An unlowered schema that is not listed fails the check, and so does a listed one that now lowers. The file can record one other outcome, under `differences`: a refusal by this target (`external-refuses`) for the fixtures and modes it names, with the exact message, as one of the two kinds in Table 2. Modules that differ, and a refusal by the built-in emitter alone, cannot be recorded; they always fail the check. An entry that names a fixture the checkout does not track fails it as well.
 
 | Status | Meaning | The check fails when |
 | --- | --- | --- |
-| `accepted` | An intentional difference, with its reason. The [changelog](CHANGELOG.md) lists each one. | The difference stops happening or its message changes |
-| `defect` | A bug in this target, with its open issue | The bug stops reproducing, so the entry must be removed with the fix |
+| `accepted` | An intentional refusal by this target, with its reason. The [changelog](CHANGELOG.md) lists each one. | The refusal stops happening or its message changes |
+| `defect` | A refusal that is a bug in this target, with its open issue | The bug stops reproducing, so the entry must be removed with the fix |
 
-_Table 2. The two kinds of recorded difference. An entry that no longer matches what happens fails the check, so the file cannot go stale._
+_Table 2. The two kinds of recorded refusal. An entry that no longer matches what happens fails the check, so a recorded entry cannot go stale._
 
-To compare against a newer Wesley, change `wesley.revision` in the expectations file and run the check; it lists every case whose outcome changed.
+To compare against a newer Wesley, change `wesley.revision` in the expectations file and run the check; it lists every case whose outcome changed. It does not list a fixture that matched and no longer exists at the new revision, because the file names only the fixtures that do not match. Compare the `fixtures` and `matched` counts in the summary with the earlier run's by hand.
 
 ## Releases
 

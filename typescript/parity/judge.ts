@@ -60,7 +60,12 @@ export interface SummaryRecord {
   kind: "summary";
   fixtures: number;
   cases: number;
+  // parity is matched plus notLowered: the pairs of modules that were
+  // compared and are the same, and the cases where Wesley lowered nothing,
+  // so that no module was compared.
   parity: number;
+  matched: number;
+  notLowered: number;
   accepted: number;
   defects: number;
   unexpected: number;
@@ -160,12 +165,16 @@ export function missingCases(fixtures: readonly string[], expectations: Expectat
 export function summarize(fixtures: number, records: readonly CaseRecord[]): SummaryRecord {
   const count = (verdict: Verdict) => records.filter((record) => record.verdict === verdict).length;
   const unexpected = count("unexpected");
+  const inParity = (outcome: Observed["outcome"]) =>
+    records.filter((record) => record.verdict === "parity" && record.observed.outcome === outcome).length;
   return {
     _schema: schemaId("summary"),
     kind: "summary",
     fixtures,
     cases: records.length,
     parity: count("parity"),
+    matched: inParity("match"),
+    notLowered: inParity("not-lowered"),
     accepted: count("accepted"),
     defects: count("defect"),
     unexpected,

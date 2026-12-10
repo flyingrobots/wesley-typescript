@@ -16,16 +16,17 @@ import { runParity } from "./run.ts";
 import type { ParityPorts } from "./run.ts";
 
 const help = [
-  "Usage: bun run parity --wesley-repo DIR --wesley-bin FILE [--work-dir DIR] [--human | --humanize]",
+  "Usage: bun run parity --wesley-repo DIR --wesley-bin FILE [--work-dir DIR] [--expectations FILE] [--human | --humanize]",
   "Run Wesley's built-in TypeScript emitters and this target over every .graphql file",
-  "tracked in a Wesley checkout, and compare the results with typescript/parity/expectations.json.",
+  "tracked in a Wesley checkout, and compare the results with typescript/parity/expectations.json,",
+  "or with the file --expectations names.",
   "The checkout must be at the revision that file names. Both emitters' outputs are kept in the work directory.",
   "Exit status: 0 when every case is as expected, 1 when one is not, 2 when the check could not run.",
   "Use --schema for the JSON Lines output schemas.",
 ].join("\n");
 const schemas = [caseSchema, summarySchema, errorSchema, helpSchema, schemaSchema];
 const externalCli = fileURLToPath(new URL("../src/cli.ts", import.meta.url));
-const expectationsFile = new URL("./expectations.json", import.meta.url);
+const committedExpectations = fileURLToPath(new URL("./expectations.json", import.meta.url));
 
 const args = Bun.argv.slice(2);
 const human = args.includes("--human") || args.includes("--humanize");
@@ -43,6 +44,7 @@ interface Options {
   wesleyRepo?: string;
   wesleyBin?: string;
   workDir?: string;
+  expectations?: string;
 }
 
 function parseOptions(args: string[]): Options {
@@ -75,6 +77,9 @@ function parseOptions(args: string[]): Options {
         break;
       case "--work-dir":
         options.workDir = resolve(value(arg));
+        break;
+      case "--expectations":
+        options.expectations = resolve(value(arg));
         break;
       default:
         throw new Error(`Unknown argument ${arg}`);
@@ -153,8 +158,9 @@ function processPorts(wesleyRepo: string, wesleyBin: string, workDir: string): P
 function humanLine(item: CaseRecord | SummaryRecord, workDir: string): string | undefined {
   if (item.kind === "summary") {
     return [
-      `${item.fixtures} fixtures, ${item.cases} cases: ${item.parity} in parity, ${item.accepted} accepted,`,
-      `${item.defects} known defects, ${item.unexpected} unexpected. Outputs are in ${workDir}.`,
+      `${item.fixtures} fixtures, ${item.cases} cases: ${item.matched} matched, ${item.notLowered} not lowered,`,
+      `${item.accepted} accepted, ${item.defects} known defects, ${item.unexpected} unexpected.`,
+      `Outputs are in ${workDir}.`,
     ].join(" ");
   }
   if (item.verdict === "parity") return undefined;
@@ -168,7 +174,8 @@ function humanLine(item: CaseRecord | SummaryRecord, workDir: string): string | 
 }
 
 async function run(): Promise<number> {
-  const { command, wesleyRepo, wesleyBin, workDir } = parseOptions(args);
+  const { command, wesleyRepo, wesleyBin, workDir, expectations: expectationsFile = committedExpectations } =
+    parseOptions(args);
   if (command === "help") {
     console.log(human ? help : record("help", help));
     if (!human) for (const schema of schemas) console.log(record("schema", schema));

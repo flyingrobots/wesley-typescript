@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://flyingrobots.dev/wesley-typescript/schemas/parity-summary/1.0.0",
   "title": "Parity check summary record",
-  "description": "Counts for one run. ok is true when no case was unexpected and at least one case ran.",
+  "description": "Counts for one run. parity is matched plus notLowered: matched counts the pairs of modules that were compared and are the same, and notLowered the cases where Wesley lowered nothing, so that no module was compared. ok is true when no case was unexpected and at least one case ran.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,6 +11,8 @@
     "fixtures",
     "cases",
     "parity",
+    "matched",
+    "notLowered",
     "accepted",
     "defects",
     "unexpected",
@@ -35,6 +37,14 @@
       "minimum": 0
     },
     "parity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "matched": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "notLowered": {
       "type": "integer",
       "minimum": 0
     },

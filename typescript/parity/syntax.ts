@@ -1,10 +1,14 @@
 // Compares two TypeScript modules token by token, ignoring only the
 // spellings listed in the README under "Parity with Wesley's built-in
-// emitters". Anything else is a difference.
+// emitters". Anything else is a difference, and so are a module with a
+// syntax error and a pair of modules with nothing in them.
 import ts from "typescript";
 
 export interface ModuleDifference {
-  part: "statement" | "comment";
+  // syntax: a module has a syntax error. empty: neither module holds a
+  // statement or a comment. Otherwise the first statement or comment that
+  // differs.
+  part: "syntax" | "empty" | "statement" | "comment";
   index: number;
   builtIn: string;
   external: string;
@@ -12,6 +16,7 @@ export interface ModuleDifference {
 
 const Kind = ts.SyntaxKind;
 const absent = "(nothing)";
+const noSyntaxError = "(no syntax error)";
 
 // The built-in codec emitter separates sections with a bare `//` line and a
 // `// ─── type Name ───` banner. The compiler printer keeps neither.
@@ -37,9 +42,11 @@ function statementsOf(source: ts.SourceFile): Statement[] {
     // A leading bar makes a union of one member; it is that member.
     const [onlyMember, ...otherMembers] = ts.isUnionTypeNode(node) ? node.types : [];
     if (onlyMember !== undefined && otherMembers.length === 0) return shape(onlyMember);
-    // `value["name"]` is `value.name`.
+    // `value["name"]` is `value.name`. `value?.["name"]` is neither: it
+    // keeps its `?.` token and is compared as written.
     if (
       ts.isElementAccessExpression(node) &&
+      node.questionDotToken === undefined &&
       ts.isStringLiteral(node.argumentExpression) &&
       isIdentifierName(node.argumentExpression.text)
     ) {
@@ -80,15 +87,36 @@ function statementsOf(source: ts.SourceFile): Statement[] {
   }));
 }
 
-function commentsOf(text: string): string[] {
-  const comments: string[] = [];
-  const scanner = ts.createScanner(ts.ScriptTarget.Latest, false, ts.LanguageVariant.Standard, text);
-  for (let kind = scanner.scan(); kind !== Kind.EndOfFileToken; kind = scanner.scan()) {
-    if (kind === Kind.SingleLineCommentTrivia || kind === Kind.MultiLineCommentTrivia) {
-      comments.push(scanner.getTokenText());
+// Every comment in the module, in source order. Comments are read from the
+// trivia around each token of the parsed tree, because only the parser knows
+// where a template literal or a regular expression ends.
+function commentsOf(source: ts.SourceFile): string[] {
+  const text = source.getFullText();
+  const found = new Map<number, string>();
+  const collect = (ranges: readonly ts.CommentRange[] | undefined) => {
+    for (const range of ranges ?? []) found.set(range.pos, text.slice(range.pos, range.end));
+  };
+  const visit = (node: ts.Node): void => {
+    const children = node.getChildren(source).filter((child) => !ts.isJSDoc(child));
+    if (children.length > 0) {
+      children.forEach(visit);
+      return;
     }
-  }
-  return comments;
+    collect(ts.getLeadingCommentRanges(text, node.getFullStart()));
+    collect(ts.getTrailingCommentRanges(text, node.getEnd()));
+  };
+  visit(source);
+  return [...found.entries()].sort(([left], [right]) => left - right).map(([, comment]) => comment);
+}
+
+// The syntax errors the compiler's parser reports for a module.
+function syntaxErrorsOf(text: string): string[] {
+  const { diagnostics = [] } = ts.transpileModule(text, {
+    fileName: "module.ts",
+    reportDiagnostics: true,
+    compilerOptions: { target: ts.ScriptTarget.Latest, module: ts.ModuleKind.ESNext },
+  });
+  return diagnostics.map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, " "));
 }
 
 function firstDifference(
@@ -112,13 +140,29 @@ function firstDifference(
 }
 
 export function compareModules(builtIn: string, external: string): ModuleDifference | undefined {
+  // A module the parser reports an error in is never the same as anything,
+  // not even as itself: its tree is the parser's guess.
+  const errors = { builtIn: syntaxErrorsOf(builtIn), external: syntaxErrorsOf(external) };
+  if (errors.builtIn.length > 0 || errors.external.length > 0) {
+    return {
+      part: "syntax",
+      index: 0,
+      builtIn: errors.builtIn[0] ?? noSyntaxError,
+      external: errors.external[0] ?? noSyntaxError,
+    };
+  }
   const parse = (text: string) =>
-    statementsOf(ts.createSourceFile("module.ts", text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS));
-  const statements = { builtIn: parse(builtIn), external: parse(external) };
+    ts.createSourceFile("module.ts", text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const sources = { builtIn: parse(builtIn), external: parse(external) };
+  const statements = { builtIn: statementsOf(sources.builtIn), external: statementsOf(sources.external) };
   const comments = {
-    builtIn: commentsOf(builtIn).filter((comment) => !banner.test(comment)),
-    external: commentsOf(external),
+    builtIn: commentsOf(sources.builtIn).filter((comment) => !banner.test(comment)),
+    external: commentsOf(sources.external),
   };
+  // Two modules with no statement and no comment hold nothing to compare.
+  if ([statements.builtIn, statements.external, comments.builtIn, comments.external].every((part) => part.length === 0)) {
+    return { part: "empty", index: 0, builtIn: absent, external: absent };
+  }
   return (
     firstDifference(
       "statement",

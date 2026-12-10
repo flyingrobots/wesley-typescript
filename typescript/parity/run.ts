@@ -38,9 +38,13 @@ async function observe(
   const difference = compareModules(builtIn.output, external.output);
   if (difference === undefined) return { outcome: "match" };
   const { part, index, builtIn: ours, external: theirs } = difference;
+  if (part === "empty") {
+    return { outcome: "differs", detail: "both modules are empty, so nothing was compared" };
+  }
+  const where = part === "syntax" ? "syntax error" : `${part} ${index}`;
   return {
     outcome: "differs",
-    detail: `${part} ${index}: built-in \`${ours}\`, external \`${theirs}\``,
+    detail: `${where}: built-in \`${ours}\`, external \`${theirs}\``,
   };
 }
 
