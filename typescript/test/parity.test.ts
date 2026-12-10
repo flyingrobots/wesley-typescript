@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import Ajv2020 from "ajv/dist/2020.js";
 
+import { fileURLToPath } from "node:url";
+
 import caseSchema from "../schemas/parity-case.json";
+import errorSchema from "../schemas/parity-error.json";
+import helpSchema from "../schemas/parity-help.json";
+import schemaSchema from "../schemas/parity-schema.json";
 import summarySchema from "../schemas/parity-summary.json";
 import {
   judgeCase,
@@ -268,6 +273,56 @@ describe("reading the expectations file", () => {
   test("refuses a fixture recorded both as unlowered and as a difference", () => {
     const text = JSON.stringify({ ...document(), notLowered: ["scalar.graphql"] });
     expect(() => readExpectations(text)).toThrow("scalar.graphql (le-binary) is recorded more than once");
+  });
+});
+
+describe("the parity command", () => {
+  const cli = fileURLToPath(new URL("../parity/cli.ts", import.meta.url));
+  const ajv = new Ajv2020({ allErrors: true, strict: true });
+  const validators = {
+    error: ajv.compile(errorSchema),
+    help: ajv.compile(helpSchema),
+    schema: ajv.compile(schemaSchema),
+  };
+  const run = async (args: string[]) => {
+    const child = Bun.spawn([process.execPath, cli, ...args], { stdin: "ignore", stdout: "pipe", stderr: "pipe" });
+    const [stdout, stderr, code] = await Promise.all([
+      new Response(child.stdout).text(),
+      new Response(child.stderr).text(),
+      child.exited,
+    ]);
+    const lines = (text: string): { kind: keyof typeof validators }[] =>
+      text.split("\n").filter((line) => line.length > 0).map((line) => JSON.parse(line));
+    return { stdout: lines(stdout), stderr: lines(stderr), code };
+  };
+  const invalid = (records: { kind: keyof typeof validators }[]) =>
+    records.filter((record) => !validators[record.kind]?.(record));
+
+  test("--schema prints one valid schema record for each of its five message types", async () => {
+    const result = await run(["--schema"]);
+    expect(result.code).toBe(0);
+    expect(invalid(result.stdout)).toEqual([]);
+    expect(result.stdout.map((record) => record.kind)).toEqual(["schema", "schema", "schema", "schema", "schema"]);
+  });
+
+  test("--help prints a valid help record, then the schemas", async () => {
+    const result = await run(["--help"]);
+    expect(result.code).toBe(0);
+    expect(invalid(result.stdout)).toEqual([]);
+    expect(result.stdout.map((record) => record.kind)).toEqual(["help", "schema", "schema", "schema", "schema", "schema"]);
+  });
+
+  test("a run without a Wesley checkout exits 2 with one valid error record", async () => {
+    const result = await run([]);
+    expect(result.code).toBe(2);
+    expect(result.stdout).toEqual([]);
+    expect(invalid(result.stderr)).toEqual([]);
+    expect(result.stderr).toMatchObject([{ kind: "error", value: "--wesley-repo and --wesley-bin are required" }]);
+  });
+
+  test("the committed expectations file is valid", async () => {
+    const text = await Bun.file(new URL("../parity/expectations.json", import.meta.url)).text();
+    expect(readExpectations(text).wesley.repository).toBe("flyingrobots/wesley");
   });
 });
 
