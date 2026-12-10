@@ -1,0 +1,1 @@
+revision-check-removed wrong-revision exit=1

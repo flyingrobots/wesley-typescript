@@ -1,0 +1,50 @@
+accepted	test/fixtures/typescript-emitter/operation-bindings.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+unexpected	typescript/test/fixtures/custom-root.graphql (models)	differs: statement 1: built-in `export interface QueryOrderRequest {
+  id: string;
+  limit?: number;
+}`, external `export interface Store {
+    order: Order | null;
+    current: Store | null;
+}`	expected match
+unexpected	typescript/test/fixtures/custom-root.graphql (le-binary)	external-refuses: LE-binary codecs do not support omitted defaults for Store.order(limit:)	expected match
+unexpected	test/fixtures/composition/game.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/composition/game.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/composition/protocol.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/composition/protocol.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/examples/multi-tenant.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/examples/multi-tenant.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/examples/rpc-example.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/examples/rpc-example.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/examples/schema-with-rls.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/examples/schema-with-rls.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/freaky-rpc-schema.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/freaky-rpc-schema.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/ir-parity-invalid/parser-syntax-error.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/ir-parity-invalid/parser-syntax-error.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/parser-diagnostics/mixed-type-kind.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/parser-diagnostics/mixed-type-kind.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/parser-diagnostics/parser-syntax-error.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/parser-diagnostics/parser-syntax-error.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/reference/schema.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/reference/schema.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/rls-schema.graphql (models)	missing	expected not-lowered
+unexpected	test/fixtures/rls-schema.graphql (le-binary)	missing	expected not-lowered
+unexpected	test/fixtures/blade/schema-v2.graphql (le-binary)	missing	flyingrobots/wesley#1034
+unexpected	test/fixtures/examples/schema-v2.graphql (le-binary)	missing	flyingrobots/wesley#1034
+unexpected	test/fixtures/examples/schema.graphql (le-binary)	missing	flyingrobots/wesley#1034
+unexpected	test/fixtures/freaky-rls-schema.graphql (le-binary)	missing	flyingrobots/wesley#1034
+unexpected	test/fixtures/ir-parity/schema-extensions-schema.graphql (le-binary)	missing	flyingrobots/wesley#1034
+unexpected	test/fixtures/rust-emitter/domain-empty.graphql (le-binary)	missing	flyingrobots/wesley#1034
+unexpected	test/fixtures/examples/ecommerce.graphql (le-binary)	missing	flyingrobots/wesley#1034
+unexpected	test/fixtures/extension-generation/catalog.graphql (le-binary)	missing	flyingrobots/wesley#1034
+unexpected	test/fixtures/cli-canon/qw.graphql (models)	missing	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/cli-canon/qw.graphql (le-binary)	missing	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/collision.graphql (models)	missing	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/collision.graphql (le-binary)	missing	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core-dup.graphql (models)	missing	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core-dup.graphql (le-binary)	missing	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core-ext.graphql (models)	missing	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core-ext.graphql (le-binary)	missing	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core.graphql (models)	missing	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core.graphql (le-binary)	missing	flyingrobots/wesley-typescript#19
+6 fixtures, 52 cases: 9 in parity, 1 accepted, 0 known defects, 42 unexpected. Outputs are in <case>/evidence/moriarty/mutants/revision-check-removed/work-wrong-revision.

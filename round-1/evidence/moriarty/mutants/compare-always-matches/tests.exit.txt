@@ -1,0 +1,1 @@
+compare-always-matches tests exit=1

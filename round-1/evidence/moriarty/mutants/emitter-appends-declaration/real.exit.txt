@@ -1,0 +1,1 @@
+emitter-appends-declaration real exit=1

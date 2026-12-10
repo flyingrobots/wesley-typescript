@@ -1,0 +1,1 @@
+{"_schema":{"id":"wesley-typescript.parity.error","version":"1.0.0"},"kind":"error","value":"ENOENT: no such file or directory, posix_spawn '<case>/evidence/moriarty/cli-probes/no-such-binary'"}

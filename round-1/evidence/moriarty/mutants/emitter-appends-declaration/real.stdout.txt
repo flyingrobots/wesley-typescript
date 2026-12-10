@@ -1,0 +1,51 @@
+unexpected	crates/wesley-core/tests/fixtures/nested_response_operation.graphql (models)	differs: statement 0: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	example/ops/all_products.graphql (models)	differs: statement 0: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	example/ops/orders_by_user.graphql (models)	differs: statement 0: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	schemas/directives.graphql (models)	differs: statement 1: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/blade/schema-v1.graphql (models)	differs: statement 1: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/blade/schema-v2.graphql (models)	differs: statement 1: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+accepted	test/fixtures/blade/schema-v2.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+defect	test/fixtures/cli-canon/qw.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/cli-canon/qw.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/collision.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/collision.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core-dup.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core-dup.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core-ext.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core-ext.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/consumer-models/catalog-service.graphql (models)	differs: statement 22: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/consumer-models/collection-models.graphql (models)	differs: statement 4: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/consumer-models/collections.graphql (models)	differs: statement 43: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/examples/ecommerce.graphql (models)	differs: statement 6: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+accepted	test/fixtures/examples/ecommerce.graphql (le-binary)	external-refuses: No LE-binary codec is defined for UUID	flyingrobots/wesley#1034
+unexpected	test/fixtures/examples/schema-v2.graphql (models)	differs: statement 4: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+accepted	test/fixtures/examples/schema-v2.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+unexpected	test/fixtures/examples/schema.graphql (models)	differs: statement 4: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+accepted	test/fixtures/examples/schema.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+unexpected	test/fixtures/extension-generation/catalog.graphql (models)	differs: statement 13: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+accepted	test/fixtures/extension-generation/catalog.graphql (le-binary)	external-refuses: No LE-binary codec is defined for ItemCode	flyingrobots/wesley#1034
+unexpected	test/fixtures/extension-generation/schema.graphql (models)	differs: statement 5: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/external-targets/hello-wesley-target/schema.graphql (models)	differs: statement 4: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/freaky-rls-schema.graphql (models)	differs: statement 13: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+accepted	test/fixtures/freaky-rls-schema.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+unexpected	test/fixtures/ir-parity/directive-heavy-schema.graphql (models)	differs: statement 3: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/ir-parity/large-schema.graphql (models)	differs: statement 100: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/ir-parity/medium-schema.graphql (models)	differs: statement 4: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/ir-parity/nested-list-schema.graphql (models)	differs: statement 1: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/ir-parity/schema-extensions-schema.graphql (models)	differs: statement 9: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+accepted	test/fixtures/ir-parity/schema-extensions-schema.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+unexpected	test/fixtures/ir-parity/small-schema.graphql (models)	differs: statement 1: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/normalized-sdl/directives-and-defaults.graphql (models)	differs: statement 3: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/normalized-sdl/directives-and-defaults.normalized.graphql (models)	differs: statement 3: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/normalized-sdl/extension-folded.graphql (models)	differs: statement 12: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/normalized-sdl/extension-folded.normalized.graphql (models)	differs: statement 12: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/operation-artifacts/rename_symbol.graphql (models)	differs: statement 0: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/operation-artifacts/workspace_schema.graphql (models)	differs: statement 13: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/rust-emitter/domain-empty.graphql (models)	differs: statement 13: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+accepted	test/fixtures/rust-emitter/domain-empty.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+unexpected	test/fixtures/typescript-emitter/le-binary-codec.graphql (models)	differs: statement 12: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+unexpected	test/fixtures/typescript-emitter/operation-bindings.graphql (models)	differs: statement 19: built-in `(nothing)`, external `export type MoriartyExtra = string;`	expected match
+accepted	test/fixtures/typescript-emitter/operation-bindings.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+47 fixtures, 94 cases: 44 in parity, 9 accepted, 10 known defects, 31 unexpected. Outputs are in <case>/evidence/moriarty/mutants/emitter-appends-declaration/work-real.

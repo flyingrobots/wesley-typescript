@@ -1,0 +1,1 @@
+cli-exit-ignores-summary false-binary exit=0

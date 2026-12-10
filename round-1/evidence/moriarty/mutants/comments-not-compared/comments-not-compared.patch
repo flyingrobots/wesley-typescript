@@ -1,0 +1,12 @@
+diff --git a/typescript/parity/syntax.ts b/typescript/parity/syntax.ts
+index cee42fb..818bc76 100644
+--- a/typescript/parity/syntax.ts
++++ b/typescript/parity/syntax.ts
+@@ -126,6 +126,6 @@ export function compareModules(builtIn: string, external: string): ModuleDiffere
+       statements.external.map((statement) => statement.shape),
+       (side, index) => statements[side][index]?.text,
+     ) ??
+-    firstDifference("comment", comments.builtIn, comments.external, (side, index) => comments[side][index])
++    firstDifference("comment", comments.builtIn, comments.builtIn, (side, index) => comments[side][index])
+   );
+ }

@@ -1,0 +1,1 @@
+{"_schema":{"id":"wesley-typescript.parity.error","version":"1.0.0"},"kind":"error","value":"Could not read the Wesley revision: fatal: not a git repository (or any of the parent directories): .git"}

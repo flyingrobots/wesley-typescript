@@ -1,0 +1,1 @@
+{"_schema":{"id":"wesley-typescript.parity.error","version":"1.0.0"},"kind":"error","value":"ENOENT: no such file or directory, open '<case>/evidence/moriarty/stale-probe/work-fresh/crates__wesley-core__tests__fixtures__nested_response_operation.graphql/built-in.models.ts'"}

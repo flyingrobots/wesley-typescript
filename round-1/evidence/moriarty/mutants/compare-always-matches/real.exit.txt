@@ -1,0 +1,1 @@
+compare-always-matches real exit=0

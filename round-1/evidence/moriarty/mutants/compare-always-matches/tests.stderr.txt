@@ -1,0 +1,323 @@
+
+typescript/test/parity.test.ts:
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a property type [3.30ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports an optional property [0.17ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a nullable property [0.13ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a missing property [0.09ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a readonly property [0.10ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports the order of properties [0.15ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a missing export [0.14ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports the order of declarations [0.13ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports an extra declaration [0.08ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a missing declaration [0.09ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a string value [0.10ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a number value [0.10ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a property name that is not an identifier [0.10ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports bracket access to another property [0.10ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "statement"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a union member [0.09ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "comment"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports the generated-file header [0.08ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "comment"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a dropped comment that is not a banner [0.07ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "comment"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports an added comment [0.07ms]
+101 |   test("names the first declaration that differs and shows both spellings", () => {
+102 |     const difference = compareModules(
+103 |       "export type A = string;\nexport interface U { id: string; }",
+104 |       "export type A = string;\nexport interface U { id: number; }",
+105 |     );
+106 |     expect(difference).toEqual({
+                             ^
+error: expect(received).toEqual(expected)
+
+- {
+-   "builtIn": "export interface U { id: string; }",
+-   "external": "export interface U { id: number; }",
+-   "index": 1,
+-   "part": "statement",
+- }
++ undefined
+
+- Expected  - 6
++ Received  + 1
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:106:24)
+(fail) comparing two generated modules > names the first declaration that differs and shows both spellings [0.94ms]
+385 |       message: refusal,
+386 |     });
+387 |   });
+388 | 
+389 |   test("different modules are reported with the declaration that differs", async () => {
+390 |     expect(await observedFor("drift.graphql", "models")).toEqual({
+                                                               ^
+error: expect(received).toEqual(expected)
+
+  {
+-   "detail": "statement 0: built-in `export type Id = string;`, external `export type Id = number;`",
+-   "outcome": "differs",
++   "outcome": "match",
+  }
+
+- Expected  - 2
++ Received  + 1
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:390:58)
+(fail) running both emitters over the fixtures > different modules are reported with the declaration that differs [0.54ms]
+415 |     });
+416 |   });
+417 | 
+418 |   test("every fixture is judged in both modes, then expectations nobody met, then one summary", async () => {
+419 |     const { cases, summaries } = await collect(fakePorts(), expectations);
+420 |     expect(cases.map((item) => `${item.fixture} ${item.mode} ${item.verdict}`)).toEqual([
+                                                                                      ^
+error: expect(received).toEqual(expected)
+
+@@ -7,4 +7,4 @@
+    "scalar.graphql le-binary accepted",
+-   "drift.graphql models unexpected",
+-   "drift.graphql le-binary unexpected",
++   "drift.graphql models parity",
++   "drift.graphql le-binary parity",
+    "directive.graphql models unexpected",
+
+- Expected  - 2
++ Received  + 2
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-compare-always-matches/typescript/test/parity.test.ts:420:81)
+(fail) running both emitters over the fixtures > every fixture is judged in both modes, then expectations nobody met, then one summary [0.24ms]
+
+ 60 pass
+ 21 fail
+ 165 expect() calls
+Ran 81 tests across 5 files. [3.55s]

@@ -1,0 +1,49 @@
+
+typescript/test/parity.test.ts:
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "comment"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-comments-not-compared/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports the generated-file header [0.30ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "comment"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-comments-not-compared/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports a dropped comment that is not a banner [0.11ms]
+93 |   test.each(sameModule)("ignores %s", (_name, builtIn, external) => {
+94 |     expect(compareModules(builtIn, external)).toBeUndefined();
+95 |   });
+96 | 
+97 |   test.each(differentModule)("reports %s", (_name, part, builtIn, external) => {
+98 |     expect(compareModules(builtIn, external)?.part).toBe(part);
+                                                         ^
+error: expect(received).toBe(expected)
+
+Expected: "comment"
+Received: undefined
+
+      at <anonymous> (<tmp>/bs-wts-18-moriarty-comments-not-compared/typescript/test/parity.test.ts:98:53)
+(fail) comparing two generated modules > reports an added comment [0.07ms]
+
+ 78 pass
+ 3 fail
+ 166 expect() calls
+Ran 81 tests across 5 files. [3.55s]

@@ -1,0 +1,13 @@
+diff --git a/typescript/parity/cli.ts b/typescript/parity/cli.ts
+index af216e5..b5fcde4 100644
+--- a/typescript/parity/cli.ts
++++ b/typescript/parity/cli.ts
+@@ -198,7 +198,7 @@ async function run(): Promise<number> {
+     const line = human ? humanLine(item, out) : JSON.stringify(item);
+     if (line !== undefined) console.log(line);
+   }
+-  return ok ? 0 : 1;
++  return ok ? 0 : 0;
+ }
+ 
+ try {

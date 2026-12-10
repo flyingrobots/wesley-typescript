@@ -1,0 +1,20 @@
+accepted	test/fixtures/blade/schema-v2.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+defect	test/fixtures/cli-canon/qw.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/cli-canon/qw.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/collision.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/collision.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core-dup.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core-dup.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core-ext.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core-ext.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core.graphql (models)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+defect	test/fixtures/composition/core.graphql (le-binary)	external-refuses: Invalid Wesley IR (version "1.0.0"): data must NOT have additional properties	flyingrobots/wesley-typescript#19
+accepted	test/fixtures/examples/ecommerce.graphql (le-binary)	external-refuses: No LE-binary codec is defined for UUID	flyingrobots/wesley#1034
+accepted	test/fixtures/examples/schema-v2.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/examples/schema.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/extension-generation/catalog.graphql (le-binary)	external-refuses: No LE-binary codec is defined for ItemCode	flyingrobots/wesley#1034
+accepted	test/fixtures/freaky-rls-schema.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/ir-parity/schema-extensions-schema.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/rust-emitter/domain-empty.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+accepted	test/fixtures/typescript-emitter/operation-bindings.graphql (le-binary)	external-refuses: No LE-binary codec is defined for DateTime	flyingrobots/wesley#1034
+47 fixtures, 94 cases: 75 in parity, 9 accepted, 10 known defects, 0 unexpected. Outputs are in <case>/evidence/moriarty/mutants/comments-not-compared/work-real.

@@ -1,0 +1,1 @@
+revision-check-removed tests exit=0
