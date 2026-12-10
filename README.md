@@ -65,12 +65,12 @@ To run it yourself, check out flyingrobots/wesley at that revision, build its `w
 WESLEY_REPO="${WESLEY_REPO:?set WESLEY_REPO to a flyingrobots/wesley checkout}"
 git -C "$WESLEY_REPO" checkout --detach "$(jq --raw-output .wesley.revision typescript/parity/expectations.json)"
 cargo build --release --locked --bin wesley --manifest-path "$WESLEY_REPO/Cargo.toml"
-bun run parity --wesley-repo "$WESLEY_REPO" --wesley-bin "$WESLEY_REPO/target/release/wesley" --human
+bun run --silent parity --wesley-repo "$WESLEY_REPO" --wesley-bin "$WESLEY_REPO/target/release/wesley" --human
 ```
 
-_Listing 1. Running the parity check. The checkout command moves that checkout to the pinned revision; use a separate worktree if it holds other work._
+_Listing 1. Running the parity check. The checkout command moves that checkout to the pinned revision; use a separate worktree if it holds other work. Without `--silent`, Bun prints the script's command line on stderr before the check's own output._
 
-With `--human` the check prints one line for each case that is not in parity, then a summary. Without it, the check prints one JSON record for every case and a summary record; `--schema` prints their schemas. Both emitters' outputs stay in the work directory, which `--work-dir` sets. The check reads `typescript/parity/expectations.json` unless `--expectations` names another file.
+With `--human` the check prints one line for each case that is not in parity, then a summary. Without it, the check prints one JSON record for every case and a summary record; `--schema` prints their schemas. The summary record's `parity` is `matched` plus `notLowered`. Both emitters' outputs stay in the work directory, which `--work-dir` sets. The check reads `typescript/parity/expectations.json` unless `--expectations` names another file.
 
 ```text
 accepted	test/fixtures/examples/ecommerce.graphql (le-binary)	external-refuses: No LE-binary codec is defined for UUID	flyingrobots/wesley#1034
@@ -80,7 +80,7 @@ defect	test/fixtures/composition/core.graphql (models)	external-refuses: Invalid
 
 _Listing 2. Abridged output of the check at Wesley `713a6cd0` on 2026-12-10: two of its 19 case lines, and the summary. Each fixture is one case in each of two modes, `models` and `le-binary`. `matched` counts the pairs of modules that were compared and are the same; `not lowered` counts the cases where Wesley lowered nothing, so that no module was compared._
 
-Two modules are the same when neither has a syntax error, at least one of them holds a statement or a comment, and their tokens and comments are the same. The two printers spell some syntax differently, so the check ignores the spellings in Table 1, in every module and whichever emitter printed them. It ignores nothing else.
+Two modules are the same when neither has a syntax error, at least one of them holds a statement or a comment, and their tokens and comments are the same. The two printers spell some syntax differently, so the check ignores the spellings in Table 1, in every module and whichever emitter printed them, and a byte order mark at the start of a module. It ignores nothing else; a shebang line is compared as the module's first comment.
 
 | The built-in emitter prints | This target prints | What the check ignores |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ Two modules are the same when neither has a syntax error, at least one of them h
 | `(r) => ...` | `r => ...` | Parentheses around the parameters of an arrow function |
 | A bare `//` line in the header comment of each codec module, and a `// ─── type Name ───` banner before each codec section | Neither comment | In the built-in module only: every comment that is a bare `//`, and every comment of the form `// ─── text ───`, wherever it is |
 
-_Table 1. The spellings the check treats as the same. Every other token must be identical, in the same order. Comments are compared as one sequence for the module: the text and the order of the comments must be identical, but the declaration a comment sits beside is not compared._
+_Table 1. The spellings the check treats as the same. Every other token must be identical, in the same order. Comments are compared as one sequence for the module: the text and the order of the comments must be identical, but the declaration a comment sits beside is not compared. A JSDoc comment (`/** ... */`) is the exception: it is also compared as part of the statement it precedes, so moving it to another statement is a difference._
 
 A case is in parity when both modules are the same. It is also in parity when Wesley refuses to lower the schema and the built-in emitter refuses it too, so that neither emitter produces anything, but only when `notLowered` in `typescript/parity/expectations.json` lists the fixture. An unlowered schema that is not listed fails the check, and so does a listed one that now lowers. The file can record one other outcome, under `differences`: a refusal by this target (`external-refuses`) for the fixtures and modes it names, with the exact message, as one of the two kinds in Table 2. Modules that differ, and a refusal by the built-in emitter alone, cannot be recorded; they always fail the check. An entry that names a fixture the checkout does not track fails it as well.
 

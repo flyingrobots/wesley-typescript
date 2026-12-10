@@ -76,4 +76,4 @@ jobs:
           node-version: 22
       - run: npm install --global bun@1.4.5
       - run: bun install --frozen-lockfile
-      - run: bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley
+      - run: bun run --silent parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley

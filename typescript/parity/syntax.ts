@@ -87,12 +87,15 @@ function statementsOf(source: ts.SourceFile): Statement[] {
   }));
 }
 
-// Every comment in the module, in source order. Comments are read from the
-// trivia around each token of the parsed tree, because only the parser knows
-// where a template literal or a regular expression ends.
+// Every comment in the module, in source order, after its shebang line if it
+// has one. Comments are read from the trivia around each token of the parsed
+// tree, because only the parser knows where a template literal or a regular
+// expression ends. The trivia readers skip a shebang, so it is read apart.
 function commentsOf(source: ts.SourceFile): string[] {
   const text = source.getFullText();
   const found = new Map<number, string>();
+  const shebang = ts.getShebang(text);
+  if (shebang !== undefined) found.set(-1, shebang);
   const collect = (ranges: readonly ts.CommentRange[] | undefined) => {
     for (const range of ranges ?? []) found.set(range.pos, text.slice(range.pos, range.end));
   };
