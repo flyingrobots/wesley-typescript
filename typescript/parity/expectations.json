@@ -1,0 +1,71 @@
+{
+  "wesley": {
+    "repository": "flyingrobots/wesley",
+    "revision": "713a6cd0eee2cf7679d3d77de7baad80008f1822"
+  },
+  "notLowered": [
+    "test/fixtures/composition/game.graphql",
+    "test/fixtures/composition/protocol.graphql",
+    "test/fixtures/examples/multi-tenant.graphql",
+    "test/fixtures/examples/rpc-example.graphql",
+    "test/fixtures/examples/schema-with-rls.graphql",
+    "test/fixtures/freaky-rpc-schema.graphql",
+    "test/fixtures/ir-parity-invalid/parser-syntax-error.graphql",
+    "test/fixtures/parser-diagnostics/mixed-type-kind.graphql",
+    "test/fixtures/parser-diagnostics/parser-syntax-error.graphql",
+    "test/fixtures/reference/schema.graphql",
+    "test/fixtures/rls-schema.graphql"
+  ],
+  "differences": [
+    {
+      "fixtures": [
+        "test/fixtures/blade/schema-v2.graphql",
+        "test/fixtures/examples/schema-v2.graphql",
+        "test/fixtures/examples/schema.graphql",
+        "test/fixtures/freaky-rls-schema.graphql",
+        "test/fixtures/ir-parity/schema-extensions-schema.graphql",
+        "test/fixtures/rust-emitter/domain-empty.graphql",
+        "test/fixtures/typescript-emitter/operation-bindings.graphql"
+      ],
+      "modes": ["le-binary"],
+      "outcome": "external-refuses",
+      "message": "No LE-binary codec is defined for DateTime",
+      "status": "accepted",
+      "reason": "The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encDateTime and _decDateTime without defining them, so it does not type-check. This target refuses instead.",
+      "reference": "flyingrobots/wesley#1034"
+    },
+    {
+      "fixtures": ["test/fixtures/examples/ecommerce.graphql"],
+      "modes": ["le-binary"],
+      "outcome": "external-refuses",
+      "message": "No LE-binary codec is defined for UUID",
+      "status": "accepted",
+      "reason": "The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encUUID and _decUUID without defining them, so it does not type-check. This target refuses instead.",
+      "reference": "flyingrobots/wesley#1034"
+    },
+    {
+      "fixtures": ["test/fixtures/extension-generation/catalog.graphql"],
+      "modes": ["le-binary"],
+      "outcome": "external-refuses",
+      "message": "No LE-binary codec is defined for ItemCode",
+      "status": "accepted",
+      "reason": "The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encItemCode and _decItemCode without defining them, so it does not type-check. This target refuses instead.",
+      "reference": "flyingrobots/wesley#1034"
+    },
+    {
+      "fixtures": [
+        "test/fixtures/cli-canon/qw.graphql",
+        "test/fixtures/composition/collision.graphql",
+        "test/fixtures/composition/core-dup.graphql",
+        "test/fixtures/composition/core-ext.graphql",
+        "test/fixtures/composition/core.graphql"
+      ],
+      "modes": ["models", "le-binary"],
+      "outcome": "external-refuses",
+      "message": "Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties",
+      "status": "defect",
+      "reason": "Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.",
+      "reference": "flyingrobots/wesley-typescript#19"
+    }
+  ]
+}

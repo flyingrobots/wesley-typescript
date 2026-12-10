@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flyingrobots.dev/wesley-typescript/schemas/parity-expectations/1.0.0",
+  "title": "Parity expectations",
+  "description": "The Wesley revision the parity check runs against, and every fixture whose outcome is not a match.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "wesley",
+    "notLowered",
+    "differences"
+  ],
+  "properties": {
+    "wesley": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "notLowered": {
+      "description": "Fixtures Wesley refuses to lower, so neither emitter produces output.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fixtures",
+          "modes",
+          "outcome",
+          "message",
+          "status",
+          "reason",
+          "reference"
+        ],
+        "properties": {
+          "fixtures": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "modes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "models",
+                "le-binary"
+              ]
+            }
+          },
+          "outcome": {
+            "const": "external-refuses"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "description": "accepted: an intentional difference. defect: a bug with an open issue; the check fails when it stops reproducing.",
+            "enum": [
+              "accepted",
+              "defect"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
