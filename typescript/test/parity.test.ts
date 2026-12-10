@@ -1,7 +1,7 @@
-import { describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, test } from "bun:test";
 import Ajv2020 from "ajv/dist/2020.js";
 
-import { chmod, mkdir, mkdtemp } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -388,10 +388,16 @@ describe("the parity command", () => {
 
   // A Git checkout with one tracked file (a fixture unless `file` names
   // another), a `wesley` that refuses every command, and an expectations file
-  // for that checkout. The scratch directory is left in the system's
-  // temporary directory.
+  // for that checkout. The scratch directory comes from `mkdtemp`, and the
+  // `afterEach` below removes it, and only it, when the test ends.
+  const scratch: string[] = [];
+  afterEach(async () => {
+    const created = scratch.splice(0);
+    await Promise.all(created.map((root) => rm(root, { recursive: true, force: true })));
+  });
   const checkout = async (expected: { revision?: string; notLowered: string[]; file?: string }) => {
     const root = await mkdtemp(join(tmpdir(), "wesley-typescript-parity-test-"));
+    scratch.push(root);
     const repo = join(root, "wesley");
     await mkdir(repo);
     const git = async (...args: string[]) => {
