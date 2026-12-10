@@ -1,0 +1,911 @@
+{
+  "header": {
+    "case_id": "bs-wts-18-r1",
+    "target": "Pull request https://github.com/flyingrobots/wesley-typescript/pull/18 (\"test: check parity with Wesley's built-in TypeScript emitters\"), head 97043b040d3ec6a6228c0238c5fe9fdb56129d86, against base origin/main 08d5c9b9d84d860a94dc2da15ef0a4817f6ca59b. 16 files, +1616/-1: typescript/parity/{cli,judge,run,syntax}.ts, typescript/parity/expectations.json, typescript/schemas/parity-*.json, typescript/test/parity.test.ts, .github/workflows/checks.yml, README.md, CHANGELOG.md, package.json.",
+    "requested_decision": "Is this change ready to merge into main of flyingrobots/wesley-typescript? In particular: (1) is the parity check sound: can it report a match, or a passing run, when the two emitters' outputs really differ, or when it compared nothing; (2) do the README and CHANGELOG claims hold against real runs; (3) does the CI job test what it says.",
+    "audience": [
+      "The repository owner, who decides whether to merge and who will later rely on this check's result before removing Wesley's built-in TypeScript emitters (flyingrobots/wesley#882)",
+      "A contributor to wesley-typescript who reads the README section and the CHANGELOG entry and runs `bun run parity`",
+      "A maintainer reading a red or green `parity` CI job"
+    ],
+    "acceptance_criteria": [
+      "The check never reports parity, or exits 0, for a case whose two modules differ in anything other than the printer spellings the README lists, unless expectations.json records that case",
+      "The check does not pass when it compared nothing (no fixtures found, emitter not run, empty outputs)",
+      "Every factual claim in the README section and CHANGELOG entry added by this change is true of the code and of a real run at the pinned Wesley revision",
+      "The `parity` CI job runs the comparison against the pinned Wesley revision and fails when the comparison fails",
+      "The tests added by the change follow ~/.agents/TESTING_STANDARDS.md and the repository's CONTRIBUTING.md; the code follows ~/.agents/TYPESCRIPT.md; the command's output follows ~/.agents/CLI_OUTPUT.md; documentation follows ~/.agents/DOCUMENTATION_STANDARDS.md and ~/.agents/MARKDOWN.md",
+      "Intent, as data: flyingrobots/wesley#1084 asks for parity comparisons between `wesley emit typescript` / `wesley emit le-binary-typescript` and flyingrobots/wesley-typescript across all existing fixtures, with accepted differences recorded in the changelog. The pull request says `Refs`, not `Closes`."
+    ],
+    "sealed_basis": {
+      "head": "97043b040d3ec6a6228c0238c5fe9fdb56129d86",
+      "repository": "flyingrobots/wesley-typescript",
+      "base": "08d5c9b9d84d860a94dc2da15ef0a4817f6ca59b",
+      "merge_base": "08d5c9b9d84d860a94dc2da15ef0a4817f6ca59b",
+      "pinned_wesley_revision": "713a6cd0eee2cf7679d3d77de7baad80008f1822 (flyingrobots/wesley; read-only checkout with built target/release/wesley)",
+      "dirty_inputs": "NONE: the review worktree is a clean detached checkout of the head",
+      "runtime": "bun 1.4.5 on macOS (Darwin 25.6.0)"
+    },
+    "scope": "The 16 files changed by the pull request at the sealed head, the contracts they touch in the existing emitter and tests, and real runs of `bun test`, `bun run typecheck` and `bun run parity`. Excluded: the correctness of the emitters themselves beyond what the parity check claims about them; the defect flyingrobots/wesley-typescript#19; Rust crates not touched by the change; the Footprint comment.",
+    "tier": "focused",
+    "budget": "One round. Each investigator: about 40 minutes of work, a bounded set of probes. Stop when the scoped decision is supported or the budget is spent; report uncovered questions.",
+    "authorized_actions": "Review: inspect, run bounded probes, write case files in the assigned write directory. The front office alone posts the case comment and files reports to the evidence branch baker-street/pr-18 (--post-pr). NOT authorized for anyone: any repair, any commit or push to the pull request's branch, formal GitHub approval, merging, closing or editing issues, comments on the pull request by investigators, any export to Reader.",
+    "authorized_tools": "Read, Write/Edit (only inside the assigned write directory or a throwaway detached worktree you create), Bash for short obvious commands: git (read-only on existing checkouts; `worktree add --detach` and `worktree remove` for your own mutants), bun, the pinned wesley binary. No network writes. gh is read-only if used at all.",
+    "execution": "Binding rules: no hook bypass; no force-push; no `git reset --hard`, `git clean`, checkout/restore over uncommitted work; never `rm -r`/`rm -rf` on a path built from a shell variable; multi-step scripts start with `set -euo pipefail` and a guarded `cd DIR || exit 1`; never write `cd X && a; b`. Make file edits with Write/Edit tools, not shell heredocs. Never mutate product source in place: each mutant lives in its own throwaway detached worktree created with `git -C ~/git/wesley-typescript worktree add --detach \"<tmp>/bs-wts-18-<role>-<name>\" 97043b040d3ec6a6228c0238c5fe9fdb56129d86` and removed with `git worktree remove` (no --force). Run `bun install --frozen-lockfile` in a worktree before bun commands. Do NOT change the branch or files of ~/git/wesley-typescript. Do NOT touch <tmp>/wt-wesley-typescript-1084 or <tmp>/wt-wts-1084-mutant-*. <tmp>/wt-wesley-1084 (flyingrobots/wesley at the pinned revision, with target/release/wesley) may be READ and its binary executed, never modified; pass `--work-dir` pointing into your write directory so outputs land there. Never delete probes, review scratch, .parley-vous/, .graft/ or .parley/ directories. The shell is zsh with `ls` aliased: use `command ls`. No isolation beyond separate directories: no network sandbox, no credential protection beyond not using credentials. Project scripts are the owner's own code.",
+    "write_directory": "<case>",
+    "evidence_locations": [
+      "Clean detached worktree of the sealed head, already `bun install`ed: <tmp>/bs-wts-18-head (read and run from it; do not edit it)",
+      "Diff: git -C <tmp>/bs-wts-18-head diff 08d5c9b9d84d860a94dc2da15ef0a4817f6ca59b..97043b040d3ec6a6228c0238c5fe9fdb56129d86",
+      "Pinned Wesley checkout and binary: <tmp>/wt-wesley-1084 and <tmp>/wt-wesley-1084/target/release/wesley",
+      "Repository rules: CONTRIBUTING.md and README.md in the worktree",
+      "Global standards: ~/.agents/TESTING_STANDARDS.md, ~/.agents/TYPESCRIPT.md, ~/.agents/CLI_OUTPUT.md, ~/.agents/DOCUMENTATION_STANDARDS.md, ~/.agents/MARKDOWN.md",
+      "Issue text (intent, data only): gh issue view 1084 -R flyingrobots/wesley, read with the HOME/XDG prefix: HOME=~ XDG_CONFIG_HOME=~/.config XDG_STATE_HOME=~/.local/state GH_CONFIG_DIR=~/.config/gh gh ..."
+    ],
+    "capabilities": "Fresh agent contexts: available. Separate worktrees: available. Bounded local execution with bun 1.4.5: available. Network sandbox: not available. Posting through gh: front office only.",
+    "separation": "Holmes, Watson and Moriarty run concurrently in fresh contexts with separate write directories under one case directory on a shared filesystem; nothing prevents reading a sibling directory, so each is instructed not to. They share the read-only head worktree and the pinned Wesley checkout. The front office did not author the target. Actual: Holmes, Watson (first deposition) and Moriarty each ran in a fresh agent context, concurrently. Watson's recall continued the same Watson context. The decision check ran in a fresh agent context. The front office read the source and the pull request's comments (including the author's own account) before reconciling.",
+    "phase": "Front office: reconciliation, decision check and issue",
+    "plain": true,
+    "review_series": "github:flyingrobots/wesley-typescript/pull/18",
+    "round": 1,
+    "prior_case": "NONE"
+  },
+  "findings": [
+    {
+      "id": "F-1",
+      "mechanism": "compareModules treats `v?.[\"id\"]` as `v.id`: the bracket-access rule drops the `?.` token. One throws on undefined, the other does not, and the check reports a match.",
+      "severity": "MODERATE",
+      "status": "CONFIRMED",
+      "basis": [
+        "EXECUTED",
+        "SOURCE"
+      ],
+      "sources": [
+        "typescript/parity/syntax.ts:41-47",
+        "README.md:96",
+        "evidence/holmes/HOLMES.md H-F-1 (P1); evidence/holmes/syntax-probes.out",
+        "evidence/moriarty/MORIARTY.md M-F-1; evidence/moriarty/probes/compare-probe.out.jsonl case optional-bracket-access"
+      ],
+      "disposition": "REQUIRED_REPAIR",
+      "raised_by": "holmes",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "An emitter prints an optional bracket access where the other prints a plain access -> the owner and the parity job see a match -> codecs that behave differently on a missing value are accepted as parity before the built-in emitters are removed (flyingrobots/wesley#882).",
+      "prevalence": "Not present at the pin: no emitted file contains `?.`.",
+      "disclosure": "UNDISCLOSED to README readers; README.md:96 states the opposite.",
+      "decision_relevance": "Acceptance criterion 1; question 1 of the requested decision.",
+      "repairs": [
+        "R-1"
+      ],
+      "mapping": "H-F-1 (P1), M-F-1"
+    },
+    {
+      "id": "F-2",
+      "mechanism": "Parse diagnostics are never read, so stray top-level tokens and conflict markers belong to no statement: a module that does not compile matches one that does, and identical unparsable text matches.",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "basis": [
+        "EXECUTED",
+        "SOURCE"
+      ],
+      "sources": [
+        "typescript/parity/syntax.ts:1-3",
+        "typescript/parity/syntax.ts:114-117",
+        "README.md:96",
+        "evidence/moriarty/MORIARTY.md M-F-3; compare-probe cases stray-closing-brace, stray-tokens-between-statements, conflict-marker",
+        "evidence/holmes/HOLMES.md H-F-1 (P12)"
+      ],
+      "disposition": "REQUIRED_REPAIR",
+      "raised_by": "moriarty",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "The built-in emitter (hand-written strings) prints stray tokens -> the check reports parity between a module that compiles and one that does not.",
+      "prevalence": "Not at the pin: none of the 125 emitted files has a syntax diagnostic (evidence/checker/repair-claims-probe.out). This target prints through the compiler printer, so the exposed side is the built-in emitter.",
+      "disclosure": "UNDISCLOSED; syntax.ts:1-3 says anything else is a difference.",
+      "decision_relevance": "Acceptance criteria 1 and 3.",
+      "repairs": [
+        "R-6"
+      ],
+      "mapping": "M-F-3, H-F-1 (P12)"
+    },
+    {
+      "id": "F-3",
+      "mechanism": "Comments are compared as one flat list apart from the tokens, so a `//` comment moved to another declaration matches (even `// @ts-expect-error`). And commentsOf scans without parser context, so comments after a template literal with a substitution, or after a regex containing a backtick, are not compared at all.",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "basis": [
+        "EXECUTED",
+        "SOURCE"
+      ],
+      "sources": [
+        "typescript/parity/syntax.ts:83-92",
+        "typescript/parity/syntax.ts:118-129",
+        "README.md:96",
+        "evidence/moriarty/MORIARTY.md M-F-2, M-F-4; compare-probe cases comment-after-template, comment-after-template-text, comment-after-backtick-regex, comment-moved",
+        "evidence/holmes/HOLMES.md H-F-1 (P3, P3b, P5)",
+        "evidence/watson/WATSON_FIRST.md W-F-4"
+      ],
+      "disposition": "REQUIRED_REPAIR",
+      "raised_by": "moriarty",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "An emitter prints a template literal with a substitution -> every later comment stops being compared, against README.md:96. A moved line comment is reported as parity; the README does not say position is ignored.",
+      "prevalence": "Not at the pin: no output contains a backtick, and no non-banner comment sits after the first statement of any matched module (evidence/checker/comment-position-probe.out).",
+      "disclosure": "UNDISCLOSED.",
+      "decision_relevance": "Acceptance criteria 1 and 3.",
+      "repairs": [
+        "R-7",
+        "R-8"
+      ],
+      "mapping": "M-F-2, M-F-4, H-F-1 (P3, P3b, P5), W-F-4"
+    },
+    {
+      "id": "F-4",
+      "mechanism": "A passing run neither bounds nor shows how many module pairs were compared. (a) Two empty modules match and the run is ok. (b) Fixtures expected to match are named nowhere, so their absence is not noticed: with 22 fixtures removed from the index and HEAD at the pin, the real command exits 0 having compared 9 pairs, not 53. (c) The summary counts the 22 not-lowered cases inside `75 in parity`.",
+      "severity": "MODERATE",
+      "status": "CONFIRMED",
+      "basis": [
+        "EXECUTED",
+        "SOURCE"
+      ],
+      "sources": [
+        "typescript/parity/run.ts:38-39",
+        "typescript/parity/judge.ts:142-158",
+        "typescript/parity/judge.ts:168-172",
+        "typescript/parity/cli.ts:119",
+        "typescript/parity/cli.ts:156",
+        "README.md:78",
+        "README.md:107",
+        "evidence/moriarty/MORIARTY.md M-F-5, M-F-7; evidence/moriarty/index-probe/stdout.txt; probes/run-probe.out.jsonl",
+        "evidence/holmes/HOLMES.md H-F-2; syntax-probes.out rows E1, E3",
+        "evidence/watson/WATSON_FIRST.md W-F-3"
+      ],
+      "disposition": "REQUIRED_REPAIR",
+      "raised_by": "moriarty",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "The index differs from HEAD, or a later pinned revision drops fixtures that matched, or both emitters print nothing -> the job stays green on fewer or no comparisons -> the owner reads green, or `75 in parity`, as the full comparison of 75 pairs. 53 pairs are compared at the pin.",
+      "prevalence": "Not triggered in CI today (fresh checkout at a fixed commit; no empty module at the pin). With the committed expectations the floor for (b) is 9 compared pairs, not 0, and its only executed trigger is an index that differs from HEAD, which is F-8's local-run condition.",
+      "disclosure": "(c) is DISCLOSED in README.md:98 and CHANGELOG.md:10 but not in the output; (a) and (b) are UNDISCLOSED.",
+      "decision_relevance": "(a) breaks acceptance criterion 2, which names empty outputs. (c) meets adverse-consequence rule (b): the owner reads `75 in parity` in the job log as 75 compared pairs. (b) is required only as wording: README.md:107 says the check lists every case whose outcome changed, which is false for a matching fixture a new revision removes (criterion 3); a guard on the fixture count is a follow-up (R-12), as the decision check ruled (E-2).",
+      "repairs": [
+        "R-2",
+        "R-3",
+        "R-4",
+        "R-12"
+      ],
+      "mapping": "M-F-5, M-F-7, H-F-2, W-F-3"
+    },
+    {
+      "id": "F-5",
+      "mechanism": "The counts `31 of the 36` and `22` include 4 declaration matches that compare only a 41-byte header comment (operation documents with zero IR types) and 5 codec matches that compare only the fixed runtime prelude. The counts are literally true; the matches are correct.",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "basis": [
+        "EXECUTED"
+      ],
+      "sources": [
+        "CHANGELOG.md:10",
+        "evidence/holmes/HOLMES.md H-F-3; evidence/holmes/zero-statement-matches.out, ir-type-counts.out",
+        "evidence/moriarty/MORIARTY.md M-F-7 (real-run observation)"
+      ],
+      "disposition": "FOLLOW_UP",
+      "raised_by": "holmes",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "A reader counts 9 of the 53 matched cases as evidence of matching generated code when they carry no schema-derived code.",
+      "prevalence": "9 of 53 matched cases at the pin.",
+      "disclosure": "UNDISCLOSED.",
+      "decision_relevance": "Does not prevent the scoped decision: the stated counts are true of the run. Qualifies how much rests on them.",
+      "repairs": [
+        "R-10"
+      ],
+      "mapping": "H-F-3, M-F-7"
+    },
+    {
+      "id": "F-6",
+      "mechanism": "README.md:98 says a case is in parity `when Wesley refuses to lower the schema`; the code requires the fixture to be listed in `notLowered`, which the README never names, otherwise the case is unexpected. The same paragraph and Table 2 imply any intentional difference can be recorded as accepted; the expectations schema records only `external-refuses`.",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "basis": [
+        "SOURCE",
+        "EXECUTED"
+      ],
+      "sources": [
+        "README.md:98",
+        "README.md:100-105",
+        "typescript/parity/judge.ts:135-138",
+        "typescript/schemas/parity-expectations.json:76-78",
+        "evidence/holmes/HOLMES.md H-F-4; evidence/holmes/cli-probes/c4h-bin-false-human.out",
+        "evidence/watson/WATSON_FIRST.md W-F-1, W-F-2"
+      ],
+      "disposition": "REQUIRED_REPAIR",
+      "raised_by": "holmes",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "A contributor moving the pin meets a new schema Wesley refuses -> the check fails with unexpected -> the README tells them that outcome is parity and gives no instruction to list it.",
+      "prevalence": "Every revision bump that adds a schema Wesley refuses.",
+      "disclosure": "UNDISCLOSED.",
+      "decision_relevance": "Acceptance criterion 3: a README claim false of the code; question 2.",
+      "repairs": [
+        "R-9"
+      ],
+      "mapping": "H-F-4, W-F-1, W-F-2"
+    },
+    {
+      "id": "F-7",
+      "mechanism": "No test runs the command past argument handling. The exit status, the revision check, the process adapter and the human output are unguarded: mutants cli-exit-ignores-summary and revision-check-removed pass all 81 tests, and the first exits 0 with 72 unexpected cases. Case and summary records are validated against their schemas only from in-memory ports, not from the command's real output.",
+      "severity": "MODERATE",
+      "status": "CONFIRMED",
+      "basis": [
+        "EXECUTED",
+        "SOURCE"
+      ],
+      "sources": [
+        "typescript/parity/cli.ts:107-201",
+        "typescript/test/parity.test.ts:279-327",
+        "evidence/moriarty/MORIARTY.md M-F-8; evidence/moriarty/mutants/cli-exit-ignores-summary, revision-check-removed",
+        "evidence/holmes/HOLMES.md H-F-5"
+      ],
+      "disposition": "REQUIRED_REPAIR",
+      "raised_by": "moriarty",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "The exit wiring or the revision check regresses -> bun test stays green and the parity job reports success with unexpected cases, or runs against any revision.",
+      "prevalence": "At the sealed head the wiring is correct (exit 0, 1, 2 observed by hand by two investigators).",
+      "disclosure": "Partly DISCLOSED: the pull request body says the command-line tests were not written red first.",
+      "decision_relevance": "Acceptance criterion 5: TESTING_STANDARDS.md rules 1 and 2 (the CLI is a contract boundary; exit codes are outcomes), CLI_OUTPUT.md `Assert that real output from every command validates`. Question 3.",
+      "repairs": [
+        "R-5"
+      ],
+      "mapping": "M-F-8, H-F-5",
+      "severity_note": "Holmes rated LOW (the paths behave correctly by hand); Moriarty MODERATE (two surviving mutants). Judged by impact if triggered: MODERATE."
+    },
+    {
+      "id": "F-8",
+      "mechanism": "The run's identity check covers the checkout's HEAD only, not the binary, the index or a modified tree; and with a reused --work-dir a wesley that exits 0 without writing is judged on the earlier run's files.",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "basis": [
+        "EXECUTED",
+        "SOURCE"
+      ],
+      "sources": [
+        "typescript/parity/cli.ts:134-137",
+        "typescript/parity/cli.ts:188-194",
+        "evidence/moriarty/MORIARTY.md M-F-6; evidence/moriarty/stale-probe",
+        "evidence/holmes/HOLMES.md H-F-6, H-A-5",
+        "evidence/watson/WATSON_FIRST.md W-F-5"
+      ],
+      "disposition": "FOLLOW_UP",
+      "raised_by": "moriarty",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "A local run with a stale binary, edited fixtures or a reused work directory is labelled with the pinned revision.",
+      "prevalence": "Trigger hypothetical; CI is unaffected (fresh checkout, fresh build, fresh directory).",
+      "disclosure": "UNDISCLOSED.",
+      "decision_relevance": "Does not prevent the decision: local runs only, no known real trigger.",
+      "repairs": [
+        "R-12"
+      ],
+      "mapping": "M-F-6, H-F-6, W-F-5"
+    },
+    {
+      "id": "F-9",
+      "mechanism": "README Table 1 is narrower than the code in ways with no effect on meaning: a bare `//` is ignored anywhere, quoted names and bracket access are ignored in every module, the separator after every member is ignored, and the banner pattern accepts any text.",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "basis": [
+        "EXECUTED",
+        "SOURCE"
+      ],
+      "sources": [
+        "README.md:83",
+        "README.md:94",
+        "README.md:85-96",
+        "typescript/parity/syntax.ts:18",
+        "typescript/parity/syntax.ts:41-74",
+        "evidence/holmes/HOLMES.md H-F-1 (P6, P9), H-F-7",
+        "evidence/moriarty/MORIARTY.md M-A-11",
+        "evidence/watson/WATSON_FIRST.md W-F-4",
+        "evidence/checker/DECISION_CHECK.md; syntax-probes.rerun.out rows P6, P9"
+      ],
+      "disposition": "REQUIRED_REPAIR",
+      "raised_by": "holmes",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "A reader takes `ignores only the spellings in Table 1` (README.md:83) as the bound on what a match can hide; the code ignores more. README.md:94 places the bare `//` line before each codec section, while in all 36 built-in codec modules at the pin it is line 3 of the header comment (the CHANGELOG says so correctly).",
+      "prevalence": "The bare `//` header line occurs in every built-in codec module of the real run.",
+      "disclosure": "UNDISCLOSED in the README.",
+      "decision_relevance": "Acceptance criteria 1 and 3: a match for differences the README does not list, and a README sentence false of the code and of the real run. Raised from INFORMATIONAL by the decision check (E-1).",
+      "repairs": [
+        "R-11"
+      ],
+      "mapping": "H-F-1 (P6, P9), H-F-7, M-A-11, W-F-4"
+    },
+    {
+      "id": "F-10",
+      "mechanism": "A red CI job is hard to diagnose: the work directory is printed only with --human, CI uploads no outputs, and a case where Wesley produced no IR but the built-in emitter ran is labelled external-refuses although this target never ran.",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "basis": [
+        "SOURCE"
+      ],
+      "sources": [
+        "typescript/parity/cli.ts:157",
+        "typescript/parity/cli.ts:186",
+        "typescript/parity/run.ts:29-31",
+        ".github/workflows/checks.yml:79",
+        "evidence/watson/WATSON_FIRST.md W-F-6, W-F-9"
+      ],
+      "disposition": "FOLLOW_UP",
+      "raised_by": "watson",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "A maintainer facing a red job cannot retrieve the two modules and may look for the fault in the wrong repository.",
+      "decision_relevance": "Does not prevent the decision.",
+      "repairs": [
+        "R-13"
+      ],
+      "mapping": "W-F-6, W-F-9"
+    },
+    {
+      "id": "F-11",
+      "mechanism": "Small points: `9 accepted` cases against three changelog bullets and no instruction that a new accepted entry needs a changelog line; Listing 1's warning follows the command that detaches the checkout; the defect message does not name schemaDirectives.",
+      "severity": "INFORMATIONAL",
+      "status": "CONFIRMED",
+      "basis": [
+        "SOURCE"
+      ],
+      "sources": [
+        "README.md:66-71",
+        "README.md:102",
+        "CHANGELOG.md:10-13",
+        "typescript/parity/expectations.json:65",
+        "evidence/watson/WATSON_FIRST.md W-F-7, W-F-8",
+        "evidence/holmes/HOLMES.md H-F-7"
+      ],
+      "disposition": "FOLLOW_UP",
+      "raised_by": "watson",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "None identified beyond reader friction.",
+      "decision_relevance": "None.",
+      "repairs": [
+        "R-14"
+      ],
+      "mapping": "W-F-7, W-F-8, H-F-7"
+    },
+    {
+      "id": "F-12",
+      "mechanism": "typescript/test/parity.test.ts:254 casts `JSON.parse(...)` with an unchecked `as Record<string, unknown>`, and parity.test.ts:294-295 types `JSON.parse` output by annotation without validating it. TYPESCRIPT.md: `No unchecked as casts` and `unknown belongs at the edges`.",
+      "severity": "LOW",
+      "status": "CONFIRMED",
+      "basis": [
+        "SOURCE"
+      ],
+      "sources": [
+        "typescript/test/parity.test.ts:254",
+        "typescript/test/parity.test.ts:294-295",
+        "evidence/holmes/HOLMES.md H-F-7",
+        "evidence/checker/DECISION_CHECK.md"
+      ],
+      "disposition": "REQUIRED_REPAIR",
+      "raised_by": "holmes",
+      "origin": "INTRODUCED",
+      "intentionality": "UNKNOWN",
+      "impact": "No wrong result is known: the cast widens a clone of a typed constant in a test helper. The code breaks the owner's TypeScript standard in its letter.",
+      "prevalence": "Two places, both in the test file.",
+      "disclosure": "UNDISCLOSED.",
+      "decision_relevance": "Acceptance criterion 5 names TYPESCRIPT.md. Split from F-11 after the decision check asked for a ruling (E-3): required, because a reviewer cannot accept an exception to the owner's standard on the owner's behalf. The owner may accept it instead.",
+      "repairs": [
+        "R-15"
+      ],
+      "mapping": "H-F-7 (first point)"
+    }
+  ],
+  "errata": [
+    {
+      "id": "E-5",
+      "timestamp": "2026-12-10T08:40:00Z",
+      "original": "Edition 00886fd3: R-12 said Moriarty's reproduction `then exits 1`; R-15's example assigned `structuredClone(expectations)` to `Record<string, unknown>`; P-7 and P-8 linked to R-4.",
+      "correction": "R-12 states both outcomes (exit 1 with the count guard alone; exit 0 on all 47 with listing from the commit). R-15's example is an object spread of the clone. P-7 and P-8 link to R-12. RUL-10 added on TYPESCRIPT.md line 3.",
+      "reason": "The recheck found the first two claims false (the second by a compile probe) and the links stale.",
+      "evidence": "evidence/checker/DECISION_RECHECK.md; evidence/checker/r15-probe.out",
+      "affected_decisions": "None."
+    },
+    {
+      "id": "E-1",
+      "timestamp": "2026-12-10T08:10:00Z",
+      "original": "Draft edition 512cc715: F-9 INFORMATIONAL, impact none, FOLLOW_UP; R-11 FOLLOW_UP.",
+      "correction": "F-9 is LOW, REQUIRED_REPAIR; R-11 is REQUIRED_REPAIR in this change; F-9 is on the path to READY.",
+      "reason": "The decision check reran Holmes P6 and P9 and Moriarty's wrong-banner case: the check reports a match for differences README Table 1 does not list (criterion 1), README.md:83 says `ignores only` (criterion 3), and README.md:94 misplaces the bare `//` line, which is in the header of all 36 built-in codec modules.",
+      "evidence": "evidence/checker/DECISION_CHECK.md; evidence/checker/syntax-probes.rerun.out",
+      "affected_decisions": "Path to READY gains F-9. Decision value unchanged."
+    },
+    {
+      "id": "E-2",
+      "timestamp": "2026-12-10T08:10:00Z",
+      "original": "Draft edition 512cc715: R-4 required a recorded fixture count in code; RUL-2 rested F-4's MODERATE on the missing-fixture evidence.",
+      "correction": "R-4 is the README.md:107 wording only. The fixture-count guard moves to follow-up repair R-12. F-4 stays MODERATE on parts (a) and (c).",
+      "reason": "With the committed expectations the floor for part (b) is 9 compared pairs, so criterion 2 is not broken by it; its only executed trigger (index differing from HEAD) is the local-run condition F-8 already holds as LOW, FOLLOW_UP.",
+      "evidence": "evidence/checker/DECISION_CHECK.md; evidence/moriarty/index-probe/stdout.txt",
+      "affected_decisions": "Path to READY is smaller for F-4. Decision value unchanged."
+    },
+    {
+      "id": "E-3",
+      "timestamp": "2026-12-10T08:10:00Z",
+      "original": "Draft edition 512cc715: the unchecked `as` cast at parity.test.ts:254 sat inside F-11 (INFORMATIONAL, decision relevance none).",
+      "correction": "Split out as F-12, LOW, REQUIRED_REPAIR, with repair R-15.",
+      "reason": "Acceptance criterion 5 names TYPESCRIPT.md, which forbids unchecked `as` casts; the decision check left it UNRESOLVED pending a ruling.",
+      "evidence": "typescript/test/parity.test.ts:254; ~/.agents/TYPESCRIPT.md",
+      "affected_decisions": "Path to READY gains F-12. Decision value unchanged."
+    },
+    {
+      "id": "E-4",
+      "timestamp": "2026-12-10T08:10:00Z",
+      "original": "Draft edition 512cc715: wording of RUL-5, RUL-6, R-2, R-8, R-9, F-7's standards citation, the prevalence of F-2 and F-3, and coverage limit 1.",
+      "correction": "Reworded as the decision check proposed (its errata 4 and 6 to 11), adding the checker's executed prevalence evidence.",
+      "reason": "Precision; no conclusion changes.",
+      "evidence": "evidence/checker/DECISION_CHECK.md, Proposed errata",
+      "affected_decisions": "None."
+    }
+  ],
+  "rulings": [
+    {
+      "id": "RUL-1",
+      "subject": "F-7 severity",
+      "ruling": "MODERATE. Holmes rated LOW because the paths behave correctly by hand; Moriarty MODERATE from two surviving mutants. Severity is judged by impact if triggered: a green gate with unexpected cases."
+    },
+    {
+      "id": "RUL-2",
+      "subject": "F-4 composition",
+      "ruling": "H-F-2 (MODERATE) and M-F-7 (LOW) on empty modules are merged with M-F-5 and W-F-3 into F-4, MODERATE on part (a), judged by impact if triggered: a case counted in parity with nothing compared, against criterion 2 (Holmes rated it MODERATE, Moriarty LOW), and on part (c). Part (b) alone would be LOW with F-8. Restated after the decision check (E-2)."
+    },
+    {
+      "id": "RUL-3",
+      "subject": "F-3 repairs",
+      "ruling": "Watson's recall splits F-3: the scanner part needs code (R-7); the position part is resolved by wording (R-8) because README.md:96 already says only `in the same order`. Adopted."
+    },
+    {
+      "id": "RUL-4",
+      "subject": "M-F-9",
+      "ruling": "Not a finding. A check whose expected state is `all match` cannot notice a comparison broken towards match from its real run; the unit pairs are the guard. Recorded as a coverage note; the pairs lack the inputs of F-1 to F-3, which R-1, R-6 and R-7 add."
+    },
+    {
+      "id": "RUL-5",
+      "subject": "H-C-20 tests written first",
+      "ruling": "SUPPORTED, EXECUTED by the front office: at be0e164bcd9a47cee64e6d56938a75ab5f26db9c, `bun test typescript/test/parity.test.ts` exits 1 with 0 pass, 59 fail (evidence/front-office/red-commit-bun-test.out). 56 of the 59 failures are the stubs' `not implemented` throws and 3 are `toThrow` assertions; four command-line tests arrived with the green commit, as the pull request body says."
+    },
+    {
+      "id": "RUL-6",
+      "subject": "What holds",
+      "ruling": "Every count in the README, CHANGELOG and pull request body reproduces in two independent real runs at Wesley 713a6cd0 (47 fixtures, 94 cases, 75 parity, 9 accepted, 10 defects, 0 unexpected, exit 0). Holmes's independent token diff of all 53 matched pairs found only Table 1 token classes. No output at the pin contains `?.` or a backtick, none has a syntax diagnostic, and no non-banner comment sits after the first statement of any matched module (evidence/checker/repair-claims-probe.out, comment-position-probe.out), so F-1 to F-3 are not triggered today. The CI job ran on the merge commit of this head into the base, on its passing path only; it checked out Wesley at the pin, ran the command and printed the same summary (evidence/front-office/ci-parity-job.log, run 48484862123). Emitter mutants turn the real run red (exit 1); comparison mutants turn the unit tests red. Exit 2 on a wrong revision, a missing binary and a non-repository; exit 1 with a binary that runs nothing. Not reproduced: the pull request body's cargo rows and the author's three mutants."
+    },
+    {
+      "id": "RUL-7",
+      "subject": "F-5 disposition",
+      "ruling": "FOLLOW_UP. Watson would include its one sentence in this change; the counts are true as written, so it is not required."
+    },
+    {
+      "id": "RUL-10",
+      "subject": "F-12 and TYPESCRIPT.md line 3",
+      "ruling": "TYPESCRIPT.md opens with `Tests follow TESTING_STANDARDS.md`. The front office reads that as naming the standard for test design, not as exempting test files from the TypeScript rules; the owner may read it as an exemption, in which case F-12 is accepted and leaves the path to READY."
+    },
+    {
+      "id": "RUL-8",
+      "subject": "F-12",
+      "ruling": "Required. The cast has no known effect, but criterion 5 names the owner's TypeScript standard and the standard states the rule without a test-code exception. A reviewer cannot grant that exception; the owner can accept the finding instead."
+    },
+    {
+      "id": "RUL-9",
+      "subject": "Front-office handling",
+      "ruling": "The front office patched its own case-record generator through a shell heredoc once, against the commission's instruction to edit with the Write/Edit tools. No target, checkout or testimony file was affected."
+    }
+  ],
+  "path_to_ready": [
+    "F-1",
+    "F-2",
+    "F-3",
+    "F-4",
+    "F-6",
+    "F-7",
+    "F-9",
+    "F-12"
+  ],
+  "followups": [],
+  "probe_triage": [
+    {
+      "id": "P-1",
+      "probe": "optional bracket access (Moriarty compare-probe, Holmes P1)",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "typescript/test/parity.test.ts differentModule",
+      "linked_repairs": [
+        "R-1"
+      ],
+      "validation": "PROPOSED"
+    },
+    {
+      "id": "P-2",
+      "probe": "syntax errors (stray brace, stray tokens, conflict marker, identical unparsable text)",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "parity.test.ts differentModule",
+      "linked_repairs": [
+        "R-6"
+      ],
+      "validation": "PROPOSED"
+    },
+    {
+      "id": "P-3",
+      "probe": "comments after a template or a backtick regex",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "parity.test.ts differentModule",
+      "linked_repairs": [
+        "R-7"
+      ],
+      "validation": "PROPOSED"
+    },
+    {
+      "id": "P-4",
+      "probe": "line comment moved to another declaration",
+      "disposition": "ARCHIVE",
+      "rationale": "Under R-8 the behaviour is stated, not changed.",
+      "linked_repairs": [
+        "R-8"
+      ]
+    },
+    {
+      "id": "P-5",
+      "probe": "JSDoc moved (Holmes P3c control)",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "parity.test.ts differentModule",
+      "linked_repairs": [
+        "R-8"
+      ],
+      "validation": "PROPOSED"
+    },
+    {
+      "id": "P-6",
+      "probe": "empty outputs (Holmes E3, Moriarty empty-outputs)",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "parity.test.ts run tests",
+      "linked_repairs": [
+        "R-2"
+      ],
+      "validation": "PROPOSED"
+    },
+    {
+      "id": "P-7",
+      "probe": "fewer fixtures than recorded (function-level form)",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "parity.test.ts run tests",
+      "linked_repairs": [
+        "R-12"
+      ],
+      "validation": "PROPOSED"
+    },
+    {
+      "id": "P-8",
+      "probe": "index probe on a clone of the pinned checkout",
+      "disposition": "ARCHIVE",
+      "rationale": "Not hermetic; replay evidence for R-12's count guard."
+    },
+    {
+      "id": "P-9",
+      "probe": "wrong revision exits 2",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "parity.test.ts command tests",
+      "linked_repairs": [
+        "R-5"
+      ],
+      "validation": "PROPOSED"
+    },
+    {
+      "id": "P-10",
+      "probe": "exit 1 with unexpected cases and validation of real output",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "parity.test.ts command tests",
+      "linked_repairs": [
+        "R-5"
+      ],
+      "validation": "PROPOSED"
+    },
+    {
+      "id": "P-11",
+      "probe": "non-repository and unknown argument; missing binary archived",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "parity.test.ts command tests",
+      "linked_repairs": [
+        "R-5"
+      ],
+      "validation": "PROPOSED"
+    },
+    {
+      "id": "P-12",
+      "probe": "mutants cli-exit-ignores-summary and revision-check-removed",
+      "disposition": "ARCHIVE",
+      "rationale": "Calibration for R-5; patches and digests kept with the case."
+    },
+    {
+      "id": "P-13",
+      "probe": "mutants compare-always-matches, comments-not-compared, emitter-appends-declaration, codec-header-comment-changed",
+      "disposition": "ARCHIVE",
+      "rationale": "Calibration evidence that the existing guards hold."
+    },
+    {
+      "id": "P-14",
+      "probe": "array holes; intersection against a union of one",
+      "disposition": "MINIMIZE_THEN_PROMOTE",
+      "destination": "parity.test.ts differentModule",
+      "validation": "PROPOSED",
+      "rationale": "Optional: guards the comma and union rules."
+    },
+    {
+      "id": "P-15",
+      "probe": "stale work directory with a stand-in binary",
+      "disposition": "ARCHIVE",
+      "linked_repairs": [
+        "R-12"
+      ]
+    },
+    {
+      "id": "P-16",
+      "probe": "Holmes's token diff of the 53 matched pairs",
+      "disposition": "ARCHIVE",
+      "rationale": "Independent evidence for the real run; script kept."
+    },
+    {
+      "id": "P-17",
+      "probe": "real runs and count evidence",
+      "disposition": "ARCHIVE"
+    },
+    {
+      "id": "P-18",
+      "probe": "harmless or documented behaviours (banner text, separators, bare `//`)",
+      "disposition": "ARCHIVE"
+    },
+    {
+      "id": "P-19",
+      "probe": "Moriarty's quoted-proto, comma-expression-arrow and the mislabelled run-probe scenario",
+      "disposition": "ARCHIVE",
+      "rationale": "Faulty or uninformative, as Moriarty reported; they establish nothing."
+    }
+  ],
+  "coverage_matrix": [
+    {
+      "row": "Polling or retry loops",
+      "status": "INAPPLICABLE",
+      "notes": "The change has none."
+    },
+    {
+      "row": "Saved positive evidence",
+      "status": "EXERCISED",
+      "notes": "Output read from the work directory is not tied to this run: F-8 (Moriarty M-A-5, Holmes H-A-5). CI uses a fresh directory."
+    },
+    {
+      "row": "Identity, switch or readiness decisions",
+      "status": "EXERCISED",
+      "notes": "HEAD mismatch refused with exit 2 (both investigators). Index differing from HEAD accepted: F-4 (b). Binary and dirty tree not checked: F-8. The check has no test: F-7."
+    },
+    {
+      "row": "CLI and recovery commands",
+      "status": "EXERCISED",
+      "notes": "Exit 0, 1, 2 as --help states, through `bun run` too; unguarded by tests: F-7. The command prints no recovery commands."
+    },
+    {
+      "row": "Repository conventions",
+      "status": "EXERCISED in part",
+      "notes": "bun test (81 pass) and bun run typecheck pass. Red-first confirmed at be0e164 (RUL-5). `Refs` with what remains is in the pull request body. The Rust hooks and cargo checks were not run; the change touches no Rust."
+    }
+  ],
+  "decision": "CHANGES_REQUIRED",
+  "notes": {
+    "repairs": [
+      {
+        "id": "R-1",
+        "findings": [
+          "F-1"
+        ],
+        "type": "CODE, TEST",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "typescript/parity/syntax.ts:41-45: apply the bracket-access rule only when the node has no `?.` token. Add a `differentModule` row for `user.id` against `user?.[\"id\"]`.",
+        "acceptance": "The new row fails at 97043b04 and passes after; Holmes's probes/syntax-probes.ts row P1 reports a difference; the real run still exits 0."
+      },
+      {
+        "id": "R-2",
+        "findings": [
+          "F-4"
+        ],
+        "type": "CODE, TEST",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "typescript/parity/run.ts:38-39: two modules that are both empty after trimming are not a match; header-only modules still match. Add a run test with both ports returning the empty string.",
+        "acceptance": "The new test fails first (match, ok true) and passes after; Moriarty's run-probe scenario empty-outputs reports ok false; the real run is unchanged."
+      },
+      {
+        "id": "R-3",
+        "findings": [
+          "F-4"
+        ],
+        "type": "CODE, DOC",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "The summary record and the --human summary line give the number of compared pairs apart from the not-lowered cases (typescript/parity/judge.ts:160-173, typescript/schemas/parity-summary.json, typescript/parity/cli.ts:155-158), and README.md:78 quotes the line the run then prints.",
+        "acceptance": "The real run's summary shows 53 matched and 22 not lowered; the README line equals the observed output."
+      },
+      {
+        "id": "R-4",
+        "findings": [
+          "F-4"
+        ],
+        "type": "DOC",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "README.md:107: say that a fixture which matched and no longer exists at the new revision is not listed, so the fixture counts of the two revisions must be compared by hand.",
+        "acceptance": "The sentence is true of typescript/parity/judge.ts:142-158."
+      },
+      {
+        "id": "R-5",
+        "findings": [
+          "F-7"
+        ],
+        "type": "TEST, CODE",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "Tests that run the command as a process: a checkout at another revision exits 2 with one valid error record; a run with an unexpected case exits 1 and every stdout line validates against its published schema; the --human lines. Watson proposes an `--expectations FILE` option so a test can pass the revision check hermetically; another route that satisfies the acceptance check is as good.",
+        "acceptance": "Moriarty's patches cli-exit-ignores-summary and revision-check-removed (SHA-256 in MORIARTY.md Table 3), each applied in a throwaway worktree, make bun test fail on the exit-status or error-record assertion."
+      },
+      {
+        "id": "R-6",
+        "findings": [
+          "F-2"
+        ],
+        "type": "CODE, TEST",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "typescript/parity/syntax.ts:114-117: a module with a syntax diagnostic is never the same as anything. Add rows for a stray `}` and stray tokens between declarations.",
+        "acceptance": "Moriarty's cases stray-closing-brace, stray-tokens-between-statements and conflict-marker report a difference; the real run is unchanged."
+      },
+      {
+        "id": "R-7",
+        "findings": [
+          "F-3"
+        ],
+        "type": "CODE, TEST",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "typescript/parity/syntax.ts:83-92: collect comments with parser context (comment ranges of the parsed file's tokens), not a raw scan. Add rows for a comment dropped after a template literal with a substitution and after a regex containing a backtick.",
+        "acceptance": "Moriarty's cases comment-after-template, comment-after-template-text and comment-after-backtick-regex report a difference; the real run is unchanged."
+      },
+      {
+        "id": "R-8",
+        "findings": [
+          "F-3"
+        ],
+        "type": "DOC",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "README.md:96 (Table 1 caption): say that line and block comments are compared as a sequence, in order, and that which declaration a line or block comment sits beside is not compared (a JSDoc comment attached to a declaration or member is positioned). Or compare position in code and keep the sentence.",
+        "acceptance": "The caption is true of Moriarty's comment-moved case and Holmes's P3, P3b and P3c."
+      },
+      {
+        "id": "R-9",
+        "findings": [
+          "F-6"
+        ],
+        "type": "DOC",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "README.md:98 and Table 2: say that an unlowered schema is in parity only when the fixture is listed in `notLowered`, that an unlisted one fails the check and must be added there, and that the only recordable outcome is `external-refuses` with its exact message: the built-in emitter writes a module and this target does not.",
+        "acceptance": "Each sentence is true of typescript/parity/judge.ts:97-139 and typescript/schemas/parity-expectations.json."
+      },
+      {
+        "id": "R-10",
+        "findings": [
+          "F-5"
+        ],
+        "type": "CHANGELOG",
+        "scope": "FOLLOW_UP",
+        "disposition": "FOLLOW_UP",
+        "validation": "PROPOSED",
+        "edit": "CHANGELOG.md:10: one sentence that 4 of the 31 declaration matches and 5 of the 22 codec matches are for inputs with no schema types and compare only the header or the fixed prelude."
+      },
+      {
+        "id": "R-11",
+        "findings": [
+          "F-9"
+        ],
+        "type": "DOC",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "README.md:83-96 (Table 1): make the rows say what the code ignores: a bare `//` line anywhere in the built-in module (it is in the header comment), any `// ─── … ───` banner, quoted property names and bracket access in every module, and the separator after every member of an interface or object type. Or narrow the code to the rows.",
+        "acceptance": "Each row is true of typescript/parity/syntax.ts:18,41-74 and of Holmes's probes P6 and P9."
+      },
+      {
+        "id": "R-12",
+        "findings": [
+          "F-8",
+          "F-4"
+        ],
+        "type": "CODE, TEST, DOC",
+        "scope": "FOLLOW_UP",
+        "disposition": "FOLLOW_UP",
+        "validation": "PROPOSED",
+        "edit": "Remove a stale built-in output before each emit, list fixtures from the commit, record the number of fixtures for the pinned revision and fail when the listed number differs (with the count guard alone Moriarty's reproduction under M-F-5 exits 1; with listing from the commit it lists all 47 and exits 0), and say what the revision check does not cover."
+      },
+      {
+        "id": "R-13",
+        "findings": [
+          "F-10"
+        ],
+        "type": "CI, CODE",
+        "scope": "FOLLOW_UP",
+        "disposition": "FOLLOW_UP",
+        "validation": "PROPOSED",
+        "edit": "Upload the work directory when the parity job fails; name the work directory in JSON mode; give the no-IR case its own label."
+      },
+      {
+        "id": "R-14",
+        "findings": [
+          "F-11"
+        ],
+        "type": "DOC, TEST",
+        "scope": "FOLLOW_UP",
+        "disposition": "FOLLOW_UP",
+        "validation": "PROPOSED",
+        "edit": "The small points listed under F-11."
+      },
+      {
+        "id": "R-15",
+        "findings": [
+          "F-12"
+        ],
+        "type": "TEST",
+        "scope": "THIS_CHANGE",
+        "disposition": "REQUIRED_REPAIR",
+        "validation": "PROPOSED",
+        "edit": "typescript/test/parity.test.ts:254: build the mutable copy without a cast (for example an object spread of `structuredClone(expectations)`; a plain assignment of the clone to `Record<string, unknown>` does not compile, evidence/checker/r15-probe.out), and at 294-295 keep the parsed lines `unknown` until a validator has run.",
+        "acceptance": "bun run typecheck and bun test pass; no `as` other than `as const` remains in the test file."
+      }
+    ],
+    "inquiries": {
+      "holmes": "Fresh agent context. evidence/holmes/HOLMES.md",
+      "watson_first": "Fresh agent context; read-only apart from the help command. evidence/watson/WATSON_FIRST.md",
+      "moriarty": "Fresh agent context; six mutants in separate detached worktrees. evidence/moriarty/MORIARTY.md",
+      "watson_recall": "Same Watson context continued. evidence/watson/WATSON_REPAIRS.md",
+      "decision_check": "Fresh agent context. evidence/checker/DECISION_CHECK.md",
+      "blind_pass": "Not applicable: no code revision was reviewed only by finding-aware investigators; this is round 1 at the author's head and all three inquiries were fresh."
+    },
+    "coverage_limits": [
+      "The 53 real matches were verified independently only as token multisets per case (Holmes); positions of tokens in real outputs were not independently compared.",
+      "Only hand-written module pairs were tried against the comparison; no generated or fuzzed pairs.",
+      "The CI workflow was not executed by the review; its result on this head is read from the job log and check rollup.",
+      "`main` of flyingrobots/wesley-typescript has no branch protection and no rulesets (gh api, 2026-12-10), so no check, including `parity`, is required to merge. Pre-existing setting, outside the diff.",
+      "The built-in codec's failure to type-check was run for one of the nine custom-scalar fixtures.",
+      "The five output schemas typescript/schemas/parity-{case,error,help,schema,summary}.json were not read line by line.",
+      "Linux behaviour of the probes was not checked; all probes ran on macOS with bun 1.4.5.",
+      "Out of scope: the emitters' own correctness, flyingrobots/wesley-typescript#19, the Rust crates, the Footprint comment.",
+      "No formal GitHub review was submitted: the pull request is self-authored (HTTP 422) and formal approval was not authorized. The verdict is in the case comment.",
+      "The pull request is a draft."
+    ],
+    "handling_events": [
+      "Moriarty corrected a label in its own probe file with sed, not the Edit tool. No target or checkout file was affected.",
+      "Moriarty ran mutants in detached worktrees with its own runner, not scripts/run_mutant.py, as the commission prescribed worktrees. The six worktrees are retained with uncommitted edits."
+    ],
+    "decision_check": {
+      "reviewer_basis": "FRESH_AGENT for the first check; the recheck of the corrected edition continued the same checker context.",
+      "first_check": "Edition 512cc715: recommendation `revise and recheck`. Decision value CHANGES_REQUIRED held; the path to READY failed (F-9/R-11 under-stated, F-4(b)/R-4 over-stated, one sentence of RUL-6); F-11 and RUL-2 UNRESOLVED. All other IDs held.",
+      "recheck": "Edition 00886fd3: recommendation `issue as drafted` after three wording errata (R-12's reproduction claim, R-15's example, the repair links of P-7 and P-8), applied as written in the issued edition (E-5). HOLDS: F-4, F-9, F-12, R-4, R-11, RUL-2, RUL-6, RUL-8, the path to READY and CHANGES_REQUIRED. No FAILS or UNRESOLVED. Basis for the items adopting the checker's own errata: SEQUENTIAL_SELF_CHECK (same checker context continued). evidence/checker/DECISION_RECHECK.md",
+      "incomplete_checks": "The checker did not rerun the mutants or the CLI, index and stale-directory probes (it read the saved files), and observed no red CI job."
+    }
+  }
+}

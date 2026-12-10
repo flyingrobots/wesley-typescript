@@ -1,0 +1,681 @@
+bun test v1.4.5 (826ef2a6f)
+
+typescript/test/parity.test.ts:
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores indentation and blank lines [1.28ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores quote style [0.07ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores a trailing comma in an object literal [0.04ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores the separator after the last member of a type [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores a leading bar on a union [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores a leading bar on a single member [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores a quoted property name in a type [0.05ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores a quoted property name in an object literal [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores bracket access to a property [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores parentheses around one arrow parameter [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:89:12)
+(fail) comparing two generated modules > ignores section banner comments [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a property type [0.06ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports an optional property [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a nullable property [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a missing property [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a readonly property [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports the order of properties [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a missing export [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports the order of declarations [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports an extra declaration [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a missing declaration [0.02ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a string value [0.02ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a number value [0.02ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a property name that is not an identifier [0.02ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports bracket access to another property [0.02ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a union member [0.02ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports the generated-file header [0.03ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports a dropped comment that is not a banner [0.02ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:93:12)
+(fail) comparing two generated modules > reports an added comment [0.02ms]
+ 8 |   builtIn: string;
+ 9 |   external: string;
+10 | }
+11 | 
+12 | export function compareModules(_builtIn: string, _external: string): ModuleDifference | undefined {
+13 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at compareModules (<tmp>/bs-wts-18-red/typescript/parity/syntax.ts:13:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:97:24)
+(fail) comparing two generated modules > names the first declaration that differs and shows both spellings [0.05ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:138:20)
+(fail) judging one case against the expectations > a match with nothing recorded is parity [0.07ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:143:20)
+(fail) judging one case against the expectations > a recorded fixture that Wesley does not lower is parity [0.04ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:148:20)
+(fail) judging one case against the expectations > an accepted refusal with the recorded message is accepted and carries its reason [0.04ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:162:20)
+(fail) judging one case against the expectations > a recorded defect that still reproduces is a defect [0.04ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:172:20)
+(fail) judging one case against the expectations > a refusal with another message is unexpected [0.04ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:182:20)
+(fail) judging one case against the expectations > a recorded refusal that no longer happens is unexpected [0.03ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:187:20)
+(fail) judging one case against the expectations > a refusal recorded for one mode does not cover the other [0.03ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:197:20)
+(fail) judging one case against the expectations > a fixture that Wesley stops lowering is unexpected [0.03ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:202:20)
+(fail) judging one case against the expectations > a recorded unlowered fixture that now matches is unexpected [0.03ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:210:12)
+(fail) judging one case against the expectations > differing output is unexpected [0.04ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:210:12)
+(fail) judging one case against the expectations > a built-in refusal is unexpected [0.03ms]
+75 |   throw new Error("not implemented");
+76 | }
+77 | 
+78 | // One record for each expectation that names a fixture the run did not see.
+79 | export function missingCases(_fixtures: readonly string[], _expectations: Expectations): CaseRecord[] {
+80 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at missingCases (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:80:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:216:21)
+(fail) expectations that name a fixture the run did not see > each one is an unexpected missing case [0.05ms]
+75 |   throw new Error("not implemented");
+76 | }
+77 | 
+78 | // One record for each expectation that names a fixture the run did not see.
+79 | export function missingCases(_fixtures: readonly string[], _expectations: Expectations): CaseRecord[] {
+80 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at missingCases (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:80:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:224:12)
+(fail) expectations that name a fixture the run did not see > none is reported when every named fixture was seen [0.04ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at record (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:230:11)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:233:35)
+(fail) summarizing a run > counts each verdict and passes when none is unexpected [0.23ms]
+70 |   _fixture: string,
+71 |   _mode: Mode,
+72 |   _observed: Observed,
+73 |   _expectations: Expectations,
+74 | ): CaseRecord {
+75 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at judgeCase (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:75:36)
+      at record (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:230:11)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:240:26)
+(fail) summarizing a run > fails when a case is unexpected [0.04ms]
+79 | export function missingCases(_fixtures: readonly string[], _expectations: Expectations): CaseRecord[] {
+80 |   throw new Error("not implemented");
+81 | }
+82 | 
+83 | export function summarize(_fixtures: number, _records: readonly CaseRecord[]): SummaryRecord {
+84 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at summarize (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:84:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:244:12)
+(fail) summarizing a run > fails when no case ran [0.05ms]
+61 |   unexpected: number;
+62 |   ok: boolean;
+63 | }
+64 | 
+65 | export function readExpectations(_text: string): Expectations {
+66 |   throw new Error("not implemented");
+                                        ^
+error: not implemented
+      at readExpectations (<tmp>/bs-wts-18-red/typescript/parity/judge.ts:66:36)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:252:12)
+(fail) reading the expectations file > returns a valid document [0.34ms]
+252 |     expect(readExpectations(JSON.stringify(expectations))).toEqual(expectations);
+253 |   });
+254 | 
+255 |   test("refuses a revision that is not a full commit id", () => {
+256 |     const text = JSON.stringify({ ...document(), wesley: { repository: "example/wesley", revision: "main" } });
+257 |     expect(() => readExpectations(text)).toThrow("Invalid parity expectations");
+                                               ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "Invalid parity expectations"
+Received message: "not implemented"
+
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:257:42)
+(fail) reading the expectations file > refuses a revision that is not a full commit id [1.41ms]
+260 |   test("refuses a fixture and mode recorded twice", () => {
+261 |     const text = JSON.stringify({
+262 |       ...document(),
+263 |       differences: [expectations.differences[0], expectations.differences[0]],
+264 |     });
+265 |     expect(() => readExpectations(text)).toThrow("scalar.graphql (le-binary) is recorded more than once");
+                                               ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "scalar.graphql (le-binary) is recorded more than once"
+Received message: "not implemented"
+
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:265:42)
+(fail) reading the expectations file > refuses a fixture and mode recorded twice [0.09ms]
+265 |     expect(() => readExpectations(text)).toThrow("scalar.graphql (le-binary) is recorded more than once");
+266 |   });
+267 | 
+268 |   test("refuses a fixture recorded both as unlowered and as a difference", () => {
+269 |     const text = JSON.stringify({ ...document(), notLowered: ["scalar.graphql"] });
+270 |     expect(() => readExpectations(text)).toThrow("scalar.graphql (le-binary) is recorded more than once");
+                                               ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "scalar.graphql (le-binary) is recorded more than once"
+Received message: "not implemented"
+
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:270:42)
+(fail) reading the expectations file > refuses a fixture recorded both as unlowered and as a difference [0.07ms]
+16 | 
+17 | export async function* runParity(
+18 |   _ports: ParityPorts,
+19 |   _expectations: Expectations,
+20 | ): AsyncGenerator<CaseRecord | SummaryRecord> {
+21 |   throw new Error("not implemented");
+                 ^
+error: not implemented
+      at runParity (<tmp>/bs-wts-18-red/typescript/parity/run.ts:21:13)
+      at collect (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:300:20)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:309:29)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:314:18)
+(fail) running both emitters over the fixtures > the same module from both emitters is a match [0.94ms]
+16 | 
+17 | export async function* runParity(
+18 |   _ports: ParityPorts,
+19 |   _expectations: Expectations,
+20 | ): AsyncGenerator<CaseRecord | SummaryRecord> {
+21 |   throw new Error("not implemented");
+                 ^
+error: not implemented
+      at runParity (<tmp>/bs-wts-18-red/typescript/parity/run.ts:21:13)
+      at collect (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:300:20)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:309:29)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:318:18)
+(fail) running both emitters over the fixtures > a fixture neither Wesley nor its emitter accepts is not lowered [0.07ms]
+16 | 
+17 | export async function* runParity(
+18 |   _ports: ParityPorts,
+19 |   _expectations: Expectations,
+20 | ): AsyncGenerator<CaseRecord | SummaryRecord> {
+21 |   throw new Error("not implemented");
+                 ^
+error: not implemented
+      at runParity (<tmp>/bs-wts-18-red/typescript/parity/run.ts:21:13)
+      at collect (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:300:20)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:323:11)
+(fail) running both emitters over the fixtures > the external target is not run without IR [0.07ms]
+16 | 
+17 | export async function* runParity(
+18 |   _ports: ParityPorts,
+19 |   _expectations: Expectations,
+20 | ): AsyncGenerator<CaseRecord | SummaryRecord> {
+21 |   throw new Error("not implemented");
+                 ^
+error: not implemented
+      at runParity (<tmp>/bs-wts-18-red/typescript/parity/run.ts:21:13)
+      at collect (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:300:20)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:309:29)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:328:18)
+(fail) running both emitters over the fixtures > a refusal by the external target alone carries its message [0.06ms]
+16 | 
+17 | export async function* runParity(
+18 |   _ports: ParityPorts,
+19 |   _expectations: Expectations,
+20 | ): AsyncGenerator<CaseRecord | SummaryRecord> {
+21 |   throw new Error("not implemented");
+                 ^
+error: not implemented
+      at runParity (<tmp>/bs-wts-18-red/typescript/parity/run.ts:21:13)
+      at collect (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:300:20)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:309:29)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:335:18)
+(fail) running both emitters over the fixtures > different modules are reported with the declaration that differs [0.05ms]
+16 | 
+17 | export async function* runParity(
+18 |   _ports: ParityPorts,
+19 |   _expectations: Expectations,
+20 | ): AsyncGenerator<CaseRecord | SummaryRecord> {
+21 |   throw new Error("not implemented");
+                 ^
+error: not implemented
+      at runParity (<tmp>/bs-wts-18-red/typescript/parity/run.ts:21:13)
+      at collect (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:300:20)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:346:29)
+(fail) running both emitters over the fixtures > a refusal by the built-in emitter alone is reported [0.08ms]
+16 | 
+17 | export async function* runParity(
+18 |   _ports: ParityPorts,
+19 |   _expectations: Expectations,
+20 | ): AsyncGenerator<CaseRecord | SummaryRecord> {
+21 |   throw new Error("not implemented");
+                 ^
+error: not implemented
+      at runParity (<tmp>/bs-wts-18-red/typescript/parity/run.ts:21:13)
+      at collect (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:300:20)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:356:29)
+(fail) running both emitters over the fixtures > an emitter that succeeds on a schema Wesley does not lower is reported [0.06ms]
+16 | 
+17 | export async function* runParity(
+18 |   _ports: ParityPorts,
+19 |   _expectations: Expectations,
+20 | ): AsyncGenerator<CaseRecord | SummaryRecord> {
+21 |   throw new Error("not implemented");
+                 ^
+error: not implemented
+      at runParity (<tmp>/bs-wts-18-red/typescript/parity/run.ts:21:13)
+      at collect (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:300:20)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:364:40)
+(fail) running both emitters over the fixtures > every fixture is judged in both modes, then expectations nobody met, then one summary [0.07ms]
+16 | 
+17 | export async function* runParity(
+18 |   _ports: ParityPorts,
+19 |   _expectations: Expectations,
+20 | ): AsyncGenerator<CaseRecord | SummaryRecord> {
+21 |   throw new Error("not implemented");
+                 ^
+error: not implemented
+      at runParity (<tmp>/bs-wts-18-red/typescript/parity/run.ts:21:13)
+      at collect (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:300:20)
+      at <anonymous> (<tmp>/bs-wts-18-red/typescript/test/parity.test.ts:385:40)
+(fail) running both emitters over the fixtures > every record validates against its published schema [46.27ms]
+
+ 0 pass
+ 59 fail
+ 3 expect() calls
+Ran 59 tests across 1 file. [183.00ms]

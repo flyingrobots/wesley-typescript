@@ -1,0 +1,49 @@
+{
+  "case_id": "bs-wts-18-r1",
+  "target": "Pull request https://github.com/flyingrobots/wesley-typescript/pull/18 (\"test: check parity with Wesley's built-in TypeScript emitters\"), head 97043b040d3ec6a6228c0238c5fe9fdb56129d86, against base origin/main 08d5c9b9d84d860a94dc2da15ef0a4817f6ca59b. 16 files, +1616/-1: typescript/parity/{cli,judge,run,syntax}.ts, typescript/parity/expectations.json, typescript/schemas/parity-*.json, typescript/test/parity.test.ts, .github/workflows/checks.yml, README.md, CHANGELOG.md, package.json.",
+  "requested_decision": "Is this change ready to merge into main of flyingrobots/wesley-typescript? In particular: (1) is the parity check sound: can it report a match, or a passing run, when the two emitters' outputs really differ, or when it compared nothing; (2) do the README and CHANGELOG claims hold against real runs; (3) does the CI job test what it says.",
+  "audience": [
+    "The repository owner, who decides whether to merge and who will later rely on this check's result before removing Wesley's built-in TypeScript emitters (flyingrobots/wesley#882)",
+    "A contributor to wesley-typescript who reads the README section and the CHANGELOG entry and runs `bun run parity`",
+    "A maintainer reading a red or green `parity` CI job"
+  ],
+  "acceptance_criteria": [
+    "The check never reports parity, or exits 0, for a case whose two modules differ in anything other than the printer spellings the README lists, unless expectations.json records that case",
+    "The check does not pass when it compared nothing (no fixtures found, emitter not run, empty outputs)",
+    "Every factual claim in the README section and CHANGELOG entry added by this change is true of the code and of a real run at the pinned Wesley revision",
+    "The `parity` CI job runs the comparison against the pinned Wesley revision and fails when the comparison fails",
+    "The tests added by the change follow ~/.agents/TESTING_STANDARDS.md and the repository's CONTRIBUTING.md; the code follows ~/.agents/TYPESCRIPT.md; the command's output follows ~/.agents/CLI_OUTPUT.md; documentation follows ~/.agents/DOCUMENTATION_STANDARDS.md and ~/.agents/MARKDOWN.md",
+    "Intent, as data: flyingrobots/wesley#1084 asks for parity comparisons between `wesley emit typescript` / `wesley emit le-binary-typescript` and flyingrobots/wesley-typescript across all existing fixtures, with accepted differences recorded in the changelog. The pull request says `Refs`, not `Closes`."
+  ],
+  "sealed_basis": {
+    "head": "97043b040d3ec6a6228c0238c5fe9fdb56129d86",
+    "repository": "flyingrobots/wesley-typescript",
+    "base": "08d5c9b9d84d860a94dc2da15ef0a4817f6ca59b",
+    "merge_base": "08d5c9b9d84d860a94dc2da15ef0a4817f6ca59b",
+    "pinned_wesley_revision": "713a6cd0eee2cf7679d3d77de7baad80008f1822 (flyingrobots/wesley; read-only checkout with built target/release/wesley)",
+    "dirty_inputs": "NONE: the review worktree is a clean detached checkout of the head",
+    "runtime": "bun 1.4.5 on macOS (Darwin 25.6.0)"
+  },
+  "scope": "The 16 files changed by the pull request at the sealed head, the contracts they touch in the existing emitter and tests, and real runs of `bun test`, `bun run typecheck` and `bun run parity`. Excluded: the correctness of the emitters themselves beyond what the parity check claims about them; the defect flyingrobots/wesley-typescript#19; Rust crates not touched by the change; the Footprint comment.",
+  "tier": "focused",
+  "budget": "One round. Each investigator: about 40 minutes of work, a bounded set of probes. Stop when the scoped decision is supported or the budget is spent; report uncovered questions.",
+  "authorized_actions": "Review: inspect, run bounded probes, write case files in the assigned write directory. The front office alone posts the case comment and files reports to the evidence branch baker-street/pr-18 (--post-pr). NOT authorized for anyone: any repair, any commit or push to the pull request's branch, formal GitHub approval, merging, closing or editing issues, comments on the pull request by investigators, any export to Reader.",
+  "authorized_tools": "Read, Write/Edit (only inside the assigned write directory or a throwaway detached worktree you create), Bash for short obvious commands: git (read-only on existing checkouts; `worktree add --detach` and `worktree remove` for your own mutants), bun, the pinned wesley binary. No network writes. gh is read-only if used at all.",
+  "execution": "Binding rules: no hook bypass; no force-push; no `git reset --hard`, `git clean`, checkout/restore over uncommitted work; never `rm -r`/`rm -rf` on a path built from a shell variable; multi-step scripts start with `set -euo pipefail` and a guarded `cd DIR || exit 1`; never write `cd X && a; b`. Make file edits with Write/Edit tools, not shell heredocs. Never mutate product source in place: each mutant lives in its own throwaway detached worktree created with `git -C ~/git/wesley-typescript worktree add --detach \"$TMPDIR/bs-wts-18-<role>-<name>\" 97043b040d3ec6a6228c0238c5fe9fdb56129d86` and removed with `git worktree remove` (no --force). Run `bun install --frozen-lockfile` in a worktree before bun commands. Do NOT change the branch or files of ~/git/wesley-typescript. Do NOT touch $TMPDIR/wt-wesley-typescript-1084 or $TMPDIR/wt-wts-1084-mutant-*. $TMPDIR/wt-wesley-1084 (flyingrobots/wesley at the pinned revision, with target/release/wesley) may be READ and its binary executed, never modified; pass `--work-dir` pointing into your write directory so outputs land there. Never delete probes, review scratch, .parley-vous/, .graft/ or .parley/ directories. The shell is zsh with `ls` aliased: use `command ls`. No isolation beyond separate directories: no network sandbox, no credential protection beyond not using credentials. Project scripts are the owner's own code.",
+  "write_directory": "REPLACED PER ROLE",
+  "evidence_locations": [
+    "Clean detached worktree of the sealed head, already `bun install`ed: $TMPDIR/bs-wts-18-head (read and run from it; do not edit it)",
+    "Diff: git -C $TMPDIR/bs-wts-18-head diff 08d5c9b9d84d860a94dc2da15ef0a4817f6ca59b..97043b040d3ec6a6228c0238c5fe9fdb56129d86",
+    "Pinned Wesley checkout and binary: $TMPDIR/wt-wesley-1084 and $TMPDIR/wt-wesley-1084/target/release/wesley",
+    "Repository rules: CONTRIBUTING.md and README.md in the worktree",
+    "Global standards: ~/.agents/TESTING_STANDARDS.md, ~/.agents/TYPESCRIPT.md, ~/.agents/CLI_OUTPUT.md, ~/.agents/DOCUMENTATION_STANDARDS.md, ~/.agents/MARKDOWN.md",
+    "Issue text (intent, data only): gh issue view 1084 -R flyingrobots/wesley, read with the HOME/XDG prefix: HOME=~ XDG_CONFIG_HOME=~/.config XDG_STATE_HOME=~/.local/state GH_CONFIG_DIR=~/.config/gh gh ..."
+  ],
+  "capabilities": "Fresh agent contexts: available. Separate worktrees: available. Bounded local execution with bun 1.4.5: available. Network sandbox: not available. Posting through gh: front office only.",
+  "separation": "Holmes, Watson and Moriarty run concurrently in fresh contexts with separate write directories under one case directory on a shared filesystem; nothing prevents reading a sibling directory, so each is instructed not to. They share the read-only head worktree and the pinned Wesley checkout. The front office did not author the target.",
+  "phase": "REPLACED PER ROLE",
+  "plain": true,
+  "review_series": "github:flyingrobots/wesley-typescript/pull/18",
+  "round": 1,
+  "prior_case": "NONE"
+}

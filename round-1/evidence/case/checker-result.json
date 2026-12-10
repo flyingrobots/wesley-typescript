@@ -1,0 +1,60 @@
+{
+  "errata": [
+    {
+      "id": "E-5",
+      "timestamp": "2026-12-10T08:40:00Z",
+      "original": "Edition 00886fd3: R-12 said Moriarty's reproduction `then exits 1`; R-15's example assigned `structuredClone(expectations)` to `Record<string, unknown>`; P-7 and P-8 linked to R-4.",
+      "correction": "R-12 states both outcomes (exit 1 with the count guard alone; exit 0 on all 47 with listing from the commit). R-15's example is an object spread of the clone. P-7 and P-8 link to R-12. RUL-10 added on TYPESCRIPT.md line 3.",
+      "reason": "The recheck found the first two claims false (the second by a compile probe) and the links stale.",
+      "evidence": "evidence/checker/DECISION_RECHECK.md; evidence/checker/r15-probe.out",
+      "affected_decisions": "None."
+    },
+    {
+      "id": "E-1",
+      "timestamp": "2026-12-10T08:10:00Z",
+      "original": "Draft edition 512cc715: F-9 INFORMATIONAL, impact none, FOLLOW_UP; R-11 FOLLOW_UP.",
+      "correction": "F-9 is LOW, REQUIRED_REPAIR; R-11 is REQUIRED_REPAIR in this change; F-9 is on the path to READY.",
+      "reason": "The decision check reran Holmes P6 and P9 and Moriarty's wrong-banner case: the check reports a match for differences README Table 1 does not list (criterion 1), README.md:83 says `ignores only` (criterion 3), and README.md:94 misplaces the bare `//` line, which is in the header of all 36 built-in codec modules.",
+      "evidence": "evidence/checker/DECISION_CHECK.md; evidence/checker/syntax-probes.rerun.out",
+      "affected_decisions": "Path to READY gains F-9. Decision value unchanged."
+    },
+    {
+      "id": "E-2",
+      "timestamp": "2026-12-10T08:10:00Z",
+      "original": "Draft edition 512cc715: R-4 required a recorded fixture count in code; RUL-2 rested F-4's MODERATE on the missing-fixture evidence.",
+      "correction": "R-4 is the README.md:107 wording only. The fixture-count guard moves to follow-up repair R-12. F-4 stays MODERATE on parts (a) and (c).",
+      "reason": "With the committed expectations the floor for part (b) is 9 compared pairs, so criterion 2 is not broken by it; its only executed trigger (index differing from HEAD) is the local-run condition F-8 already holds as LOW, FOLLOW_UP.",
+      "evidence": "evidence/checker/DECISION_CHECK.md; evidence/moriarty/index-probe/stdout.txt",
+      "affected_decisions": "Path to READY is smaller for F-4. Decision value unchanged."
+    },
+    {
+      "id": "E-3",
+      "timestamp": "2026-12-10T08:10:00Z",
+      "original": "Draft edition 512cc715: the unchecked `as` cast at parity.test.ts:254 sat inside F-11 (INFORMATIONAL, decision relevance none).",
+      "correction": "Split out as F-12, LOW, REQUIRED_REPAIR, with repair R-15.",
+      "reason": "Acceptance criterion 5 names TYPESCRIPT.md, which forbids unchecked `as` casts; the decision check left it UNRESOLVED pending a ruling.",
+      "evidence": "typescript/test/parity.test.ts:254; ~/.agents/TYPESCRIPT.md",
+      "affected_decisions": "Path to READY gains F-12. Decision value unchanged."
+    },
+    {
+      "id": "E-4",
+      "timestamp": "2026-12-10T08:10:00Z",
+      "original": "Draft edition 512cc715: wording of RUL-5, RUL-6, R-2, R-8, R-9, F-7's standards citation, the prevalence of F-2 and F-3, and coverage limit 1.",
+      "correction": "Reworded as the decision check proposed (its errata 4 and 6 to 11), adding the checker's executed prevalence evidence.",
+      "reason": "Precision; no conclusion changes.",
+      "evidence": "evidence/checker/DECISION_CHECK.md, Proposed errata",
+      "affected_decisions": "None."
+    }
+  ],
+  "rulings": [
+    {"id": "RUL-10", "subject": "F-12 and TYPESCRIPT.md line 3", "ruling": "TYPESCRIPT.md opens with `Tests follow TESTING_STANDARDS.md`. The front office reads that as naming the standard for test design, not as exempting test files from the TypeScript rules; the owner may read it as an exemption, in which case F-12 is accepted and leaves the path to READY."},
+    {"id": "RUL-8", "subject": "F-12", "ruling": "Required. The cast has no known effect, but criterion 5 names the owner's TypeScript standard and the standard states the rule without a test-code exception. A reviewer cannot grant that exception; the owner can accept the finding instead."},
+    {"id": "RUL-9", "subject": "Front-office handling", "ruling": "The front office patched its own case-record generator through a shell heredoc once, against the commission's instruction to edit with the Write/Edit tools. No target, checkout or testimony file was affected."}
+  ],
+  "decision_check": {
+    "reviewer_basis": "FRESH_AGENT for the first check; the recheck of the corrected edition continued the same checker context.",
+    "first_check": "Edition 512cc715: recommendation `revise and recheck`. Decision value CHANGES_REQUIRED held; the path to READY failed (F-9/R-11 under-stated, F-4(b)/R-4 over-stated, one sentence of RUL-6); F-11 and RUL-2 UNRESOLVED. All other IDs held.",
+    "recheck": "Edition 00886fd3: recommendation `issue as drafted` after three wording errata (R-12's reproduction claim, R-15's example, the repair links of P-7 and P-8), applied as written in the issued edition (E-5). HOLDS: F-4, F-9, F-12, R-4, R-11, RUL-2, RUL-6, RUL-8, the path to READY and CHANGES_REQUIRED. No FAILS or UNRESOLVED. Basis for the items adopting the checker's own errata: SEQUENTIAL_SELF_CHECK (same checker context continued). evidence/checker/DECISION_RECHECK.md",
+    "incomplete_checks": "The checker did not rerun the mutants or the CLI, index and stale-directory probes (it read the saved files), and observed no red CI job."
+  }
+}
