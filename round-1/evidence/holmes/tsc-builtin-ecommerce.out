@@ -1,0 +1,32 @@
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(7,99): error TS2307: Cannot find module '../../codec.js' or its corresponding type declarations.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(49,9): error TS2322: Type 'unknown' is not assignable to type 'CodecError'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(73,9): error TS2304: Cannot find name 'UUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(76,17): error TS2304: Cannot find name 'DateTime'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(80,5): error TS2304: Cannot find name '_encUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(83,5): error TS2304: Cannot find name '_encDateTime'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(88,13): error TS2304: Cannot find name '_decUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(91,21): error TS2304: Cannot find name '_decDateTime'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(98,9): error TS2304: Cannot find name 'UUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(100,18): error TS2304: Cannot find name 'UUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(103,17): error TS2304: Cannot find name 'DateTime'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(107,5): error TS2304: Cannot find name '_encUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(109,5): error TS2304: Cannot find name '_encUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(112,5): error TS2304: Cannot find name '_encDateTime'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(117,13): error TS2304: Cannot find name '_decUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(119,22): error TS2304: Cannot find name '_decUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(122,21): error TS2304: Cannot find name '_decDateTime'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(129,9): error TS2304: Cannot find name 'UUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(130,15): error TS2304: Cannot find name 'UUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(131,17): error TS2304: Cannot find name 'UUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(137,5): error TS2304: Cannot find name '_encUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(138,5): error TS2304: Cannot find name '_encUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(139,5): error TS2304: Cannot find name '_encUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(146,13): error TS2304: Cannot find name '_decUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(147,19): error TS2304: Cannot find name '_decUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(148,21): error TS2304: Cannot find name '_decUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(157,9): error TS2304: Cannot find name 'UUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(164,17): error TS2304: Cannot find name 'DateTime'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(168,5): error TS2304: Cannot find name '_encUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(175,5): error TS2304: Cannot find name '_encDateTime'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(180,13): error TS2304: Cannot find name '_decUUID'.
+../../../../../..<case>/evidence/holmes/work-json/test__fixtures__examples__ecommerce.graphql/built-in.le-binary.ts(187,21): error TS2304: Cannot find name '_decDateTime'.

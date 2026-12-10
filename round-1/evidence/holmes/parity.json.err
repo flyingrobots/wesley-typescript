@@ -1,0 +1,1 @@
+$ bun typescript/parity/cli.ts --wesley-repo "<tmp>/wt-wesley-1084" --wesley-bin "<tmp>/wt-wesley-1084/target/release/wesley" --work-dir "<case>/evidence/holmes/work-json"

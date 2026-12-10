@@ -1,0 +1,2 @@
+$ bun typescript/parity/cli.ts --wesley-repo ~/git/wesley --wesley-bin "<tmp>/wt-wesley-1084/target/release/wesley" --work-dir "<case>/evidence/holmes/cli-probes/wd-c1"
+{"_schema":{"id":"wesley-typescript.parity.error","version":"1.0.0"},"kind":"error","value":"The Wesley checkout is at 4a9b8a91c79142d504bec45305dccf5e326c4072, but the expectations are for 713a6cd0eee2cf7679d3d77de7baad80008f1822"}

@@ -1,0 +1,1 @@
+<tmp>/wt-wesley-1084/test/fixtures/reference/schema.graphql: Lowering error: directive '@hasMany' at FIELD_DEFINITION 'User.posts' is not defined; declare it with `directive @hasMany` or use a GraphQL built-in or a `wes_` directive in directive

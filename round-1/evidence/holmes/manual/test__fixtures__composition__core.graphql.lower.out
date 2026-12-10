@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Timestamp",
+      "kind": "SCALAR",
+      "directives": {}
+    },
+    {
+      "name": "Widget",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true
+          }
+        },
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    }
+  ],
+  "schemaDirectives": {
+    "wes_package": {
+      "name": "test.core"
+    }
+  }
+}

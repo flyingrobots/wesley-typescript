@@ -1,0 +1,7 @@
+$ bun typescript/parity/cli.ts --help --human
+Usage: bun run parity --wesley-repo DIR --wesley-bin FILE [--work-dir DIR] [--human | --humanize]
+Run Wesley's built-in TypeScript emitters and this target over every .graphql file
+tracked in a Wesley checkout, and compare the results with typescript/parity/expectations.json.
+The checkout must be at the revision that file names. Both emitters' outputs are kept in the work directory.
+Exit status: 0 when every case is as expected, 1 when one is not, 2 when the check could not run.
+Use --schema for the JSON Lines output schemas.

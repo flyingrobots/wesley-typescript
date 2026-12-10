@@ -1,0 +1,1 @@
+<tmp>/wt-wesley-1084/test/fixtures/parser-diagnostics/mixed-type-kind.graphql: Lowering error: Type 'Thing' is declared as both Object and Enum in type

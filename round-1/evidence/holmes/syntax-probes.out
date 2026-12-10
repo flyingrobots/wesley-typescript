@@ -1,0 +1,18 @@
+P1 optional chain vs plain access	SAME (no difference reported)
+P1b optional chain, both dotted (control)	differs: statement 0
+P3 line comment moved to another declaration	SAME (no difference reported)
+P3b line comment moved to another member	SAME (no difference reported)
+P3c JSDoc moved to another member (control)	differs: statement 0
+P4 array hole	differs: statement 0
+P5 comment hidden after a template tail containing a quote	SAME (no difference reported)
+P5b same comments without the template (control)	differs: comment 0
+P6 bare // comment that is not a section separator	SAME (no difference reported)
+P7 intersection vs union of one	differs: statement 0
+P8 non-null vs plain	differs: statement 0
+P9 comma vs semicolon between type members	SAME (no difference reported)
+P10 parenthesized arrow params with types	differs: statement 0
+P11 quoted method name vs property	differs: statement 0
+P12 both sides unparsable and identical	SAME (no difference reported)
+E1 both empty	"SAME"
+E2 built-in empty, external one declaration	{"part":"statement","index":0,"builtIn":"(nothing)","external":"export type A = string;"}
+E3 run with empty output from both emitters	{"_schema":{"id":"wesley-typescript.parity.summary","version":"1.0.0"},"kind":"summary","fixtures":2,"cases":4,"parity":4,"accepted":0,"defects":0,"unexpected":0,"ok":true}

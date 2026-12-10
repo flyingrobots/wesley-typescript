@@ -1,0 +1,46 @@
+[
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "basis",
+    "arguments": [
+      {
+        "name": "ref",
+        "type": {
+          "base": "ID",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "WorkspaceBasis",
+      "nullable": true,
+      "isList": false
+    },
+    "directives": {}
+  },
+  {
+    "operationType": "MUTATION",
+    "rootTypeName": "Mutation",
+    "fieldName": "renameSymbol",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "RenameSymbolInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "RenameSymbolResult",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {}
+  }
+]

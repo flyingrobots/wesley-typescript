@@ -1,0 +1,2 @@
+$ bun typescript/parity/cli.ts --bogus
+{"_schema":{"id":"wesley-typescript.parity.error","version":"1.0.0"},"kind":"error","value":"Unknown argument --bogus"}

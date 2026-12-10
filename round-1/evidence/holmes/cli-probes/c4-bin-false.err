@@ -1,0 +1,2 @@
+$ bun typescript/parity/cli.ts --wesley-repo "<tmp>/wt-wesley-1084" --wesley-bin /usr/bin/false --work-dir "<case>/evidence/holmes/cli-probes/wd-c4"
+error: script "parity" exited with code 1

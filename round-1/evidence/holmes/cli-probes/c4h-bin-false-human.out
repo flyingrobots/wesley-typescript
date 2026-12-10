@@ -1,0 +1,73 @@
+unexpected	crates/wesley-core/tests/fixtures/nested_response_operation.graphql (models)	not-lowered	expected match
+unexpected	crates/wesley-core/tests/fixtures/nested_response_operation.graphql (le-binary)	not-lowered	expected match
+unexpected	example/ops/all_products.graphql (models)	not-lowered	expected match
+unexpected	example/ops/all_products.graphql (le-binary)	not-lowered	expected match
+unexpected	example/ops/orders_by_user.graphql (models)	not-lowered	expected match
+unexpected	example/ops/orders_by_user.graphql (le-binary)	not-lowered	expected match
+unexpected	schemas/directives.graphql (models)	not-lowered	expected match
+unexpected	schemas/directives.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/blade/schema-v1.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/blade/schema-v1.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/blade/schema-v2.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/blade/schema-v2.graphql (le-binary)	not-lowered	flyingrobots/wesley#1034
+unexpected	test/fixtures/cli-canon/qw.graphql (models)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/cli-canon/qw.graphql (le-binary)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/collision.graphql (models)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/collision.graphql (le-binary)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core-dup.graphql (models)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core-dup.graphql (le-binary)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core-ext.graphql (models)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core-ext.graphql (le-binary)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core.graphql (models)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/composition/core.graphql (le-binary)	not-lowered	flyingrobots/wesley-typescript#19
+unexpected	test/fixtures/consumer-models/catalog-service.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/consumer-models/catalog-service.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/consumer-models/collection-models.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/consumer-models/collection-models.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/consumer-models/collections.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/consumer-models/collections.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/examples/ecommerce.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/examples/ecommerce.graphql (le-binary)	not-lowered	flyingrobots/wesley#1034
+unexpected	test/fixtures/examples/schema-v2.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/examples/schema-v2.graphql (le-binary)	not-lowered	flyingrobots/wesley#1034
+unexpected	test/fixtures/examples/schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/examples/schema.graphql (le-binary)	not-lowered	flyingrobots/wesley#1034
+unexpected	test/fixtures/extension-generation/catalog.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/extension-generation/catalog.graphql (le-binary)	not-lowered	flyingrobots/wesley#1034
+unexpected	test/fixtures/extension-generation/schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/extension-generation/schema.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/external-targets/hello-wesley-target/schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/external-targets/hello-wesley-target/schema.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/freaky-rls-schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/freaky-rls-schema.graphql (le-binary)	not-lowered	flyingrobots/wesley#1034
+unexpected	test/fixtures/ir-parity/directive-heavy-schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/directive-heavy-schema.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/large-schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/large-schema.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/medium-schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/medium-schema.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/nested-list-schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/nested-list-schema.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/schema-extensions-schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/schema-extensions-schema.graphql (le-binary)	not-lowered	flyingrobots/wesley#1034
+unexpected	test/fixtures/ir-parity/small-schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/ir-parity/small-schema.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/normalized-sdl/directives-and-defaults.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/normalized-sdl/directives-and-defaults.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/normalized-sdl/directives-and-defaults.normalized.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/normalized-sdl/directives-and-defaults.normalized.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/normalized-sdl/extension-folded.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/normalized-sdl/extension-folded.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/normalized-sdl/extension-folded.normalized.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/normalized-sdl/extension-folded.normalized.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/operation-artifacts/rename_symbol.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/operation-artifacts/rename_symbol.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/operation-artifacts/workspace_schema.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/operation-artifacts/workspace_schema.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/rust-emitter/domain-empty.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/rust-emitter/domain-empty.graphql (le-binary)	not-lowered	flyingrobots/wesley#1034
+unexpected	test/fixtures/typescript-emitter/le-binary-codec.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/typescript-emitter/le-binary-codec.graphql (le-binary)	not-lowered	expected match
+unexpected	test/fixtures/typescript-emitter/operation-bindings.graphql (models)	not-lowered	expected match
+unexpected	test/fixtures/typescript-emitter/operation-bindings.graphql (le-binary)	not-lowered	flyingrobots/wesley#1034
+47 fixtures, 94 cases: 22 in parity, 0 accepted, 0 known defects, 72 unexpected. Outputs are in <case>/evidence/holmes/cli-probes/wd-c4h.

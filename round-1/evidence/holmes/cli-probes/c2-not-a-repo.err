@@ -1,0 +1,2 @@
+$ bun typescript/parity/cli.ts --wesley-repo "<case>/evidence/holmes/probes" --wesley-bin "<tmp>/wt-wesley-1084/target/release/wesley" --work-dir "<case>/evidence/holmes/cli-probes/wd-c2"
+{"_schema":{"id":"wesley-typescript.parity.error","version":"1.0.0"},"kind":"error","value":"Could not read the Wesley revision: fatal: not a git repository (or any of the parent directories): .git"}

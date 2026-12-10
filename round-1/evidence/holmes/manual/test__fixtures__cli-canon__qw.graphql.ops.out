@@ -1,0 +1,14 @@
+[
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "_cli",
+    "arguments": [],
+    "resultType": {
+      "base": "Boolean",
+      "nullable": true,
+      "isList": false
+    },
+    "directives": {}
+  }
+]

@@ -1,0 +1,535 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "CreateItemInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Item",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "itemId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "createdAtRevision",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ItemPageInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "itemId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "revision",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "unit",
+          "type": {
+            "base": "PageUnit",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "start",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "length",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ItemPageResult",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "envelope",
+          "type": {
+            "base": "PageInfo",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "payload",
+          "type": {
+            "base": "PageBytes",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Mutation",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "createItem",
+          "type": {
+            "base": "MutationReceipt",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "CreateItemInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "createItem"
+            },
+            "wes_artifact": {
+              "familyId": "example.catalog",
+              "schemaId": "example.catalog.v0",
+              "artifactId": "fixture-catalog-v0",
+              "version": "0"
+            },
+            "wes_fixture_vector": {
+              "opId": "0x43410001",
+              "helperKind": "Mutation",
+              "fixtureVarsEncoding": "utf8-semicolon-kv/v0",
+              "fixtureVarsBytes": "catalog-service/createItem;name=sample;artifact=fixture-catalog-v0",
+              "targetCodec": "wesley-binary/v0",
+              "fixtureVector": "catalog-service-vectors.json#createItem"
+            },
+            "wes_footprint": {
+              "reads": [],
+              "writes": [],
+              "creates": [
+                "Item"
+              ],
+              "slots": [],
+              "createSlots": [
+                {
+                  "slot": "item",
+                  "kind": "Item"
+                }
+              ],
+              "updates": [],
+              "forbids": [
+                "Billing",
+                "Members",
+                "AccessRules",
+                "Preferences"
+              ]
+            }
+          }
+        },
+        {
+          "name": "renameItem",
+          "type": {
+            "base": "MutationReceipt",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "RenameItemInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "renameItem"
+            },
+            "wes_artifact": {
+              "familyId": "example.catalog",
+              "schemaId": "example.catalog.v0",
+              "artifactId": "fixture-catalog-v0",
+              "version": "0"
+            },
+            "wes_fixture_vector": {
+              "opId": "0x43410002",
+              "helperKind": "Mutation",
+              "fixtureVarsEncoding": "utf8-semicolon-kv/v0",
+              "fixtureVarsBytes": "catalog-service/renameItem;itemId=sample;revision=0;name=hello;artifact=fixture-catalog-v0",
+              "targetCodec": "wesley-binary/v0",
+              "fixtureVector": "catalog-service-vectors.json#renameItem"
+            },
+            "wes_footprint": {
+              "reads": [
+                "Item"
+              ],
+              "writes": [
+                "Item"
+              ],
+              "creates": [
+                "Revision",
+                "Receipt"
+              ],
+              "slots": [
+                {
+                  "slot": "item",
+                  "kind": "Item",
+                  "bindFromArg": "input.itemId",
+                  "access": [
+                    "READ",
+                    "WRITE"
+                  ]
+                }
+              ],
+              "createSlots": [
+                {
+                  "slot": "revision",
+                  "kind": "Revision"
+                },
+                {
+                  "slot": "receipt",
+                  "kind": "Receipt"
+                }
+              ],
+              "updates": [
+                {
+                  "slot": "item",
+                  "fields": [
+                    "name"
+                  ]
+                }
+              ],
+              "forbids": [
+                "Billing",
+                "Members",
+                "AccessRules",
+                "Preferences"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MutationReceipt",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "receiptId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "revision",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "contractArtifactId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "operationId",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "canonicalVarsDigest",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "PageBytes",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "dataBase64",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "PageInfo",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "revision",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "range",
+          "type": {
+            "base": "PageRange",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "payloadDigest",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "PageRange",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "unit",
+          "type": {
+            "base": "PageUnit",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "start",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "length",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "PageUnit",
+      "kind": "ENUM",
+      "description": "A catalog service with two mutations and a paginated query.",
+      "directives": {},
+      "enumValues": [
+        "ROWS"
+      ]
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "itemPage",
+          "type": {
+            "base": "ItemPageResult",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "ItemPageInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "itemPage"
+            },
+            "wes_artifact": {
+              "familyId": "example.catalog",
+              "schemaId": "example.catalog.v0",
+              "artifactId": "fixture-catalog-v0",
+              "version": "0"
+            },
+            "wes_fixture_vector": {
+              "opId": "0x43411001",
+              "helperKind": "Query",
+              "fixtureVarsEncoding": "utf8-semicolon-kv/v0",
+              "fixtureVarsBytes": "catalog-service/itemPage;itemId=sample;revision=1;unit=rows;start=0;length=5;artifact=fixture-catalog-v0",
+              "targetCodec": "wesley-binary/v0",
+              "payloadCodec": "PageBytes",
+              "envelope": "PageInfo",
+              "fixtureVector": "catalog-service-vectors.json#itemPage"
+            },
+            "wes_footprint": {
+              "reads": [
+                "Item",
+                "Revision",
+                "Receipt"
+              ],
+              "writes": [],
+              "creates": [],
+              "slots": [
+                {
+                  "slot": "item",
+                  "kind": "Item",
+                  "bindFromArg": "input.itemId",
+                  "access": [
+                    "READ"
+                  ]
+                }
+              ],
+              "updates": [],
+              "forbids": [
+                "Billing",
+                "Members",
+                "AccessRules",
+                "Preferences"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RenameItemInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "itemId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "revision",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    }
+  ]
+}

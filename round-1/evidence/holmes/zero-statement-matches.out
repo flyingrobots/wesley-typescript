@@ -1,0 +1,4 @@
+crates/wesley-core/tests/fixtures/nested_response_operation.graphql	models	41	41	0	0	bytes-equal
+example/ops/all_products.graphql	models	41	41	0	0	bytes-equal
+example/ops/orders_by_user.graphql	models	41	41	0	0	bytes-equal
+test/fixtures/operation-artifacts/rename_symbol.graphql	models	41	41	0	0	bytes-equal

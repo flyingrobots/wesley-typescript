@@ -1,0 +1,1 @@
+<tmp>/wt-wesley-1084/test/fixtures/examples/rpc-example.graphql: Lowering error: directive '@grant' at OBJECT 'User' is not defined; declare it with `directive @grant` or use a GraphQL built-in or a `wes_` directive in directive

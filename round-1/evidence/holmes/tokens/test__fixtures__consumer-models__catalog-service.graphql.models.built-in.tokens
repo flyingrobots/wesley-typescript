@@ -1,0 +1,722 @@
+export
+interface
+CreateItemInput
+{
+name
+:
+string
+;
+}
+export
+interface
+Item
+{
+itemId
+:
+string
+;
+name
+:
+string
+;
+createdAtRevision
+:
+string
+;
+}
+export
+interface
+ItemPageInput
+{
+itemId
+:
+string
+;
+revision
+:
+string
+;
+unit
+:
+PageUnit
+;
+start
+:
+number
+;
+length
+:
+number
+;
+}
+export
+interface
+ItemPageResult
+{
+envelope
+:
+PageInfo
+;
+payload
+:
+PageBytes
+;
+}
+export
+interface
+MutationReceipt
+{
+receiptId
+:
+string
+;
+revision
+:
+string
+;
+contractArtifactId
+:
+string
+;
+operationId
+:
+string
+;
+canonicalVarsDigest
+:
+string
+;
+}
+export
+interface
+PageBytes
+{
+dataBase64
+:
+string
+;
+}
+export
+interface
+PageInfo
+{
+revision
+:
+string
+;
+range
+:
+PageRange
+;
+payloadDigest
+:
+string
+;
+}
+export
+interface
+PageRange
+{
+unit
+:
+PageUnit
+;
+start
+:
+number
+;
+length
+:
+number
+;
+}
+export
+type
+PageUnit
+=
+STR "ROWS"
+;
+export
+interface
+RenameItemInput
+{
+itemId
+:
+string
+;
+revision
+:
+string
+;
+name
+:
+string
+;
+}
+export
+interface
+MutationCreateItemRequest
+{
+input
+:
+CreateItemInput
+;
+}
+export
+type
+MutationCreateItemResponse
+=
+MutationReceipt
+;
+export
+const
+mutationCreateItemOperation
+=
+{
+operationType
+:
+STR "MUTATION"
+,
+fieldName
+:
+STR "createItem"
+,
+directives
+:
+{
+STR "wes_op"
+:
+{
+STR "name"
+:
+STR "createItem"
+}
+,
+STR "wes_artifact"
+:
+{
+STR "familyId"
+:
+STR "example.catalog"
+,
+STR "schemaId"
+:
+STR "example.catalog.v0"
+,
+STR "artifactId"
+:
+STR "fixture-catalog-v0"
+,
+STR "version"
+:
+STR "0"
+}
+,
+STR "wes_fixture_vector"
+:
+{
+STR "opId"
+:
+STR "0x43410001"
+,
+STR "helperKind"
+:
+STR "Mutation"
+,
+STR "fixtureVarsEncoding"
+:
+STR "utf8-semicolon-kv/v0"
+,
+STR "fixtureVarsBytes"
+:
+STR "catalog-service/createItem;name=sample;artifact=fixture-catalog-v0"
+,
+STR "targetCodec"
+:
+STR "wesley-binary/v0"
+,
+STR "fixtureVector"
+:
+STR "catalog-service-vectors.json#createItem"
+}
+,
+STR "wes_footprint"
+:
+{
+STR "reads"
+:
+[
+]
+,
+STR "writes"
+:
+[
+]
+,
+STR "creates"
+:
+[
+STR "Item"
+]
+,
+STR "slots"
+:
+[
+]
+,
+STR "createSlots"
+:
+[
+{
+STR "slot"
+:
+STR "item"
+,
+STR "kind"
+:
+STR "Item"
+}
+]
+,
+STR "updates"
+:
+[
+]
+,
+STR "forbids"
+:
+[
+STR "Billing"
+,
+STR "Members"
+,
+STR "AccessRules"
+,
+STR "Preferences"
+]
+}
+}
+,
+}
+as
+const
+;
+export
+type
+MutationCreateItemOperation
+=
+{
+request
+:
+MutationCreateItemRequest
+;
+response
+:
+MutationCreateItemResponse
+;
+metadata
+:
+typeof
+mutationCreateItemOperation
+;
+}
+;
+export
+interface
+MutationRenameItemRequest
+{
+input
+:
+RenameItemInput
+;
+}
+export
+type
+MutationRenameItemResponse
+=
+MutationReceipt
+;
+export
+const
+mutationRenameItemOperation
+=
+{
+operationType
+:
+STR "MUTATION"
+,
+fieldName
+:
+STR "renameItem"
+,
+directives
+:
+{
+STR "wes_op"
+:
+{
+STR "name"
+:
+STR "renameItem"
+}
+,
+STR "wes_artifact"
+:
+{
+STR "familyId"
+:
+STR "example.catalog"
+,
+STR "schemaId"
+:
+STR "example.catalog.v0"
+,
+STR "artifactId"
+:
+STR "fixture-catalog-v0"
+,
+STR "version"
+:
+STR "0"
+}
+,
+STR "wes_fixture_vector"
+:
+{
+STR "opId"
+:
+STR "0x43410002"
+,
+STR "helperKind"
+:
+STR "Mutation"
+,
+STR "fixtureVarsEncoding"
+:
+STR "utf8-semicolon-kv/v0"
+,
+STR "fixtureVarsBytes"
+:
+STR "catalog-service/renameItem;itemId=sample;revision=0;name=hello;artifact=fixture-catalog-v0"
+,
+STR "targetCodec"
+:
+STR "wesley-binary/v0"
+,
+STR "fixtureVector"
+:
+STR "catalog-service-vectors.json#renameItem"
+}
+,
+STR "wes_footprint"
+:
+{
+STR "reads"
+:
+[
+STR "Item"
+]
+,
+STR "writes"
+:
+[
+STR "Item"
+]
+,
+STR "creates"
+:
+[
+STR "Revision"
+,
+STR "Receipt"
+]
+,
+STR "slots"
+:
+[
+{
+STR "slot"
+:
+STR "item"
+,
+STR "kind"
+:
+STR "Item"
+,
+STR "bindFromArg"
+:
+STR "input.itemId"
+,
+STR "access"
+:
+[
+STR "READ"
+,
+STR "WRITE"
+]
+}
+]
+,
+STR "createSlots"
+:
+[
+{
+STR "slot"
+:
+STR "revision"
+,
+STR "kind"
+:
+STR "Revision"
+}
+,
+{
+STR "slot"
+:
+STR "receipt"
+,
+STR "kind"
+:
+STR "Receipt"
+}
+]
+,
+STR "updates"
+:
+[
+{
+STR "slot"
+:
+STR "item"
+,
+STR "fields"
+:
+[
+STR "name"
+]
+}
+]
+,
+STR "forbids"
+:
+[
+STR "Billing"
+,
+STR "Members"
+,
+STR "AccessRules"
+,
+STR "Preferences"
+]
+}
+}
+,
+}
+as
+const
+;
+export
+type
+MutationRenameItemOperation
+=
+{
+request
+:
+MutationRenameItemRequest
+;
+response
+:
+MutationRenameItemResponse
+;
+metadata
+:
+typeof
+mutationRenameItemOperation
+;
+}
+;
+export
+interface
+QueryItemPageRequest
+{
+input
+:
+ItemPageInput
+;
+}
+export
+type
+QueryItemPageResponse
+=
+ItemPageResult
+;
+export
+const
+queryItemPageOperation
+=
+{
+operationType
+:
+STR "QUERY"
+,
+fieldName
+:
+STR "itemPage"
+,
+directives
+:
+{
+STR "wes_op"
+:
+{
+STR "name"
+:
+STR "itemPage"
+}
+,
+STR "wes_artifact"
+:
+{
+STR "familyId"
+:
+STR "example.catalog"
+,
+STR "schemaId"
+:
+STR "example.catalog.v0"
+,
+STR "artifactId"
+:
+STR "fixture-catalog-v0"
+,
+STR "version"
+:
+STR "0"
+}
+,
+STR "wes_fixture_vector"
+:
+{
+STR "opId"
+:
+STR "0x43411001"
+,
+STR "helperKind"
+:
+STR "Query"
+,
+STR "fixtureVarsEncoding"
+:
+STR "utf8-semicolon-kv/v0"
+,
+STR "fixtureVarsBytes"
+:
+STR "catalog-service/itemPage;itemId=sample;revision=1;unit=rows;start=0;length=5;artifact=fixture-catalog-v0"
+,
+STR "targetCodec"
+:
+STR "wesley-binary/v0"
+,
+STR "payloadCodec"
+:
+STR "PageBytes"
+,
+STR "envelope"
+:
+STR "PageInfo"
+,
+STR "fixtureVector"
+:
+STR "catalog-service-vectors.json#itemPage"
+}
+,
+STR "wes_footprint"
+:
+{
+STR "reads"
+:
+[
+STR "Item"
+,
+STR "Revision"
+,
+STR "Receipt"
+]
+,
+STR "writes"
+:
+[
+]
+,
+STR "creates"
+:
+[
+]
+,
+STR "slots"
+:
+[
+{
+STR "slot"
+:
+STR "item"
+,
+STR "kind"
+:
+STR "Item"
+,
+STR "bindFromArg"
+:
+STR "input.itemId"
+,
+STR "access"
+:
+[
+STR "READ"
+]
+}
+]
+,
+STR "updates"
+:
+[
+]
+,
+STR "forbids"
+:
+[
+STR "Billing"
+,
+STR "Members"
+,
+STR "AccessRules"
+,
+STR "Preferences"
+]
+}
+}
+,
+}
+as
+const
+;
+export
+type
+QueryItemPageOperation
+=
+{
+request
+:
+QueryItemPageRequest
+;
+response
+:
+QueryItemPageResponse
+;
+metadata
+:
+typeof
+queryItemPageOperation
+;
+}
+;

@@ -1,0 +1,807 @@
+parity	Set up job	﻿2026-12-10T06:07:56.1404998Z Current runner version: '2.338.2'
+parity	Set up job	2026-12-10T06:07:56.1429079Z ##[group]Runner Image Provisioner
+parity	Set up job	2026-12-10T06:07:56.1429995Z Hosted Compute Agent
+parity	Set up job	2026-12-10T06:07:56.1431008Z Version: 20261111.635
+parity	Set up job	2026-12-10T06:07:56.1431725Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+parity	Set up job	2026-12-10T06:07:56.1432462Z Build Date: 2026-11-11T01:49:01Z
+parity	Set up job	2026-12-10T06:07:56.1433229Z Worker ID: {78e05572-95f0-4bf5-acb1-662b471461fa}
+parity	Set up job	2026-12-10T06:07:56.1433940Z Region: westus3
+parity	Set up job	2026-12-10T06:07:56.1434594Z Cloud: Azure
+parity	Set up job	2026-12-10T06:07:56.1435152Z ##[endgroup]
+parity	Set up job	2026-12-10T06:07:56.1436939Z ##[group]Operating System
+parity	Set up job	2026-12-10T06:07:56.1437704Z Ubuntu
+parity	Set up job	2026-12-10T06:07:56.1438290Z 26.04.1
+parity	Set up job	2026-12-10T06:07:56.1438800Z LTS
+parity	Set up job	2026-12-10T06:07:56.1439386Z ##[endgroup]
+parity	Set up job	2026-12-10T06:07:56.1439950Z ##[group]Runner Image
+parity	Set up job	2026-12-10T06:07:56.1440797Z Image: ubuntu-26.04
+parity	Set up job	2026-12-10T06:07:56.1441463Z Version: 20261129.15.1
+parity	Set up job	2026-12-10T06:07:56.1442515Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+parity	Set up job	2026-12-10T06:07:56.1444319Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+parity	Set up job	2026-12-10T06:07:56.1445332Z ##[endgroup]
+parity	Set up job	2026-12-10T06:07:56.1446498Z ##[group]GITHUB_TOKEN Permissions
+parity	Set up job	2026-12-10T06:07:56.1448385Z Contents: read
+parity	Set up job	2026-12-10T06:07:56.1449077Z Metadata: read
+parity	Set up job	2026-12-10T06:07:56.1449628Z ##[endgroup]
+parity	Set up job	2026-12-10T06:07:56.1451952Z Secret source: Actions
+parity	Set up job	2026-12-10T06:07:56.1452915Z Cache mode: write
+parity	Set up job	2026-12-10T06:07:56.1453706Z Prepare workflow directory
+parity	Set up job	2026-12-10T06:07:56.1842939Z Prepare all required actions
+parity	Set up job	2026-12-10T06:07:56.1890857Z Getting action download info
+parity	Set up job	2026-12-10T06:07:56.5686226Z Download action repository 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0' (SHA:9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0)
+parity	Set up job	2026-12-10T06:07:56.7280359Z Download action repository 'Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+parity	Set up job	2026-12-10T06:07:57.3498632Z Download action repository 'actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e' (SHA:48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e)
+parity	Set up job	2026-12-10T06:07:57.5562404Z Complete job name: parity
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	﻿2026-12-10T06:07:57.6644915Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6648025Z with:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6649703Z   persist-credentials: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6652128Z   repository: flyingrobots/wesley-typescript
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6670271Z   token: ***
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6671671Z   ssh-strict: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6672687Z   ssh-user: git
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6673977Z   clean: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6675444Z   sparse-checkout-cone-mode: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6676802Z   fetch-depth: 1
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6678343Z   fetch-tags: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6680129Z   show-progress: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6681814Z   lfs: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6682810Z   submodules: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6684433Z   set-safe-directory: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6685819Z   allow-unsafe-pr-checkout: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.6687447Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9340111Z Syncing repository: flyingrobots/wesley-typescript
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9344320Z ##[group]Getting Git version info
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9347467Z Working directory is '<runner-home>/work/wesley-typescript/wesley-typescript'
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9352925Z [command]/usr/bin/git version
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9355347Z git version 2.56.1
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9360208Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9372546Z Temporarily overriding HOME='<runner-home>/work/_temp/0dc6ad8a-7905-490a-9ccb-cf16d435d050' before making global git config changes
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9378336Z Adding repository directory to the temporary git global config as a safe directory
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9383497Z [command]/usr/bin/git config --global --add safe.directory <runner-home>/work/wesley-typescript/wesley-typescript
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9449363Z Deleting the contents of '<runner-home>/work/wesley-typescript/wesley-typescript'
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9454613Z ##[group]Determining repository object format
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9458680Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9462071Z ##[group]Initializing the repository
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9464942Z [command]/usr/bin/git init <runner-home>/work/wesley-typescript/wesley-typescript
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9566168Z hint: Using 'master' as the name for the initial branch. This default branch name
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9569448Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9571992Z hint: to use in all of your new repositories, which will suppress this warning,
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9573980Z hint: call:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9575714Z hint:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9577850Z hint: 	git config --global init.defaultBranch <name>
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9580306Z hint:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9582817Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9586607Z hint: 'development'. The just-created branch can be renamed via this command:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9589695Z hint:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9591721Z hint: 	git branch -m <name>
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9593453Z hint:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9595640Z hint: Disable this message with "git config set advice.defaultBranchName false"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9600284Z Initialized empty Git repository in <runner-home>/work/wesley-typescript/wesley-typescript/.git/
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9605176Z [command]/usr/bin/git remote add origin https://github.com/flyingrobots/wesley-typescript
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9658707Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9662695Z ##[group]Disabling automatic garbage collection
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9665860Z [command]/usr/bin/git config --local gc.auto 0
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9784363Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9787523Z ##[group]Setting up auth
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9789645Z Removing SSH command configuration
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9793724Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:57.9802145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.0302937Z Removing HTTP extra header
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.0307614Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.0354826Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.0631897Z Removing includeIf entries pointing to credentials config files
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.0637288Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.0670353Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.0948738Z [command]/usr/bin/git config --file <runner-home>/work/_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.0988974Z [command]/usr/bin/git config --local includeIf.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/.git.path <runner-home>/work/_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.1021607Z [command]/usr/bin/git config --local includeIf.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/.git/worktrees/*.path <runner-home>/work/_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.1058667Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.1098309Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.1132625Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.1134119Z ##[group]Fetching the repository
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.1141582Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5f11cab82a3cb7de582e7580719b60a4d7ad0c7d:refs/remotes/pull/18/merge
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6204985Z From https://github.com/flyingrobots/wesley-typescript
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6206764Z  * [new ref]         5f11cab82a3cb7de582e7580719b60a4d7ad0c7d -> pull/18/merge
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6211422Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6213222Z ##[group]Determining the checkout info
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6214861Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6217304Z [command]/usr/bin/git sparse-checkout disable
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6268703Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6300278Z ##[group]Checking out the ref
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6304359Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/18/merge
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6411463Z Note: switching to 'refs/remotes/pull/18/merge'.
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6412562Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6413309Z You are in 'detached HEAD' state. You can look around, make experimental
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6415097Z changes and commit them, and you can discard any commits you make in this
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6416869Z state without impacting any branches by switching back to a branch.
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6418804Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6420132Z If you want to create a new branch to retain commits you create, you may
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6423645Z do so (now or later) by using -c with the switch command. Example:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6425551Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6426365Z   git switch -c <new-branch-name>
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6427268Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6427777Z Or undo this operation with:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6428482Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6428862Z   git switch -
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6429347Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6430128Z Turn off this advice by setting config variable advice.detachedHead to false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6431619Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6432884Z HEAD is now at 5f11cab Merge 97043b040d3ec6a6228c0238c5fe9fdb56129d86 into 08d5c9b9d84d860a94dc2da15ef0a4817f6ca59b
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6436745Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6472478Z [command]/usr/bin/git log -1 --format=%H
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6498170Z 5f11cab82a3cb7de582e7580719b60a4d7ad0c7d
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6507767Z ##[group]Removing auth
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6508786Z Removing SSH command configuration
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6511307Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6543751Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6815804Z Removing HTTP extra header
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6820323Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.6854628Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7119031Z Removing includeIf entries pointing to credentials config files
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7122350Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7147118Z includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/.git.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7149760Z includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/.git/worktrees/*.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7152242Z includeif.gitdir:/github/workspace/.git.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7153617Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7157811Z [command]/usr/bin/git config --local --get-all includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/.git.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7179950Z <runner-home>/work/_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7205693Z [command]/usr/bin/git config --local --unset includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/.git.path <runner-home>/work/_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7232959Z [command]/usr/bin/git config --local --get-all includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/.git/worktrees/*.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7257459Z <runner-home>/work/_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7269159Z [command]/usr/bin/git config --local --unset includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/.git/worktrees/*.path <runner-home>/work/_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7305553Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7328277Z /github/runner_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7339433Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7379809Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7404032Z /github/runner_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7413311Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7447082Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7713437Z Removing credentials config '<runner-home>/work/_temp/git-credentials-e1310f23-8dac-46b6-8d91-2e72df93754b.config'
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.7721659Z ##[endgroup]
+parity	Run echo "revision=$(jq --raw-output .wesley.revision typescript/parity/expectations.json)" >> "$GITHUB_OUTPUT"	﻿2026-12-10T06:07:58.7963918Z ##[group]Run echo "revision=$(jq --raw-output .wesley.revision typescript/parity/expectations.json)" >> "$GITHUB_OUTPUT"
+parity	Run echo "revision=$(jq --raw-output .wesley.revision typescript/parity/expectations.json)" >> "$GITHUB_OUTPUT"	2026-12-10T06:07:58.7966952Z ^[[36;1mecho "revision=$(jq --raw-output .wesley.revision typescript/parity/expectations.json)" >> "$GITHUB_OUTPUT"^[[0m
+parity	Run echo "revision=$(jq --raw-output .wesley.revision typescript/parity/expectations.json)" >> "$GITHUB_OUTPUT"	2026-12-10T06:07:58.8005731Z shell: /usr/bin/bash -e {0}
+parity	Run echo "revision=$(jq --raw-output .wesley.revision typescript/parity/expectations.json)" >> "$GITHUB_OUTPUT"	2026-12-10T06:07:58.8006739Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	﻿2026-12-10T06:07:58.8348442Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8349858Z with:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8350826Z   repository: flyingrobots/wesley
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8351935Z   ref: 713a6cd0eee2cf7679d3d77de7baad80008f1822
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8353052Z   path: wesley
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8353904Z   persist-credentials: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8363017Z   token: ***
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8363833Z   ssh-strict: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8364651Z   ssh-user: git
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8365442Z   clean: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8366356Z   sparse-checkout-cone-mode: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8367382Z   fetch-depth: 1
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8368205Z   fetch-tags: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8369069Z   show-progress: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8369919Z   lfs: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8370839Z   submodules: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8371705Z   set-safe-directory: true
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8372681Z   allow-unsafe-pr-checkout: false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.8373667Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9258643Z Syncing repository: flyingrobots/wesley
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9273587Z ##[group]Getting Git version info
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9276245Z Working directory is '<runner-home>/work/wesley-typescript/wesley-typescript/wesley'
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9321197Z [command]/usr/bin/git version
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9366740Z git version 2.56.1
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9422991Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9431998Z Temporarily overriding HOME='<runner-home>/work/_temp/73810f52-bbba-451c-bd48-b0dd778eb4ad' before making global git config changes
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9437190Z Adding repository directory to the temporary git global config as a safe directory
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9441998Z [command]/usr/bin/git config --global --add safe.directory <runner-home>/work/wesley-typescript/wesley-typescript/wesley
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9484082Z ##[group]Determining repository object format
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9487569Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9490467Z ##[group]Initializing the repository
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9493790Z [command]/usr/bin/git init <runner-home>/work/wesley-typescript/wesley-typescript/wesley
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9541561Z hint: Using 'master' as the name for the initial branch. This default branch name
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9545481Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9552061Z hint: to use in all of your new repositories, which will suppress this warning,
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9556564Z hint: call:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9558552Z hint:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9560918Z hint: 	git config --global init.defaultBranch <name>
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9564110Z hint:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9566584Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9568510Z hint: 'development'. The just-created branch can be renamed via this command:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9569945Z hint:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9571009Z hint: 	git branch -m <name>
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9572083Z hint:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9574061Z hint: Disable this message with "git config set advice.defaultBranchName false"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9577701Z Initialized empty Git repository in <runner-home>/work/wesley-typescript/wesley-typescript/wesley/.git/
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9581841Z [command]/usr/bin/git remote add origin https://github.com/flyingrobots/wesley
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9599884Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9602738Z ##[group]Disabling automatic garbage collection
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9605085Z [command]/usr/bin/git config --local gc.auto 0
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9646650Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9649138Z ##[group]Setting up auth
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9651154Z Removing SSH command configuration
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9653859Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:58.9697503Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0021091Z Removing HTTP extra header
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0027713Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0088982Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0421182Z Removing includeIf entries pointing to credentials config files
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0425414Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0462382Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0751174Z [command]/usr/bin/git config --file <runner-home>/work/_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0789057Z [command]/usr/bin/git config --local includeIf.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/wesley/.git.path <runner-home>/work/_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0822508Z [command]/usr/bin/git config --local includeIf.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/wesley/.git/worktrees/*.path <runner-home>/work/_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0855437Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/wesley/.git.path /github/runner_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0887995Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/wesley/.git/worktrees/*.path /github/runner_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0918143Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0919563Z ##[group]Fetching the repository
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.0924253Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 713a6cd0eee2cf7679d3d77de7baad80008f1822
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8771040Z From https://github.com/flyingrobots/wesley
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8772708Z  * branch            713a6cd0eee2cf7679d3d77de7baad80008f1822 -> FETCH_HEAD
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8781350Z [command]/usr/bin/git rev-parse --verify --quiet 713a6cd0eee2cf7679d3d77de7baad80008f1822^{object}
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8808473Z 713a6cd0eee2cf7679d3d77de7baad80008f1822
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8815447Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8816432Z ##[group]Determining the checkout info
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8817499Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8819203Z [command]/usr/bin/git sparse-checkout disable
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8863529Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8894786Z ##[group]Checking out the ref
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.8900934Z [command]/usr/bin/git checkout --progress --force 713a6cd0eee2cf7679d3d77de7baad80008f1822
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9279335Z Note: switching to '713a6cd0eee2cf7679d3d77de7baad80008f1822'.
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9280861Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9281479Z You are in 'detached HEAD' state. You can look around, make experimental
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9282744Z changes and commit them, and you can discard any commits you make in this
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9284937Z state without impacting any branches by switching back to a branch.
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9286366Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9287310Z If you want to create a new branch to retain commits you create, you may
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9289254Z do so (now or later) by using -c with the switch command. Example:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9290348Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9290991Z   git switch -c <new-branch-name>
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9291749Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9292319Z Or undo this operation with:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9293024Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9293383Z   git switch -
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9293871Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9294647Z Turn off this advice by setting config variable advice.detachedHead to false
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9295844Z 
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9296984Z HEAD is now at 713a6cd Merge pull request #1107 from flyingrobots/fix/1052-target-capability-defaults
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9300050Z ##[endgroup]
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9332648Z [command]/usr/bin/git log -1 --format=%H
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9358472Z 713a6cd0eee2cf7679d3d77de7baad80008f1822
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9368901Z ##[group]Removing auth
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9369670Z Removing SSH command configuration
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9373669Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9406615Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9675042Z Removing HTTP extra header
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9679474Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9713118Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9978045Z Removing includeIf entries pointing to credentials config files
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:07:59.9981372Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0006086Z includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/wesley/.git.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0007277Z includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/wesley/.git/worktrees/*.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0008129Z includeif.gitdir:/github/workspace/wesley/.git.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0009062Z includeif.gitdir:/github/workspace/wesley/.git/worktrees/*.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0015648Z [command]/usr/bin/git config --local --get-all includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/wesley/.git.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0042667Z <runner-home>/work/_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0054521Z [command]/usr/bin/git config --local --unset includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/wesley/.git.path <runner-home>/work/_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0097677Z [command]/usr/bin/git config --local --get-all includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/wesley/.git/worktrees/*.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0120135Z <runner-home>/work/_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0129159Z [command]/usr/bin/git config --local --unset includeif.gitdir:<runner-home>/work/wesley-typescript/wesley-typescript/wesley/.git/worktrees/*.path <runner-home>/work/_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0162712Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/wesley/.git.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0190885Z /github/runner_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0197684Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/wesley/.git.path /github/runner_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0232973Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/wesley/.git/worktrees/*.path
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0255817Z /github/runner_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0264565Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/wesley/.git/worktrees/*.path /github/runner_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0300025Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0566490Z Removing credentials config '<runner-home>/work/_temp/git-credentials-9c0edc91-916a-471f-bb7e-a3acd4f5a96d.config'
+parity	Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:08:00.0575173Z ##[endgroup]
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	﻿2026-12-10T06:08:00.0784343Z ##[group]Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0784893Z with:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0785169Z   workspaces: wesley
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0785475Z   prefix-key: v0-rust
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0785787Z   add-job-id-key: true
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0786120Z   add-rust-environment-hash-key: true
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0786485Z   cache-targets: true
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0786804Z   cache-all-crates: false
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0787134Z   cache-workspace-crates: false
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0787462Z   save-if: true
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0787755Z   cache-provider: github
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0788273Z   cache-bin: true
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0788614Z   lookup-only: false
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0788964Z   cmd-format: {0}
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:00.0789278Z ##[endgroup]
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8089203Z ##[group]Cache Configuration
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8090076Z Cache Provider:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8090840Z     github
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8091401Z Workspaces:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8092136Z     <runner-home>/work/wesley-typescript/wesley-typescript/wesley
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8093169Z Cache Paths:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8093748Z     <runner-home>/.cargo/bin
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8094317Z     <runner-home>/.cargo/.crates.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8094992Z     <runner-home>/.cargo/.crates2.json
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8095680Z     <runner-home>/.cargo/registry
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8096366Z     <runner-home>/.cargo/git
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8097147Z     <runner-home>/work/wesley-typescript/wesley-typescript/wesley/target
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8098110Z Restore Key:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8098737Z     v0-rust-parity-Linux-x64-55590f80
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8099499Z Cache Key:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8100135Z     v0-rust-parity-Linux-x64-55590f80-1c3902c8
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8101622Z .. Prefix:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8102278Z   - v0-rust-parity-Linux-x64
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8103046Z .. Environment considered:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8103879Z   - Rust Versions:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8105011Z     - 1.100.1 x86_64-unknown-linux-gnu 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8106310Z   - CARGO_INCREMENTAL
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8106985Z .. Lockfiles considered:
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8108041Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/.cargo/config.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8109449Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/Cargo.lock
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8111091Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-bin/Cargo.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8112305Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-cli-canon/Cargo.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8113220Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-core/Cargo.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8113986Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-emit-codec/Cargo.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8114740Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-emit-rust/Cargo.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8115530Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-emit-typescript/Cargo.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8116283Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-ir/Cargo.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8116971Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-wasm/Cargo.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8117610Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/rust-toolchain.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8118202Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/xtask/Cargo.toml
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8118889Z ##[endgroup]
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8119015Z 
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:09.8119116Z ... Restoring cache ...
+parity	Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:08:10.0204561Z No cache found.
+parity	Run cargo build --release --locked --bin wesley	﻿2026-12-10T06:08:10.0252297Z ##[group]Run cargo build --release --locked --bin wesley
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.0252755Z ^[[36;1mcargo build --release --locked --bin wesley^[[0m
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.0286850Z shell: /usr/bin/bash -e {0}
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.0287115Z env:
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.0287323Z   CACHE_ON_FAILURE: false
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.0287570Z   CARGO_INCREMENTAL: 0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.0287792Z ##[endgroup]
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.0873118Z     Updating crates.io index
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.3616025Z  Downloading crates ...
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4054331Z   Downloaded bit-set v0.8.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4069132Z   Downloaded block-buffer v0.12.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4111014Z   Downloaded borrow-or-share v0.2.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4122694Z   Downloaded arraydeque v0.5.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4189137Z   Downloaded strum v0.28.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4197608Z   Downloaded futures-sink v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4205805Z   Downloaded text-size v1.1.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4221979Z   Downloaded cpufeatures v0.3.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4235074Z   Downloaded thiserror v1.0.69
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4290440Z   Downloaded allocator-api2 v0.2.21
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4316295Z   Downloaded autocfg v1.5.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4351638Z   Downloaded bit-vec v0.8.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4363606Z   Downloaded async-trait v0.1.92
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4405060Z   Downloaded digest v0.11.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4435617Z   Downloaded futures-executor v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4454141Z   Downloaded num-integer v0.1.46
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4475136Z   Downloaded pin-project-lite v0.2.19
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4568418Z   Downloaded bitflags v2.11.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4621399Z   Downloaded ahash v0.8.12
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4647499Z   Downloaded byteorder v1.5.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4671801Z   Downloaded const-oid v0.10.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4715165Z   Downloaded num-traits v0.2.19
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4759472Z   Downloaded fluent-uri v0.4.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4816746Z   Downloaded mio v1.2.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4877262Z   Downloaded num-bigint v0.4.8
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4922586Z   Downloaded parking_lot v0.12.5
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4946318Z   Downloaded pulldown-cmark v0.13.6
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.4994326Z   Downloaded rand v0.9.5
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5031109Z   Downloaded serde v1.0.230
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5071460Z   Downloaded sync_wrapper v1.0.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5091499Z   Downloaded thiserror-impl v1.0.69
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5101638Z   Downloaded aho-corasick v1.1.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5161673Z   Downloaded hashbrown v0.14.5
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5182593Z   Downloaded apollo-parser v0.8.7
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5408197Z   Downloaded smallvec v1.15.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5428355Z   Downloaded semver v1.0.28
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5450885Z   Downloaded signal-hook-registry v1.4.8
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5462532Z   Downloaded hdrhistogram v7.5.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5532008Z   Downloaded slab v0.4.12
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5544692Z   Downloaded tokio-macros v2.7.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5554732Z   Downloaded xattr v1.7.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5567791Z   Downloaded thiserror v2.0.18
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5629098Z   Downloaded thiserror-impl v2.0.18
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5643526Z   Downloaded toml_datetime v1.1.3+spec-1.1.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5661378Z   Downloaded uuid-simd v0.8.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5671679Z   Downloaded tempfile v3.27.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5695959Z   Downloaded tower-service v0.3.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5703548Z   Downloaded version_check v0.9.5
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5715460Z   Downloaded vsimd v0.8.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5735599Z   Downloaded toml_parser v1.1.7+spec-1.1.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5757628Z   Downloaded tower-layer v0.3.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5766879Z   Downloaded tracing-core v0.1.36
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5792113Z   Downloaded toml_writer v1.2.0+spec-1.1.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5805325Z   Downloaded yaml-rust2 v0.13.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5838769Z   Downloaded zmij v1.0.23
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5855575Z   Downloaded toml v1.2.3+spec-1.1.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5894557Z   Downloaded tracing-attributes v0.1.31
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5919245Z   Downloaded unicase v2.10.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5932701Z   Downloaded unicode-general-category v1.1.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5947025Z   Downloaded socket2 v0.6.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5963657Z   Downloaded strum_macros v0.28.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.5986270Z   Downloaded unicode-ident v1.0.24
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6012265Z   Downloaded itoa v1.0.19
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6025476Z   Downloaded ref-cast-impl v1.0.25
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6033168Z   Downloaded rustc-hash v1.1.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6041571Z   Downloaded countme v3.0.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6053854Z   Downloaded typenum v1.20.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6087275Z   Downloaded futures-io v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6095444Z   Downloaded ref-cast v1.0.25
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6122896Z   Downloaded tower v0.5.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6218658Z   Downloaded tokio-util v0.7.18
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6291998Z   Downloaded winnow v1.0.5
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6385780Z   Downloaded outref v0.5.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6397109Z   Downloaded regex-syntax v0.8.12
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6461788Z   Downloaded scopeguard v1.2.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6472797Z   Downloaded email_address v0.2.9
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6487830Z   Downloaded syn v3.0.10
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6589411Z   Downloaded syn v2.0.119
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6690978Z   Downloaded zerocopy v0.8.48
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6899890Z   Downloaded rand_core v0.9.5
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6912525Z   Downloaded cfg-if v1.0.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6924670Z   Downloaded equivalent v1.0.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.6934049Z   Downloaded tracing v0.1.44
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7085809Z   Downloaded foldhash v0.2.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7097651Z   Downloaded parking_lot_core v0.9.12
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7117425Z   Downloaded rand_core v0.10.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7132786Z   Downloaded hybrid-array v0.4.15
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7153266Z   Downloaded futures-task v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7164613Z   Downloaded hex v0.4.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7179199Z   Downloaded ppv-lite86 v0.2.21
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7191562Z   Downloaded data-encoding v2.11.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7200975Z   Downloaded fastrand v2.5.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7214671Z   Downloaded tokio v1.54.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7661244Z   Downloaded serde_spanned v1.1.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7672353Z   Downloaded hashlink v0.12.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7690415Z   Downloaded num-complex v0.4.6
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7704166Z   Downloaded heck v0.5.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7716183Z   Downloaded num-iter v0.1.45
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7725200Z   Downloaded serde_core v1.0.230
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7750874Z   Downloaded futures-core v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7763676Z   Downloaded futures v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7811188Z   Downloaded num-cmp v0.1.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7819060Z   Downloaded errno v0.3.14
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7833146Z   Downloaded num v0.4.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7842477Z   Downloaded num-rational v0.4.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7854071Z   Downloaded percent-encoding v2.3.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7862136Z   Downloaded quote v1.0.45
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7887531Z   Downloaded futures-channel v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7905345Z   Downloaded lock_api v0.4.14
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7917217Z   Downloaded once_cell v1.21.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7941124Z   Downloaded rowan v0.16.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7963711Z   Downloaded bytecount v0.6.9
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7982025Z   Downloaded crypto-common v0.2.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.7992758Z   Downloaded getrandom v0.3.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8025292Z   Downloaded rand_chacha v0.9.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8036636Z   Downloaded referencing v0.64.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8079980Z   Downloaded bytes v1.11.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8119397Z   Downloaded futures-macro v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8129262Z   Downloaded jsonschema-regex v0.64.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8141840Z   Downloaded memchr v2.8.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8196513Z   Downloaded serde_derive v1.0.230
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8227441Z   Downloaded sha2 v0.11.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8264062Z   Downloaded getrandom v0.4.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8301825Z   Downloaded micromap v0.3.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8351310Z   Downloaded ninelives v0.2.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8382211Z   Downloaded proc-macro2 v1.0.107
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8410297Z   Downloaded indexmap v2.14.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8452383Z   Downloaded jsonschema-value v0.64.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8485018Z   Downloaded fraction v0.17.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8539651Z   Downloaded regex v1.13.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8593281Z   Downloaded serde_json v1.0.157
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8664526Z   Downloaded hashbrown v0.17.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8714814Z   Downloaded futures-util v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8841094Z   Downloaded fancy-regex v0.20.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.8914227Z   Downloaded libc v0.2.186
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.9322106Z   Downloaded rustix v1.1.6
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.9580137Z   Downloaded jsonschema v0.64.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.9814536Z   Downloaded regex-automata v0.4.19
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:10.9955060Z   Downloaded linux-raw-sys v0.12.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.0892965Z    Compiling proc-macro2 v1.0.107
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.0893649Z    Compiling unicode-ident v1.0.24
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.0894245Z    Compiling quote v1.0.45
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.0894765Z    Compiling libc v0.2.186
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.1496859Z    Compiling equivalent v1.0.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.1835446Z    Compiling cfg-if v1.0.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.2121949Z    Compiling pin-project-lite v0.2.19
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.2561254Z    Compiling allocator-api2 v0.2.21
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.2611679Z    Compiling serde_core v1.0.230
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.3062329Z    Compiling foldhash v0.2.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.3758227Z    Compiling memchr v2.8.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:11.6481432Z    Compiling hashbrown v0.17.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:12.1111352Z    Compiling syn v3.0.10
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:12.4451387Z    Compiling syn v2.0.119
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:12.6122298Z    Compiling futures-sink v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:12.7137314Z    Compiling futures-core v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:12.8561521Z    Compiling autocfg v1.5.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:13.2151628Z    Compiling getrandom v0.3.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:13.3660120Z    Compiling zerocopy v0.8.48
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:13.6261436Z    Compiling num-traits v0.2.19
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:13.7121757Z    Compiling futures-channel v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:13.9201253Z    Compiling futures-io v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:14.0711722Z    Compiling typenum v1.20.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:15.0081502Z    Compiling once_cell v1.21.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:15.1901635Z    Compiling slab v0.4.12
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:15.3271624Z    Compiling futures-task v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:15.4332801Z    Compiling hybrid-array v0.4.15
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:15.5971578Z    Compiling indexmap v2.14.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:16.2011598Z    Compiling futures-macro v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:16.2110278Z    Compiling tokio-macros v2.7.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:16.6692488Z    Compiling zmij v1.0.23
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:16.8012041Z    Compiling futures-util v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:16.8162722Z    Compiling tokio v1.54.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:17.2971663Z    Compiling tracing-attributes v0.1.31
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:18.3691970Z    Compiling rand_core v0.9.5
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:19.5331435Z    Compiling tracing-core v0.1.36
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:20.0955103Z    Compiling serde_json v1.0.157
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:20.2146995Z    Compiling thiserror v2.0.18
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:20.3991998Z    Compiling bytes v1.11.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:20.4871834Z    Compiling serde v1.0.230
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:20.6391477Z    Compiling byteorder v1.5.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:20.8812087Z    Compiling ppv-lite86 v0.2.21
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:20.8881387Z    Compiling hdrhistogram v7.5.4
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:21.1032051Z    Compiling tokio-util v0.7.18
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:21.2214186Z    Compiling rand_chacha v0.9.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:21.3551587Z    Compiling tracing v0.1.44
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:21.6511382Z    Compiling futures-executor v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:21.7161432Z    Compiling thiserror-impl v2.0.18
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:22.1551542Z    Compiling serde_derive v1.0.230
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:22.1761473Z    Compiling crypto-common v0.2.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:22.4121113Z    Compiling block-buffer v0.12.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:22.5391698Z    Compiling thiserror v1.0.69
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:22.8401548Z    Compiling countme v3.0.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.0743776Z    Compiling rustc-hash v1.1.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.0851302Z    Compiling hashbrown v0.14.5
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.1238237Z    Compiling text-size v1.1.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.2141399Z    Compiling const-oid v0.10.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.4524553Z    Compiling sync_wrapper v1.0.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.4951323Z    Compiling itoa v1.0.19
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.6221612Z    Compiling tower-layer v0.3.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.6924576Z    Compiling tower-service v0.3.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.7379556Z    Compiling rowan v0.16.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:23.7811904Z    Compiling tower v0.5.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:25.3377568Z    Compiling digest v0.11.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:25.5371527Z    Compiling futures v0.3.34
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:25.5801589Z    Compiling rand v0.9.5
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:25.9661385Z    Compiling thiserror-impl v1.0.69
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:25.9981629Z    Compiling async-trait v0.1.92
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:26.2783140Z    Compiling hashlink v0.12.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:26.6211684Z    Compiling arraydeque v0.5.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:26.7341486Z    Compiling cpufeatures v0.3.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:26.7661891Z    Compiling yaml-rust2 v0.13.2
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:26.7750828Z    Compiling sha2 v0.11.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:26.9981478Z    Compiling ninelives v0.2.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:27.8521996Z    Compiling wesley-ir v0.4.0-alpha.2 (<runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-ir)
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:27.9901456Z    Compiling apollo-parser v0.8.7
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:28.4841615Z    Compiling rustix v1.1.6
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:28.5311527Z    Compiling hex v0.4.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:28.7071569Z    Compiling linux-raw-sys v0.12.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:28.7751331Z    Compiling bitflags v2.11.1
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:29.0828197Z    Compiling wesley-core v0.4.0-alpha.2 (<runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-core)
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:29.1201552Z    Compiling getrandom v0.4.3
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:31.1132003Z    Compiling fastrand v2.5.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:31.2411363Z    Compiling xattr v1.7.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:31.3451966Z    Compiling tempfile v3.27.0
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:32.7042366Z    Compiling wesley-emit-codec v0.4.0-alpha.2 (<runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-emit-codec)
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:32.7791741Z    Compiling wesley-emit-typescript v0.4.0-alpha.2 (<runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-emit-typescript)
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:33.1233075Z    Compiling wesley-emit-rust v0.4.0-alpha.2 (<runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-emit-rust)
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:40.1554089Z    Compiling wesley-bin v0.4.0-alpha.2 (<runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-bin)
+parity	Run cargo build --release --locked --bin wesley	2026-12-10T06:08:43.2267509Z     Finished `release` profile [optimized] target(s) in 33.16s
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	﻿2026-12-10T06:08:43.2813232Z ##[group]Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.2813664Z with:
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.2813865Z   node-version: 22
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.2814082Z   check-latest: false
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.2816719Z   token: ***
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.2816944Z   package-manager-cache: true
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.2817197Z env:
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.2817411Z   CACHE_ON_FAILURE: false
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.2817643Z   CARGO_INCREMENTAL: 0
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.2817855Z ##[endgroup]
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.4431151Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.4434653Z ##[group]Environment details
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.8476083Z node: v22.23.5
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.8476763Z npm: 10.9.9
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.8477188Z yarn: 1.22.22
+parity	Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	2026-12-10T06:08:43.8477971Z ##[endgroup]
+parity	Run npm install --global bun@1.4.5	﻿2026-12-10T06:08:43.8611328Z ##[group]Run npm install --global bun@1.4.5
+parity	Run npm install --global bun@1.4.5	2026-12-10T06:08:43.8611727Z ^[[36;1mnpm install --global bun@1.4.5^[[0m
+parity	Run npm install --global bun@1.4.5	2026-12-10T06:08:43.8651398Z shell: /usr/bin/bash -e {0}
+parity	Run npm install --global bun@1.4.5	2026-12-10T06:08:43.8651664Z env:
+parity	Run npm install --global bun@1.4.5	2026-12-10T06:08:43.8651864Z   CACHE_ON_FAILURE: false
+parity	Run npm install --global bun@1.4.5	2026-12-10T06:08:43.8652103Z   CARGO_INCREMENTAL: 0
+parity	Run npm install --global bun@1.4.5	2026-12-10T06:08:43.8652320Z ##[endgroup]
+parity	Run npm install --global bun@1.4.5	2026-12-10T06:08:46.2298872Z 
+parity	Run npm install --global bun@1.4.5	2026-12-10T06:08:46.2305310Z added 2 packages in 2s
+parity	Run bun install --frozen-lockfile	﻿2026-12-10T06:08:46.2815349Z ##[group]Run bun install --frozen-lockfile
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.2815744Z ^[[36;1mbun install --frozen-lockfile^[[0m
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.2848577Z shell: /usr/bin/bash -e {0}
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.2848853Z env:
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.2849075Z   CACHE_ON_FAILURE: false
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.2849340Z   CARGO_INCREMENTAL: 0
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.2849582Z ##[endgroup]
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.2939943Z bun install v1.4.5 (a7733435c)
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.4996105Z 
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.4996705Z + @types/bun@1.4.5
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.5001829Z + json-schema-to-typescript@16.0.0
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.5002332Z + ajv@8.20.0
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.5002694Z + ajv-formats@3.0.1
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.5003095Z + typescript@5.9.3
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.5003314Z 
+parity	Run bun install --frozen-lockfile	2026-12-10T06:08:46.5003551Z 26 packages installed [207.00ms]
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	﻿2026-12-10T06:08:46.5076781Z ##[group]Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:46.5077432Z ^[[36;1mbun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley^[[0m
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:46.5110852Z shell: /usr/bin/bash -e {0}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:46.5111118Z env:
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:46.5111332Z   CACHE_ON_FAILURE: false
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:46.5111578Z   CARGO_INCREMENTAL: 0
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:46.5111797Z ##[endgroup]
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:46.5205797Z $ bun typescript/parity/cli.ts --wesley-repo wesley --wesley-bin wesley/target/release/wesley
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:47.2551414Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"crates/wesley-core/tests/fixtures/nested_response_operation.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:47.5382533Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"crates/wesley-core/tests/fixtures/nested_response_operation.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:47.7891634Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"example/ops/all_products.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:48.0622368Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"example/ops/all_products.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:48.3177440Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"example/ops/orders_by_user.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:48.5919884Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"example/ops/orders_by_user.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:48.8467123Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"schemas/directives.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:49.1080914Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"schemas/directives.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:49.3683914Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/blade/schema-v1.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:49.6324105Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/blade/schema-v1.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:49.8819532Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/blade/schema-v2.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:50.1278653Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/blade/schema-v2.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"expected":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"verdict":"accepted","reason":"The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encDateTime and _decDateTime without defining them, so it does not type-check. This target refuses instead.","reference":"flyingrobots/wesley#1034"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:50.3810727Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/cli-canon/qw.graphql","mode":"models","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:50.6333204Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/cli-canon/qw.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:50.8891063Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/collision.graphql","mode":"models","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:51.4204587Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/collision.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:51.8617607Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/core-dup.graphql","mode":"models","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:52.1156869Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/core-dup.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:52.3579326Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/core-ext.graphql","mode":"models","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:52.6026402Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/core-ext.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:52.8491405Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/core.graphql","mode":"models","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:53.0997899Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/core.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"expected":{"outcome":"external-refuses","message":"Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties"},"verdict":"defect","reason":"Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.","reference":"flyingrobots/wesley-typescript#19"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:53.1037019Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/game.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:53.1055807Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/game.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:53.1091777Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/protocol.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:53.1110714Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/composition/protocol.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:53.3883467Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/consumer-models/catalog-service.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:53.6772268Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/consumer-models/catalog-service.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:53.9329289Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/consumer-models/collection-models.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:54.2055018Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/consumer-models/collection-models.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:54.4767216Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/consumer-models/collections.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:54.7870263Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/consumer-models/collections.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.0454628Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/ecommerce.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.2984356Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/ecommerce.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"No LE-binary codec is defined for UUID"},"expected":{"outcome":"external-refuses","message":"No LE-binary codec is defined for UUID"},"verdict":"accepted","reason":"The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encUUID and _decUUID without defining them, so it does not type-check. This target refuses instead.","reference":"flyingrobots/wesley#1034"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.3025136Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/multi-tenant.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.3044297Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/multi-tenant.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.3082861Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/rpc-example.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.3099935Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/rpc-example.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.5690882Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/schema-v2.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.8210726Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/schema-v2.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"expected":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"verdict":"accepted","reason":"The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encDateTime and _decDateTime without defining them, so it does not type-check. This target refuses instead.","reference":"flyingrobots/wesley#1034"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.8257945Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/schema-with-rls.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:55.8279978Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/schema-with-rls.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:56.0888968Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:56.3434146Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/examples/schema.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"expected":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"verdict":"accepted","reason":"The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encDateTime and _decDateTime without defining them, so it does not type-check. This target refuses instead.","reference":"flyingrobots/wesley#1034"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:56.6014112Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/extension-generation/catalog.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:56.8575668Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/extension-generation/catalog.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"No LE-binary codec is defined for ItemCode"},"expected":{"outcome":"external-refuses","message":"No LE-binary codec is defined for ItemCode"},"verdict":"accepted","reason":"The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encItemCode and _decItemCode without defining them, so it does not type-check. This target refuses instead.","reference":"flyingrobots/wesley#1034"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:57.1126189Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/extension-generation/schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:57.3710989Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/extension-generation/schema.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:57.6315432Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/external-targets/hello-wesley-target/schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:57.9001290Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/external-targets/hello-wesley-target/schema.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:58.1694134Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/freaky-rls-schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:58.4347364Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/freaky-rls-schema.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"expected":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"verdict":"accepted","reason":"The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encDateTime and _decDateTime without defining them, so it does not type-check. This target refuses instead.","reference":"flyingrobots/wesley#1034"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:58.4387057Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/freaky-rpc-schema.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:58.4417145Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/freaky-rpc-schema.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:58.4451488Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity-invalid/parser-syntax-error.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:58.4467357Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity-invalid/parser-syntax-error.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:58.7037214Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/directive-heavy-schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:58.9812697Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/directive-heavy-schema.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:59.3052913Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/large-schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:08:59.9067672Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/large-schema.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:00.1695949Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/medium-schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:00.4534024Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/medium-schema.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:00.7316981Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/nested-list-schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:00.9944374Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/nested-list-schema.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:01.2485017Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/schema-extensions-schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:01.5060793Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/schema-extensions-schema.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"expected":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"verdict":"accepted","reason":"The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encDateTime and _decDateTime without defining them, so it does not type-check. This target refuses instead.","reference":"flyingrobots/wesley#1034"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:01.7639775Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/small-schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:02.0305856Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/ir-parity/small-schema.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:02.2842984Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/normalized-sdl/directives-and-defaults.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:02.5506688Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/normalized-sdl/directives-and-defaults.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:02.8088635Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/normalized-sdl/directives-and-defaults.normalized.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:03.0797262Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/normalized-sdl/directives-and-defaults.normalized.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:03.3359250Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/normalized-sdl/extension-folded.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:03.6091223Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/normalized-sdl/extension-folded.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:03.8730935Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/normalized-sdl/extension-folded.normalized.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:04.1525760Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/normalized-sdl/extension-folded.normalized.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:04.4056026Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/operation-artifacts/rename_symbol.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:04.6720469Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/operation-artifacts/rename_symbol.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:04.9397305Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/operation-artifacts/workspace_schema.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.2080256Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/operation-artifacts/workspace_schema.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.2117965Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/parser-diagnostics/mixed-type-kind.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.2135105Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/parser-diagnostics/mixed-type-kind.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.2167512Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/parser-diagnostics/parser-syntax-error.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.2197133Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/parser-diagnostics/parser-syntax-error.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.2233587Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/reference/schema.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.2253324Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/reference/schema.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.2295193Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/rls-schema.graphql","mode":"models","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.2316296Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/rls-schema.graphql","mode":"le-binary","observed":{"outcome":"not-lowered"},"expected":{"outcome":"not-lowered"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.4948011Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/rust-emitter/domain-empty.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:05.7502303Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/rust-emitter/domain-empty.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"expected":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"verdict":"accepted","reason":"The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encDateTime and _decDateTime without defining them, so it does not type-check. This target refuses instead.","reference":"flyingrobots/wesley#1034"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:06.0147463Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/typescript-emitter/le-binary-codec.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:06.2950967Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/typescript-emitter/le-binary-codec.graphql","mode":"le-binary","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:06.5597954Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/typescript-emitter/operation-bindings.graphql","mode":"models","observed":{"outcome":"match"},"expected":{"outcome":"match"},"verdict":"parity"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:06.8099621Z {"_schema":{"id":"wesley-typescript.parity.case","version":"1.0.0"},"kind":"case","fixture":"test/fixtures/typescript-emitter/operation-bindings.graphql","mode":"le-binary","observed":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"expected":{"outcome":"external-refuses","message":"No LE-binary codec is defined for DateTime"},"verdict":"accepted","reason":"The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encDateTime and _decDateTime without defining them, so it does not type-check. This target refuses instead.","reference":"flyingrobots/wesley#1034"}
+parity	Run bun run parity --wesley-repo wesley --wesley-bin wesley/target/release/wesley	2026-12-10T06:09:06.8104169Z {"_schema":{"id":"wesley-typescript.parity.summary","version":"1.0.0"},"kind":"summary","fixtures":47,"cases":94,"parity":75,"accepted":9,"defects":10,"unexpected":0,"ok":true}
+parity	Post Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e	﻿2026-12-10T06:09:06.8269821Z Post job cleanup.
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	﻿2026-12-10T06:09:06.9589659Z Post job cleanup.
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0936657Z ##[group]Cache Configuration
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0938864Z Cache Provider:
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0939327Z     github
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0939706Z Workspaces:
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0940348Z     <runner-home>/work/wesley-typescript/wesley-typescript/wesley
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0941202Z Cache Paths:
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0941601Z     <runner-home>/.cargo/bin
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0942130Z     <runner-home>/.cargo/.crates.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0942720Z     <runner-home>/.cargo/.crates2.json
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0943319Z     <runner-home>/.cargo/registry
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0943801Z     <runner-home>/.cargo/git
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0944547Z     <runner-home>/work/wesley-typescript/wesley-typescript/wesley/target
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0945279Z Restore Key:
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0945774Z     v0-rust-parity-Linux-x64-55590f80
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0946263Z Cache Key:
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0946728Z     v0-rust-parity-Linux-x64-55590f80-1c3902c8
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0947253Z .. Prefix:
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0947684Z   - v0-rust-parity-Linux-x64
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0948180Z .. Environment considered:
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0948612Z   - Rust Versions:
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0949275Z     - 1.100.1 x86_64-unknown-linux-gnu 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0949997Z   - CARGO_INCREMENTAL
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0950459Z .. Lockfiles considered:
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0951492Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/.cargo/config.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0952620Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/Cargo.lock
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0953835Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-bin/Cargo.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0955235Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-cli-canon/Cargo.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0956650Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-core/Cargo.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0958045Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-emit-codec/Cargo.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0959478Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-emit-rust/Cargo.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0961206Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-emit-typescript/Cargo.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0962523Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-ir/Cargo.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0963870Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/crates/wesley-wasm/Cargo.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0965115Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/rust-toolchain.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0966279Z   - <runner-home>/work/wesley-typescript/wesley-typescript/wesley/xtask/Cargo.toml
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0967336Z ##[endgroup]
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.0967562Z 
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.8069540Z ... Cleaning <runner-home>/work/wesley-typescript/wesley-typescript/wesley/target ...
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:07.8210177Z ... Cleaning cargo registry (cache-all-crates: false) ...
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:08.3218873Z ... Cleaning cargo/bin ...
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:08.3252329Z ... Cleaning cargo git cache ...
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:08.3256413Z ... Saving cache ...
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:08.3436941Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C <runner-home>/work/wesley-typescript/wesley-typescript --files-from manifest.txt --use-compress-program zstdmt
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:10.2323985Z Sent 36241408 of 88884882 (40.8%), 34.5 MBs/sec
+parity	Post Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0	2026-12-10T06:09:11.2322716Z Sent 88884882 of 88884882 (100.0%), 42.4 MBs/sec
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	﻿2026-12-10T06:09:11.8548723Z Post job cleanup.
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9443391Z [command]/usr/bin/git version
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9489641Z git version 2.56.1
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9526382Z Temporarily overriding HOME='<runner-home>/work/_temp/85dbb8f4-0a7a-4f0e-b9fd-66e6c58eaf7e' before making global git config changes
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9528192Z Adding repository directory to the temporary git global config as a safe directory
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9531761Z [command]/usr/bin/git config --global --add safe.directory <runner-home>/work/wesley-typescript/wesley-typescript/wesley
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9565396Z Removing SSH command configuration
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9572048Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9609839Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9915771Z Removing HTTP extra header
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9921920Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:11.9982204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.0293674Z Removing includeIf entries pointing to credentials config files
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.0301648Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.0346012Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	﻿2026-12-10T06:09:12.0825733Z Post job cleanup.
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.1745253Z [command]/usr/bin/git version
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.1795765Z git version 2.56.1
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.1838096Z Temporarily overriding HOME='<runner-home>/work/_temp/1055cfa2-7806-41aa-87f3-583d36818ad1' before making global git config changes
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.1839411Z Adding repository directory to the temporary git global config as a safe directory
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.1844231Z [command]/usr/bin/git config --global --add safe.directory <runner-home>/work/wesley-typescript/wesley-typescript
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.1878816Z Removing SSH command configuration
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.1885605Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.1924525Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.2237785Z Removing HTTP extra header
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.2244285Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.2310705Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.2608434Z Removing includeIf entries pointing to credentials config files
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.2615581Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+parity	Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0	2026-12-10T06:09:12.2658564Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+parity	Complete job	﻿2026-12-10T06:09:12.3101531Z Cleaning up orphan processes

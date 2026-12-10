@@ -1,0 +1,2 @@
+$ bun typescript/parity/cli.ts --wesley-repo "<tmp>/wt-wesley-1084" --wesley-bin "<case>/evidence/holmes/probes/wesley-emit-noop.sh" --work-dir "<case>/evidence/holmes/cli-probes/wd-c5"
+{"_schema":{"id":"wesley-typescript.parity.error","version":"1.0.0"},"kind":"error","value":"ENOENT: no such file or directory, open '<case>/evidence/holmes/cli-probes/wd-c5/crates__wesley-core__tests__fixtures__nested_response_operation.graphql/built-in.models.ts'"}
