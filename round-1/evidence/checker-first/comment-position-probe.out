@@ -1,0 +1,5 @@
+pairs with both outputs present	53
+files with a non-banner comment at or after the first statement	0
+JSDoc moved between top-level declarations	differs: statement 0
+/** */ comment moved inside a union type	SAME
+empty against whitespace only	SAME

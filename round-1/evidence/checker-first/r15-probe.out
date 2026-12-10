@@ -1,0 +1,2 @@
+r15-probe.ts(13,14): error TS2322: Type 'Expectations' is not assignable to type 'Record<string, unknown>'.
+  Index signature for type 'string' is missing in type 'Expectations'.

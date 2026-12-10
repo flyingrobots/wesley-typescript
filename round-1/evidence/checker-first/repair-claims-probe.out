@@ -1,0 +1,17 @@
+R-1 questionDotToken on v?.["id"]	"present"
+R-1 questionDotToken on v["id"]	"absent"
+R-6 syntax errors: stray brace	1
+R-6 syntax errors: stray tokens	2
+R-6 syntax errors: unparsable (Holmes P12)	3
+R-6 syntax errors: valid control	0
+R-7 after template	{"scanner":[],"tokens":["// @ts-expect-error"]}
+R-7 after backtick regex	{"scanner":[],"tokens":["// @ts-expect-error"]}
+R-7 Holmes P5	{"scanner":[],"tokens":["// first"]}
+R-7 banner pair (existing test)	{"scanner":["/* @generated */","//","// ─── type User ───"],"tokens":["/* @generated */","//","// ─── type User ───"]}
+R-7 JSDoc on a member	{"scanner":["/** unit: ms */"],"tokens":["/** unit: ms */"]}
+R-7 comment before end of file	{"scanner":["// trailing note"],"tokens":["// trailing note"]}
+R-7 comment inside an empty interface	{"scanner":["// nothing"],"tokens":["// nothing"]}
+real outputs: files read	125
+real outputs: files with a syntax diagnostic (R-6)	0
+real outputs: comments seen by the head's scanner	579
+real outputs: files where the token-based list differs from the scanner list (R-7)	0
