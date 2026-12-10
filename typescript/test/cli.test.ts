@@ -156,6 +156,32 @@ describe("standalone TypeScript target", () => {
     )).toBe(true);
   });
 
+  // schema-directives.ir.json is `wesley schema lower --json --human` of
+  // schema-directives.graphql, run by flyingrobots/wesley at 713a6cd0.
+  test("emits the same models and codecs whether or not the IR carries schemaDirectives", async () => {
+    const withDirectives = await Bun.file(
+      new URL("./fixtures/schema-directives.ir.json", import.meta.url),
+    ).text();
+    const { schemaDirectives, ...rest } = JSON.parse(withDirectives);
+    expect(schemaDirectives).toEqual({ wes_package: { name: "test.core" } });
+    const withoutDirectives = JSON.stringify(rest);
+    for (const args of [["--human"], ["--human", "--le-binary", "--codec-import", "./le-runtime.ts"]]) {
+      const output = await run(args, withDirectives);
+      expect(output.stderr).toBe("");
+      expect(output.code).toBe(0);
+      expect(output).toEqual(await run(args, withoutDirectives));
+      checkModule(output.stdout);
+    }
+  });
+
+  test("refuses schemaDirectives that is not a directive map", async () => {
+    const input = JSON.stringify({ version: "1.0.0", types: [], schemaDirectives: { wes_package: null } });
+    const output = await run(["--human"], input);
+    expect(output.code).not.toBe(0);
+    expect(output.stdout).toBe("");
+    expect(output.stderr).toContain("schemaDirectives");
+  });
+
   test("rejects inconsistent outer-list nullability for models and codecs", async () => {
     const input = JSON.stringify({
       version: "1.1.0",
