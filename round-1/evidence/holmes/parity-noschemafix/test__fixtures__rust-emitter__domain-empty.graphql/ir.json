@@ -1,0 +1,178 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "ContractRecord",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "state",
+          "type": {
+            "base": "ContractState",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "tags",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "publishedAt",
+          "type": {
+            "base": "DateTime",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ContractState",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "DRAFT",
+        "ACTIVE",
+        "RETIRED"
+      ]
+    },
+    {
+      "name": "DateTime",
+      "kind": "SCALAR",
+      "directives": {}
+    },
+    {
+      "name": "Mutation",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "publishContract",
+          "type": {
+            "base": "PublishContractResult",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "PublishContractInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "PublishContractInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "tags",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "PublishContractResult",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "contract",
+          "type": {
+            "base": "ContractRecord",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "changed",
+          "type": {
+            "base": "Boolean",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "contract",
+          "type": {
+            "base": "ContractRecord",
+            "nullable": true,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "id",
+              "type": {
+                "base": "ID",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        }
+      ]
+    }
+  ]
+}

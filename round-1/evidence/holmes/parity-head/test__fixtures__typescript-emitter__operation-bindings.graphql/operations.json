@@ -1,0 +1,120 @@
+[
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "delivery",
+    "arguments": [
+      {
+        "name": "id",
+        "type": {
+          "base": "ID",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      },
+      {
+        "name": "includeHistory",
+        "type": {
+          "base": "Boolean",
+          "nullable": true,
+          "isList": false
+        },
+        "defaultValue": false,
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "Delivery",
+      "nullable": true,
+      "isList": false
+    },
+    "directives": {
+      "route": {
+        "path": "/delivery"
+      }
+    }
+  },
+  {
+    "operationType": "MUTATION",
+    "rootTypeName": "Mutation",
+    "fieldName": "schedule",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "ScheduleInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      },
+      {
+        "name": "traceId",
+        "type": {
+          "base": "ID",
+          "nullable": true,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "ScheduleResult",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {
+      "route": {
+        "path": "/schedule",
+        "retry": 2
+      }
+    }
+  },
+  {
+    "operationType": "SUBSCRIPTION",
+    "rootTypeName": "Subscription",
+    "fieldName": "deliveryEvents",
+    "arguments": [
+      {
+        "name": "after",
+        "type": {
+          "base": "ID",
+          "nullable": true,
+          "isList": false
+        },
+        "directives": {}
+      },
+      {
+        "name": "labels",
+        "type": {
+          "base": "String",
+          "nullable": true,
+          "isList": true,
+          "listItemNullable": false,
+          "listWrappers": [
+            {
+              "nullable": true
+            },
+            {
+              "nullable": false
+            }
+          ],
+          "leafNullable": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "DeliveryEvent",
+      "nullable": false,
+      "isList": true,
+      "listItemNullable": false
+    },
+    "directives": {
+      "route": {
+        "path": "/events"
+      }
+    }
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "search",
+    "arguments": [
+      {
+        "name": "limit",
+        "type": {
+          "base": "Int",
+          "nullable": true,
+          "isList": false
+        },
+        "defaultValue": 10,
+        "directives": {}
+      },
+      {
+        "name": "term",
+        "type": {
+          "base": "String",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "User",
+      "nullable": false,
+      "isList": true,
+      "listItemNullable": false
+    },
+    "directives": {}
+  },
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "viewer",
+    "arguments": [],
+    "resultType": {
+      "base": "User",
+      "nullable": true,
+      "isList": false
+    },
+    "directives": {}
+  }
+]

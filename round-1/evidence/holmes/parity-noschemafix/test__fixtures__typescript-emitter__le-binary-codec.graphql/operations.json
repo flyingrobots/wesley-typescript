@@ -1,0 +1,46 @@
+[
+  {
+    "operationType": "QUERY",
+    "rootTypeName": "Query",
+    "fieldName": "widget",
+    "arguments": [
+      {
+        "name": "id",
+        "type": {
+          "base": "ID",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "Widget",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {}
+  },
+  {
+    "operationType": "MUTATION",
+    "rootTypeName": "Mutation",
+    "fieldName": "makeWidget",
+    "arguments": [
+      {
+        "name": "input",
+        "type": {
+          "base": "MakeWidgetInput",
+          "nullable": false,
+          "isList": false
+        },
+        "directives": {}
+      }
+    ],
+    "resultType": {
+      "base": "Widget",
+      "nullable": false,
+      "isList": false
+    },
+    "directives": {}
+  }
+]

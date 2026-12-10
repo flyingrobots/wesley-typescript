@@ -1,0 +1,130 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "search",
+          "type": {
+            "base": "User",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "arguments": [
+            {
+              "name": "term",
+              "type": {
+                "base": "String",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            },
+            {
+              "name": "limit",
+              "type": {
+                "base": "Int",
+                "nullable": true,
+                "isList": false
+              },
+              "defaultValue": 10,
+              "directives": {}
+            }
+          ],
+          "directives": {}
+        },
+        {
+          "name": "viewer",
+          "type": {
+            "base": "User",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Role",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "MEMBER",
+        "ADMIN"
+      ]
+    },
+    {
+      "name": "SearchResult",
+      "kind": "UNION",
+      "directives": {},
+      "unionMembers": [
+        "User",
+        "Team"
+      ]
+    },
+    {
+      "name": "Team",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "roles",
+          "type": {
+            "base": "Role",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false,
+            "listWrappers": [
+              {
+                "nullable": false
+              },
+              {
+                "nullable": false
+              }
+            ],
+            "leafNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    }
+  ]
+}

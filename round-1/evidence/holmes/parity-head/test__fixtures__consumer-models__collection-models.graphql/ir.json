@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Collection",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "parentId",
+          "type": {
+            "base": "ID",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "items",
+          "type": {
+            "base": "Item",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "CreateCollectionInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "title",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "includePreview",
+          "type": {
+            "base": "Boolean",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Item",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "kind",
+          "type": {
+            "base": "ItemKind",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "title",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ItemKind",
+      "kind": "ENUM",
+      "description": "Standalone catalog models with no root operation types.",
+      "directives": {},
+      "enumValues": [
+        "BOOK",
+        "FILM",
+        "RECORD"
+      ]
+    }
+  ]
+}

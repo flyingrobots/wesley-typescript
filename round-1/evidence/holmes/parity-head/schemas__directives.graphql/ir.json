@@ -1,0 +1,685 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "JSON",
+      "kind": "SCALAR",
+      "description": "Wesley Canonical Directives\nVersion: 1.1.0\n\nThese directives extend GraphQL schemas with Wesley's generic composition and\ncompiler metadata. Product-specific directive families belong in their owning\nmodules.\n\nCANONICAL NAMESPACE: @wes_* (preferred)\n\nThis file is a registry, not a support guarantee. See docs/DIRECTIVES.md for\nthe directive truth table that classifies current, experimental, external,\ndeferred, and dead directive semantics.",
+      "directives": {}
+    }
+  ],
+  "directiveDefinitions": [
+    {
+      "name": "belongsTo",
+      "arguments": [
+        {
+          "name": "ref",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "critical",
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "grant",
+      "arguments": [
+        {
+          "name": "roles",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "hasMany",
+      "arguments": [
+        {
+          "name": "type",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "field",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "via",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "noRPC",
+      "locations": [
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "owner",
+      "arguments": [
+        {
+          "name": "column",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "select",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "insert",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "update",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "delete",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "pii",
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "sensitive",
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "uid",
+      "arguments": [
+        {
+          "name": "value",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "weight",
+      "arguments": [
+        {
+          "name": "value",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_belongsTo",
+      "arguments": [
+        {
+          "name": "ref",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_critical",
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_grant",
+      "arguments": [
+        {
+          "name": "roles",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_hasMany",
+      "arguments": [
+        {
+          "name": "type",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "field",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "via",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_import",
+      "arguments": [
+        {
+          "name": "from",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "SCHEMA"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_join",
+      "arguments": [
+        {
+          "name": "strategy",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_noRPC",
+      "locations": [
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_owner",
+      "arguments": [
+        {
+          "name": "column",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "select",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "insert",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "update",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "delete",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_package",
+      "arguments": [
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "SCHEMA"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_pii",
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_sensitive",
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_uid",
+      "arguments": [
+        {
+          "name": "value",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_view",
+      "arguments": [
+        {
+          "name": "rule",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "access",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wes_weight",
+      "arguments": [
+        {
+          "name": "value",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_belongsTo",
+      "arguments": [
+        {
+          "name": "ref",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_critical",
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_grant",
+      "arguments": [
+        {
+          "name": "roles",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_hasMany",
+      "arguments": [
+        {
+          "name": "type",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "field",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "via",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_noRPC",
+      "locations": [
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_owner",
+      "arguments": [
+        {
+          "name": "column",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "select",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "insert",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "update",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "delete",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_pii",
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_sensitive",
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_uid",
+      "arguments": [
+        {
+          "name": "value",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    },
+    {
+      "name": "wesley_weight",
+      "arguments": [
+        {
+          "name": "value",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Widget",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true
+          }
+        }
+      ]
+    }
+  ],
+  "schemaDirectives": {
+    "wes_package": {
+      "name": "test.collision"
+    },
+    "wes_import": {
+      "from": "core.graphql"
+    }
+  }
+}

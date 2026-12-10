@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "User",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true
+          }
+        },
+        {
+          "name": "email",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_unique": true
+          }
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "base": "DateTime",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "now()"
+            },
+            "wes_index": true
+          }
+        }
+      ]
+    }
+  ]
+}

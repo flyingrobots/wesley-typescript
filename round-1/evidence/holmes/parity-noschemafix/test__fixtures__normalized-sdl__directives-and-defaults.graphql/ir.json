@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "User",
+      "kind": "OBJECT",
+      "description": "A reusable user",
+      "directives": {
+        "wes_table": true,
+        "tag": {
+          "name": "object"
+        }
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {
+            "tag": [
+              {
+                "name": "beta"
+              },
+              {
+                "name": "alpha"
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "description": "The stable id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "UserFilter",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "settings",
+          "type": {
+            "base": "UserSettings",
+            "nullable": true,
+            "isList": false
+          },
+          "defaultValue": {
+            "flags": [
+              "beta",
+              "alpha"
+            ],
+            "theme": "dark"
+          },
+          "directives": {}
+        },
+        {
+          "name": "active",
+          "type": {
+            "base": "Boolean",
+            "nullable": true,
+            "isList": false
+          },
+          "defaultValue": true,
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "UserSettings",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "theme",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "defaultValue": "light",
+          "directives": {}
+        },
+        {
+          "name": "quote",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "defaultValue": "A \"quote\"",
+          "directives": {}
+        },
+        {
+          "name": "flags",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "defaultValue": [],
+          "directives": {}
+        }
+      ]
+    }
+  ],
+  "directiveDefinitions": [
+    {
+      "name": "tag",
+      "arguments": [
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION",
+        "OBJECT"
+      ],
+      "repeatable": true
+    }
+  ]
+}

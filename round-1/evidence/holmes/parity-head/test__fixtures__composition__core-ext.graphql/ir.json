@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Widget",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "created_at",
+          "type": {
+            "base": "Timestamp",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    }
+  ],
+  "schemaDirectives": {
+    "wes_package": {
+      "name": "test.core"
+    },
+    "wes_import": {
+      "from": "core.graphql"
+    }
+  }
+}

@@ -1,0 +1,764 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Access",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "PRIVATE",
+        "SHARED",
+        "PUBLIC"
+      ]
+    },
+    {
+      "name": "AddItemInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "collectionId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "itemId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "AddItemResult",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "collection",
+          "type": {
+            "base": "Collection",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "item",
+          "type": {
+            "base": "Item",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Author",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Category",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "label",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "parentId",
+          "type": {
+            "base": "ID",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Collection",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "title",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "parentId",
+          "type": {
+            "base": "ID",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "access",
+          "type": {
+            "base": "Access",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "items",
+          "type": {
+            "base": "Item",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "members",
+          "type": {
+            "base": "Member",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "CollectionCount",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "collectionId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "count",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "CountInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "collectionId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "CreateCollectionInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "title",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "parentId",
+          "type": {
+            "base": "ID",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "includePreview",
+          "type": {
+            "base": "Boolean",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "CreateCollectionResult",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "collection",
+          "type": {
+            "base": "Collection",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "created",
+          "type": {
+            "base": "Boolean",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Edition",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "format",
+          "type": {
+            "base": "Format",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "year",
+          "type": {
+            "base": "Int",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Format",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "PRINT",
+        "DIGITAL"
+      ]
+    },
+    {
+      "name": "Item",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "title",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "kind",
+          "type": {
+            "base": "ItemKind",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "state",
+          "type": {
+            "base": "ItemState",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "authors",
+          "type": {
+            "base": "Author",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "category",
+          "type": {
+            "base": "Category",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "tags",
+          "type": {
+            "base": "Tag",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "editions",
+          "type": {
+            "base": "Edition",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ItemKind",
+      "kind": "ENUM",
+      "description": "A catalog with five operations and nested, optional and list-valued model fields.",
+      "directives": {},
+      "enumValues": [
+        "BOOK",
+        "RECORD",
+        "MAP"
+      ]
+    },
+    {
+      "name": "ItemPageInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "collectionId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "cursor",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "limit",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "order",
+          "type": {
+            "base": "SortOrder",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ItemPageResult",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "items",
+          "type": {
+            "base": "Item",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "nextCursor",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ItemState",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "REQUESTED",
+        "AVAILABLE",
+        "ON_LOAN"
+      ]
+    },
+    {
+      "name": "Member",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "displayName",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "role",
+          "type": {
+            "base": "MemberRole",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "MemberRole",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "OWNER",
+        "EDITOR",
+        "READER"
+      ]
+    },
+    {
+      "name": "Mutation",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "createCollection",
+          "type": {
+            "base": "CreateCollectionResult",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "CreateCollectionInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "createCollection"
+            },
+            "wes_footprint": {
+              "creates": [
+                "Collection"
+              ]
+            }
+          }
+        },
+        {
+          "name": "addItem",
+          "type": {
+            "base": "AddItemResult",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "AddItemInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "addItem"
+            },
+            "wes_footprint": {
+              "slots": [
+                {
+                  "slot": "collection",
+                  "kind": "Collection",
+                  "bindFromArg": "input.collectionId",
+                  "access": [
+                    "READ",
+                    "WRITE"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "removeItem",
+          "type": {
+            "base": "RemoveItemResult",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "RemoveItemInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "removeItem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "itemPage",
+          "type": {
+            "base": "ItemPageResult",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "ItemPageInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "itemPage"
+            }
+          }
+        },
+        {
+          "name": "collectionCount",
+          "type": {
+            "base": "CollectionCount",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "CountInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "wes_op": {
+              "name": "collectionCount"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RemoveItemInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "collectionId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "itemId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "RemoveItemResult",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "collection",
+          "type": {
+            "base": "Collection",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "removedId",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "SortOrder",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "TITLE",
+        "DATE"
+      ]
+    },
+    {
+      "name": "Tag",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "label",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "Customer",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "UUID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true,
+            "wes_default": {
+              "value": "gen_random_uuid()"
+            }
+          }
+        },
+        {
+          "name": "email",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_unique": true,
+            "wes_index": true
+          }
+        },
+        {
+          "name": "full_name",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "base": "DateTime",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "now()"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DateTime",
+      "kind": "SCALAR",
+      "directives": {}
+    },
+    {
+      "name": "Order",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true,
+        "wes_tenant": {
+          "by": "customer_id"
+        },
+        "wes_rls": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "UUID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true,
+            "wes_default": {
+              "value": "gen_random_uuid()"
+            }
+          }
+        },
+        {
+          "name": "order_number",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_unique": true,
+            "wes_index": true
+          }
+        },
+        {
+          "name": "customer_id",
+          "type": {
+            "base": "UUID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_fk": {
+              "ref": "Customer.id"
+            },
+            "wes_index": true
+          }
+        },
+        {
+          "name": "status",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "'pending'"
+            },
+            "wes_index": true
+          }
+        },
+        {
+          "name": "total_cents",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "base": "DateTime",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "now()"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "OrderItem",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "UUID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true,
+            "wes_default": {
+              "value": "gen_random_uuid()"
+            }
+          }
+        },
+        {
+          "name": "order_id",
+          "type": {
+            "base": "UUID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_fk": {
+              "ref": "Order.id"
+            },
+            "wes_index": true
+          }
+        },
+        {
+          "name": "product_id",
+          "type": {
+            "base": "UUID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_fk": {
+              "ref": "Product.id"
+            },
+            "wes_index": true
+          }
+        },
+        {
+          "name": "quantity",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "1"
+            }
+          }
+        },
+        {
+          "name": "unit_price_cents",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "kind": "OBJECT",
+      "directives": {
+        "wes_table": true
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "UUID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_pk": true,
+            "wes_default": {
+              "value": "gen_random_uuid()"
+            }
+          }
+        },
+        {
+          "name": "sku",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_unique": true,
+            "wes_index": true
+          }
+        },
+        {
+          "name": "name",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "slug",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_unique": true,
+            "wes_index": true
+          }
+        },
+        {
+          "name": "price_cents",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "stock_quantity",
+          "type": {
+            "base": "Int",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "0"
+            }
+          }
+        },
+        {
+          "name": "published",
+          "type": {
+            "base": "Boolean",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "false"
+            },
+            "wes_index": true
+          }
+        },
+        {
+          "name": "created_at",
+          "type": {
+            "base": "DateTime",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {
+            "wes_default": {
+              "value": "now()"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "UUID",
+      "kind": "SCALAR",
+      "directives": {}
+    }
+  ]
+}

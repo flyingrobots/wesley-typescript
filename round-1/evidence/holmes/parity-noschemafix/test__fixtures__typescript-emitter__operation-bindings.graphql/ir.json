@@ -1,0 +1,331 @@
+{
+  "version": "1.0.0",
+  "types": [
+    {
+      "name": "DateTime",
+      "kind": "SCALAR",
+      "directives": {}
+    },
+    {
+      "name": "Delivery",
+      "kind": "OBJECT",
+      "directives": {},
+      "implements": [
+        "Node"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "mode",
+          "type": {
+            "base": "DeliveryMode",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "requestedAt",
+          "type": {
+            "base": "DateTime",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "tags",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "DeliveryEvent",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "delivery",
+          "type": {
+            "base": "Delivery",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "observedAt",
+          "type": {
+            "base": "DateTime",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "DeliveryMode",
+      "kind": "ENUM",
+      "directives": {},
+      "enumValues": [
+        "BATCH",
+        "SINGLE"
+      ]
+    },
+    {
+      "name": "Mutation",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "schedule",
+          "type": {
+            "base": "ScheduleResult",
+            "nullable": false,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "input",
+              "type": {
+                "base": "ScheduleInput",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            },
+            {
+              "name": "traceId",
+              "type": {
+                "base": "ID",
+                "nullable": true,
+                "isList": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "route": {
+              "path": "/schedule",
+              "retry": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Node",
+      "kind": "INTERFACE",
+      "directives": {},
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "base": "ID",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "delivery",
+          "type": {
+            "base": "Delivery",
+            "nullable": true,
+            "isList": false
+          },
+          "arguments": [
+            {
+              "name": "id",
+              "type": {
+                "base": "ID",
+                "nullable": false,
+                "isList": false
+              },
+              "directives": {}
+            },
+            {
+              "name": "includeHistory",
+              "type": {
+                "base": "Boolean",
+                "nullable": true,
+                "isList": false
+              },
+              "defaultValue": false,
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "route": {
+              "path": "/delivery"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ScheduleInput",
+      "kind": "INPUT_OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "mode",
+          "type": {
+            "base": "DeliveryMode",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "requestedAt",
+          "type": {
+            "base": "DateTime",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "tags",
+          "type": {
+            "base": "String",
+            "nullable": true,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "defaultValue": [],
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "ScheduleResult",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "accepted",
+          "type": {
+            "base": "Boolean",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "delivery",
+          "type": {
+            "base": "Delivery",
+            "nullable": true,
+            "isList": false
+          },
+          "directives": {}
+        }
+      ]
+    },
+    {
+      "name": "Subscription",
+      "kind": "OBJECT",
+      "directives": {},
+      "fields": [
+        {
+          "name": "deliveryEvents",
+          "type": {
+            "base": "DeliveryEvent",
+            "nullable": false,
+            "isList": true,
+            "listItemNullable": false
+          },
+          "arguments": [
+            {
+              "name": "after",
+              "type": {
+                "base": "ID",
+                "nullable": true,
+                "isList": false
+              },
+              "directives": {}
+            },
+            {
+              "name": "labels",
+              "type": {
+                "base": "String",
+                "nullable": true,
+                "isList": true,
+                "listItemNullable": false,
+                "listWrappers": [
+                  {
+                    "nullable": true
+                  },
+                  {
+                    "nullable": false
+                  }
+                ],
+                "leafNullable": false
+              },
+              "directives": {}
+            }
+          ],
+          "directives": {
+            "route": {
+              "path": "/events"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "directiveDefinitions": [
+    {
+      "name": "route",
+      "arguments": [
+        {
+          "name": "path",
+          "type": {
+            "base": "String",
+            "nullable": false,
+            "isList": false
+          },
+          "directives": {}
+        },
+        {
+          "name": "retry",
+          "type": {
+            "base": "Int",
+            "nullable": true,
+            "isList": false
+          },
+          "defaultValue": 0,
+          "directives": {}
+        }
+      ],
+      "locations": [
+        "FIELD_DEFINITION"
+      ],
+      "repeatable": false
+    }
+  ]
+}
