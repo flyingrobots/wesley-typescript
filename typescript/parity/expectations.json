@@ -53,19 +53,13 @@
       "reference": "flyingrobots/wesley#1034"
     },
     {
-      "fixtures": [
-        "test/fixtures/cli-canon/qw.graphql",
-        "test/fixtures/composition/collision.graphql",
-        "test/fixtures/composition/core-dup.graphql",
-        "test/fixtures/composition/core-ext.graphql",
-        "test/fixtures/composition/core.graphql"
-      ],
-      "modes": ["models", "le-binary"],
+      "fixtures": ["test/fixtures/composition/core-ext.graphql"],
+      "modes": ["le-binary"],
       "outcome": "external-refuses",
-      "message": "Invalid Wesley IR (version \"1.0.0\"): data must NOT have additional properties",
-      "status": "defect",
-      "reason": "Wesley after 0.4.0-alpha.2 records schema-level directives in a schemaDirectives property that this target's copy of the IR schema does not declare.",
-      "reference": "flyingrobots/wesley-typescript#19"
+      "message": "No LE-binary codec is defined for Timestamp",
+      "status": "accepted",
+      "reason": "The schema uses a custom scalar, which has no LE-binary codec. The built-in emitter writes a module that calls _encTimestamp and _decTimestamp without defining them, so it does not type-check. This target refuses instead.",
+      "reference": "flyingrobots/wesley#1034"
     }
   ]
 }
